@@ -62,6 +62,51 @@ body.blx-light .blx-main-theme{background:#fff;color:#173247}
 @media(max-width:760px){.blx-land-card{grid-template-columns:1fr;gap:4px;padding:25px 20px;border-radius:22px}.blx-art{min-height:210px;grid-row:1}.blx-art svg{max-height:230px;width:min(100%,300px)}.blx-land-copy h1{font-size:39px}.blx-land-copy p{font-size:14px}.blx-land-top{top:12px}.blx-land-card{margin-top:52px}.blx-land-points span{font-size:10px}.blx-enter{width:100%;min-height:50px}}
 @media(prefers-reduced-motion:reduce){.blx-enter{transition:none}}
 
+
+/* Refined calm daylight palette — warm ivory, mist blue and soft sage */
+body.blx-light .blx-landing{background:radial-gradient(ellipse at 78% 12%,#d8f0ec 0,transparent 43%),radial-gradient(ellipse at 12% 88%,#e2edf8 0,transparent 42%),#f4f7f5}
+body.blx-light .blx-landing:before,body.blx-light .blx-landing:after{border-color:#75bcb52b}
+body.blx-light .blx-land-card{background:linear-gradient(125deg,#ffffffed,#f1f7f8f2 65%,#eaf4f5f2);border-color:#d7e6e5;box-shadow:0 25px 70px #426b6820}
+body.blx-light .blx-land-copy h1{color:#244454}
+body.blx-light .blx-land-copy h1 span{color:#238f83}
+body.blx-light .blx-land-copy p{color:#617984}
+body.blx-light .blx-land-copy .eyebrow{color:#368f87}
+body.blx-light .blx-land-points span{background:#eaf4f2;border-color:#d5e7e2;color:#496a70}
+body.blx-light .blx-owner{color:#348e83}
+body.blx-light .blx-theme{background:#ffffffdc;border-color:#d3e3e4;color:#365867;box-shadow:0 5px 18px #36586712}
+body.blx-light .blx-art-glow{background:#65c9b51f}
+body.blx-light .blx-enter{background:linear-gradient(115deg,#5bc9b4,#8bc9dd);color:#123b43;box-shadow:0 10px 26px #4b9e962b}
+body.blx-light .brand-intro h1,body.blx-light .hero h1,body.blx-light .sectionhead h2,body.blx-light .dept h3,body.blx-light .test h3{color:#244454}
+body.blx-light .hero .eyebrow,body.blx-light .eyebrow{color:#328f86}
+body.blx-light .tag{background:#e2f1ed;color:#347f77}
+body.blx-light .navlabel{color:#79939d}
+body.blx-light .sidefoot{background:#edf5f5;border-color:#d6e5e7;color:#617984}
+body.blx-light .feature{border-color:#dce8eb}
+body.blx-light .feature p,body.blx-light .dept p,body.blx-light .test p,body.blx-light .stat small{color:#718894}
+body.blx-light .progress{background:#dce9eb}
+body.blx-light .searchrow input{background:#fff;border-color:#d3e2e7;color:#294858}
+body.blx-light .searchrow input::placeholder{color:#8ba0a9}
+body.blx-light .test,.body.blx-light .dept{background:#fff}
+body.blx-light .detail h3{color:#328f86}
+body.blx-light .detail p,body.blx-light .detail li{color:#536e7b}
+body.blx-light .simstage{background:radial-gradient(circle at center,#e4f1f1,#f4f8f8 70%)}
+body.blx-light .steps span{color:#58727e;border-color:#d5e4e8}
+body.blx-light .steps span.done{color:#267f73;border-color:#9bcfc3;background:#e6f4ef}
+body.blx-light .quizopt{background:#f7fbfc;color:#294858;border-color:#d7e5e9}
+body.blx-light .result{background:#f3f8f8;color:#294858;border-color:#d7e5e9}
+body.blx-light .lab3d-shell{background:#edf5f5;border-color:#d0e1e4}
+body.blx-light .lab3d-viewport{background:radial-gradient(ellipse at 50% 40%,#d8e9eb,#eaf2f3 70%)}
+body.blx-light .lab3d-panel{background:#f8fcfcf5;color:#294858;border-color:#8fc9c0}
+body.blx-light .lab3d-panel p{color:#536e7b}
+body.blx-light .lab3d-panel .result{background:#edf5f5;color:#294858}
+body.blx-light .lab3d-disclaimer{color:#718894}
+body.blx-light .case-exam{background:linear-gradient(130deg,#e4f1f1,#f4f8fa);border-color:#d2e4e6}
+body.blx-light .toast{background:#e2f3ed;color:#285c53;border-color:#a8d7c8}
+body.blx-light .footer{color:#8299a2}
+.blx-social{display:inline-flex;align-items:center;gap:7px;margin-top:9px;color:#8edbd0;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.3px}
+.blx-social:hover{text-decoration:underline}
+body.blx-light .blx-social{color:#287f77}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
@@ -73,7 +118,7 @@ body.blx-light .blx-main-theme{background:#fff;color:#173247}
    <p>منصة تعليمية تفاعلية تجمع موسوعة التحاليل الطبية، المبادئ العلمية، خطوات العمل المختبري والمحاكاة الافتراضية؛ لتتعلم بثقة من العينة إلى النتيجة.</p>
    <div class="blx-land-points"><span>🧬 علوم الجينات وDNA</span><span>🔬 التحاليل الطبية</span><span>🧪 محاكاة المختبر</span></div>
    <button class="blx-enter" id="blxEnter">دخول إلى المنصة <span aria-hidden="true">←</span></button>
-   <div class="blx-owner">MUSTAFA M HADI</div>
+   <div class="blx-owner">MUSTAFA M HADI</div><a class="blx-social" href="https://instagram.com/info_medic7" target="_blank" rel="noopener noreferrer">◎ @info_medic7 · الصفحة الطبية</a>
   </div>
   <div class="blx-art" aria-label="رسم توضيحي للحمض النووي وأدوات المختبر">
    <div class="blx-art-glow"></div>
@@ -212,7 +257,7 @@ function printCertificate(){let w=window.open('','_blank');if(!w){toast('اسم�
  const body=document.body;
  function applyTheme(mode){body.classList.toggle('blx-light',mode==='light');localStorage.setItem('blx-theme',mode);document.querySelectorAll('[data-theme-toggle]').forEach(b=>{b.textContent=mode==='light'?'🌙 الوضع الليلي':'☀️ الوضع النهاري';b.setAttribute('aria-label',mode==='light'?'تفعيل الوضع الليلي':'تفعيل الوضع النهاري')});document.querySelector('meta[name="theme-color"]')?.setAttribute('content',mode==='light'?'#edf4f7':'#071a2b')}
  applyTheme(localStorage.getItem('blx-theme')||'dark');
- document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>applyTheme(body.classList.contains('blx-light')?'dark':'light')));
+ document.addEventListener('click',e=>{if(e.target.closest('[data-theme-toggle]')){e.preventDefault();applyTheme(body.classList.contains('blx-light')?'dark':'light')}});
  document.getElementById('blxEnter').addEventListener('click',()=>{body.classList.add('blx-entered');document.getElementById('blxLanding').setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>window.bioLab3DRender?.(),100)});
  if(location.hash && location.hash!=='#admin'){body.classList.add('blx-entered');document.getElementById('blxLanding').setAttribute('aria-hidden','true')}
 })();
