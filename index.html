@@ -1789,12 +1789,49 @@ const qbank=[
 ['ما الخطوة الصحيحة إذا كانت العينة غير مطابقة؟',['توثيق سبب الرفض والتواصل لطلب عينة بديلة','تغيير الملصق','تشغيلها دون ملاحظة','إخفاء المشكلة'],0,'يجب اتباع سياسة رفض العينات والتواصل والتوثيق.'],
 ['ما الغرض من التحقق من طريقة تحليل جديدة؟',['إثبات ملاءمة الأداء للاستخدام المقصود','تغيير اسم الجهاز','إلغاء QC','تقليل عدد العينات فقط'],0,'التحقق يثبت أن أداء الطريقة يفي بمتطلبات الاستخدام في المختبر.']
 ];
-let examSet=[],examPos=0,examScore=0,examAnswers=[],examLastPct=0;
+let examSet=[],examPos=0,examScore=0,examAnswers=[],examLastPct=0,examTitle='الاختبار الشامل';
+function examCategory(q){
+ const t=q.join(' ').toLowerCase();
+ if(/pcr|جزيئي|الجزيئي|dna|rna|تضخيم|استخلاص/.test(t))return 'الفحوصات الجزيئية';
+ if(/زرع الدم|مضاد حيوي|مزرع|البكتير|gram stain|mic|عدوى|كائن/.test(t))return 'الأحياء المجهرية';
+ if(/بول|براز|wet mount|طفيلي|nitrite|leukocyte esterase|شريط/.test(t))return 'الإدرار والخروج';
+ if(/pt\/inr|inr|تخثر|سترات|crossmatch|نقل الدم|وحدة دم|فصيلة/.test(t))return /crossmatch|نقل الدم|وحدة دم|فصيلة/.test(t)?'مصرف الدم':'التخثر';
+ if(/ana|مناعة|أضداد نووية|مستضد/.test(t))return 'المناعة والمصول';
+ if(/tsh|هرمون|درقي/.test(t))return 'الهرمونات';
+ if(/hba1c|ferritin|creatinine|egfr|غلوكوز|الكرياتينين|الحديد|albumin|alt|ast|الصوديوم|البوتاسيوم|كيميائي/.test(t))return 'الكيمياء السريرية';
+ if(/cbc|mcv|wbc|rbc|الهيموغلوبين|لطاخة|صفائح|كرية|كريات الدم|hemolysis/.test(t))return 'أمراض الدم';
+ if(/qc|ضبط الجودة|معايرة|delta check|المجال المرجعي|الحساسية التحليلية|specificity|التحقق من طريقة|if u|ifu|الضوابط/.test(t))return 'جودة المختبر';
+ return 'أساسيات المختبر';
+}
 function shuffled(a){let x=a.slice();for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function startQuiz(){examSet=shuffled(qbank).slice(0,50);examPos=0;examScore=0;examAnswers=[];document.getElementById('mistakes').innerHTML='';document.getElementById('certificate').innerHTML='';document.getElementById('quizresult').innerHTML='';document.getElementById('quiz').innerHTML='';drawExamQuestion()}
-function drawExamQuestion(){if(examPos>=examSet.length){finishGeneralExam();return}let q=examSet[examPos];document.getElementById('quiz').innerHTML=`<p style="color:var(--teal);font-size:12px">السؤال ${examPos+1} من 50 · الإجابات الصحيحة ${examScore}</p><div class="progress"><span style="width:${examPos/50*100}%"></span></div><b style="font-size:14px;display:block;margin:12px 0">${q[0]}</b>${q[1].map((a,i)=>`<button class="quizopt" onclick="answerExam(${i})">${a}</button>`).join('')}`}
-function answerExam(i){let q=examSet[examPos],ok=i===q[2];if(ok)examScore++;examAnswers.push({q:q[0],chosen:q[1][i],right:q[1][q[2]],ok,why:q[3]});examPos++;drawExamQuestion()}
-function finishGeneralExam(){let pct=Math.round(examScore/50*100);examLastPct=pct;document.getElementById('quiz').innerHTML=`<div class="result"><h3>انتهى الاختبار</h3><strong>نتيجتك ${examScore} من 50 – ${pct}%</strong><p>${pct>=80?'مبارك! اجتزت الاختبار.':'لم تحقق درجة الاجتياز (80%). راجع إجاباتك ثم أعد الاختبار.'}</p></div>`;document.getElementById('mistakes').innerHTML='<h3 style="color:var(--gold)">مراجعة الأسئلة الخمسين</h3>'+examAnswers.map((a,i)=>`<div class="result ${a.ok?'correct':''}"><b>س${i+1} · ${a.ok?'إجابة صحيحة ✓':'إجابة خاطئة ✗'}</b><p>${a.q}</p><p>إجابتك: ${a.chosen}</p><p>الصحيح: <b style="color:var(--teal)">${a.right}</b></p><p>${a.why}</p></div>`).join('');document.getElementById('quizresult').innerHTML=`<div class="exam-tools"><button class="btn primary" onclick="startQuiz()">أعد اختبار نفسك – أسئلة مختلفة ↻</button></div>`;if(pct>=80)makeCertificate('اختبار المعرفة المختبرية العام',pct,'certificate');}
+function updateExamNotice(){const sel=document.getElementById('examDept');if(!sel)return;const n=sel.value==='all'?qbank.length:qbank.filter(q=>examCategory(q)===sel.value).length;document.getElementById('examNotice').textContent='الأسئلة المتاحة لهذا الاختيار: '+n+' سؤالاً من بنك الأسئلة الحالي. إذا اخترت عدداً أكبر من المتاح، سيستخدم النظام كل الأسئلة المتوفرة لهذا التخصص.'}
+document.getElementById('examDept')?.addEventListener('change',updateExamNotice);updateExamNotice();
+function startQuiz(){
+ const dept=document.getElementById('examDept')?.value||'all',requested=Number(document.getElementById('examCount')?.value||20);
+ const pool=dept==='all'?qbank:qbank.filter(q=>examCategory(q)===dept);
+ if(!pool.length){document.getElementById('examNotice').textContent='لا توجد أسئلة كافية لهذا التخصص حالياً؛ اختر الاختبار الشامل.';return}
+ const count=Math.min(requested,pool.length);examSet=shuffled(pool).slice(0,count);examPos=0;examScore=0;examAnswers=[];
+ examTitle=dept==='all'?'الاختبار الشامل للمختبرات الطبية':'اختبار '+dept;
+ document.getElementById('mistakes').innerHTML='';document.getElementById('certificate').innerHTML='';document.getElementById('quizresult').innerHTML='';
+ document.getElementById('quiz').innerHTML='';document.getElementById('examNotice').textContent='بدأ '+examTitle+' · '+count+' سؤالاً · درجة الاجتياز 80%.';
+ drawExamQuestion();
+}
+function drawExamQuestion(){
+ if(examPos>=examSet.length){finishGeneralExam();return}
+ let q=examSet[examPos];
+ document.getElementById('quiz').innerHTML='<p style="color:var(--teal);font-size:12px">'+examTitle+' · السؤال '+(examPos+1)+' من '+examSet.length+' · الإجابات الصحيحة '+examScore+'</p><div class="progress"><span style="width:'+examPos/examSet.length*100+'%"></span></div><b style="font-size:14px;display:block;margin:12px 0">'+q[0]+'</b>'+q[1].map((x,i)=>'<button class="quizopt" onclick="answerExam('+i+')">'+x+'</button>').join('');
+}
+function answerExam(i){
+ let q=examSet[examPos],ok=i===q[2];if(ok)examScore++;
+ examAnswers.push({q:q[0],chosen:q[1][i],right:q[1][q[2]],ok,why:q[3]});examPos++;drawExamQuestion();
+}
+function finishGeneralExam(){
+ let total=examSet.length,pct=Math.round(examScore/total*100);examLastPct=pct;
+ document.getElementById('quiz').innerHTML='<div class="result"><h3>انتهى الاختبار</h3><strong>نتيجتك '+examScore+' من '+total+' – '+pct+'%</strong><p>'+(pct>=80?'مبارك! اجتزت الاختبار.':'لم تحقق درجة الاجتياز (80%). راجع إجاباتك ثم أعد الاختبار.')+'</p></div>';
+ document.getElementById('mistakes').innerHTML='<h3 style="color:var(--gold)">مراجعة الإجابات والتفسيرات</h3>'+examAnswers.map((a,i)=>'<div class="result '+(a.ok?'correct':'')+'"><b>س'+(i+1)+' · '+(a.ok?'إجابة صحيحة ✓':'إجابة خاطئة ✗')+'</b><p>'+a.q+'</p><p>إجابتك: '+a.chosen+'</p><p>الصحيح: <b style="color:var(--teal)">'+a.right+'</b></p><p>'+a.why+'</p></div>').join('');
+ document.getElementById('quizresult').innerHTML='<div class="exam-tools"><button class="btn primary" onclick="startQuiz()">أعد الاختبار – أسئلة مختلفة ↻</button></div>';
+ if(pct>=80)makeCertificate(examTitle,pct,'certificate');
+}
 function makeCertificate(title,pct,target){let id='BLX-'+Date.now().toString(36).toUpperCase();let certs=JSON.parse(localStorage.getItem('blx_certificates')||'[]');certs.push({id,name:(localStorage.getItem('blx_student')||'المتدرب').trim(),course:title,score:Number(pct),date:new Date().toISOString(),dateLabel:new Date().toLocaleString('ar-IQ')});localStorage.setItem('blx_certificates',JSON.stringify(certs));document.getElementById(target).innerHTML=`<div class="card" id="certificate-print" style="text-align:center;border:3px double var(--gold);padding:26px"><div style="font-size:35px">🏅</div><div class="eyebrow">BIOLAB X ACADEMY</div><h2 style="color:var(--gold)">شهادة إتمام تعليمية</h2><p>تشهد الأكاديمية بأن المتدرب/ة</p><h2 style="color:var(--teal)">${(localStorage.getItem('blx_student')||'المتدرب').replace(/[<>]/g,'')}</h2><p>قد أتم بنجاح: <b>${title}</b></p><h2>${pct}%</h2><p>رقم الشهادة: ${id}</p><p><b>MUSTAFA M HADI</b> · @info_medic7</p><small>شهادة تعليمية صادرة عن نموذج BioLab X، وليست ترخيصاً أو اعتماداً مهنياً.</small><div class="exam-tools" style="justify-content:center"><button class="btn primary" onclick="printLearningCertificate('${title.replace(/'/g,'')}','${pct}','${id}')">طباعة / حفظ PDF</button></div></div>`;}
 function printLearningCertificate(title,pct,id){let w=window.open('','_blank');if(!w){toast('اسمح بالنوافذ المنبثقة للطباعة');return}w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>BioLab X Certificate</title><body style="font-family:Arial;text-align:center;padding:55px;border:9px double #168b91;margin:24px;color:#17394a"><div style="font-size:28px">✣ BioLab X</div><h1>شهادة إتمام تعليمية</h1><p>تشهد الأكاديمية بأن المتدرب/ة</p><h1>${(localStorage.getItem('blx_student')||'المتدرب').replace(/[<>]/g,'')}</h1><p>أتم بنجاح ${title}</p><h2>${pct}%</h2><p>رقم الشهادة: ${id}</p><h3>MUSTAFA M HADI · @info_medic7</h3><p>شهادة تعليمية غير معتمدة مهنياً.</p></body></html>`);w.document.close();w.print()}
 // Clinical case assessment: randomized 10-question set, explanations, and certificate.
