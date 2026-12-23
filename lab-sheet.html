@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef7f8"><title>BioLab X | مختبر التحليل والشيت</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+:root{--ink:#18394b;--muted:#607989;--teal:#087f80;--blue:#287da8;--line:#d6e6e9;--paper:#fff;--bg:#edf5f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.brand{font-weight:900;color:var(--teal);font-size:20px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:11px;font:700 12px Cairo;cursor:pointer}.primary{background:linear-gradient(120deg,#18b9a9,#399bc8);color:white;border:0}.hero,.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 8px 25px #18394b0a}.eyebrow{color:var(--teal);font-size:10px;letter-spacing:1.5px;font-weight:800}.hero h1{margin:7px 0;font-size:clamp(23px,4vw,34px)}p{line-height:1.9}.muted{color:var(--muted);font-size:12px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fbfefe;color:var(--ink);font:13px Cairo}.field textarea{min-height:75px;resize:vertical}.field{margin:8px 0}.step{padding:12px;border:1px solid var(--line);border-radius:12px;background:#f8fcfc;margin:8px 0}.step label{font-size:13px}.step input{margin-left:8px;accent-color:var(--teal)}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;color:var(--teal);margin:0 0 7px}.sheet{background:white;border:1px solid #cbdadd;border-radius:12px;padding:24px;margin-top:15px}.sheethead{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:2px solid var(--teal);padding-bottom:12px}.sheet table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}.sheet td,.sheet th{border:1px solid #d7e1e4;padding:9px;text-align:right}.sheet th{background:#eef7f7}.status{padding:8px 11px;border-radius:8px;background:#edf8f7;color:#087f80;font-weight:700;font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{font-size:11px;color:#6a7f89;line-height:1.9}.hidden{display:none!important}
+@media(max-width:700px){.wrap{padding:12px}.cols,.grid{grid-template-columns:1fr}.hero,.panel{padding:15px}.sheet{padding:12px;overflow:auto}.sheet table{min-width:500px}}
+@media print{body{background:white}.wrap{max-width:none;padding:0}.top,.hero,.workflow,.entry,.actions,.no-print{display:none!important}.panel{border:0;box-shadow:none;padding:0;margin:0}.sheet{border:0;box-shadow:none;padding:0;margin:0}.sheet table{page-break-inside:avoid}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div class="brand">✚ BioLab X <small style="display:block;font-size:10px;color:#718b99;font-weight:600">مختبر تدريبي مستقل لكل تحليل</small></div><div class="actions"><button class="btn" onclick="location.href='index.html#library'">← العودة إلى الموسوعة</button><button class="btn primary" onclick="window.print()">طباعة / حفظ PDF</button></div></div>
+<section class="hero"><span class="eyebrow">DEDICATED VIRTUAL WORKBENCH</span><h1 id="title">مختبر التحليل</h1><p id="subtitle" class="muted">صفحة مستقلة للتحليل المختار، مع سير عمل المختبر ونموذج تقرير منفصل قابل للطباعة.</p><div class="status">هذه الصفحة خاصة بهذا الفحص فقط · حالة تدريبية افتراضية</div></section>
+<section class="cols">
+<div class="panel"><h2>بطاقة التحليل</h2><h3>التعريف</h3><p id="description" class="muted"></p><h3>العينة والأنبوب</h3><p id="sample" class="muted"></p><h3>المبدأ التحليلي</h3><p id="principle" class="muted"></p><h3>المجال المرجعي والتفسير</h3><p id="reference" class="muted"></p></div>
+<div class="panel"><h2>مرجع العمل المختبري</h2><h3>أسباب الارتفاع</h3><p id="high" class="muted"></p><h3>أسباب الانخفاض</h3><p id="low" class="muted"></p><h3>التداخلات والأخطاء</h3><p id="interference" class="muted"></p><h3>SOP وطرق القياس</h3><p id="sop" class="muted"></p><p id="method" class="muted"></p></div>
+</section>
+<section class="panel workflow"><h2>مسار العمل داخل المختبر</h2><p class="muted">نفّذ الخطوات بالتسلسل، وتخيل أنك تستلم عينة مريض حقيقية. التفاصيل التشغيلية الدقيقة تؤخذ من SOP وIFU المعتمدين لجهازك وكواشفك.</p><div id="steps"></div><p id="progress" class="status">لم تبدأ بعد</p></section>
+<section class="panel entry"><h2>إنشاء شيت نتيجة منفصل</h2><p class="muted">أدخل بيانات حالة تدريبية. الحقول قابلة للتحرير، وبعد إنشاء الشيت يظهر تقرير مستقل للطباعة أو الحفظ PDF.</p>
+<div class="grid">
+<div class="field"><label>اسم المريض الافتراضي</label><input id="patient" value="أحمد محمد"></div>
+<div class="field"><label>رقم الملف</label><input id="mrn" value="BLX-2026-001"></div>
+<div class="field"><label>العمر</label><input id="age" type="number" min="0" max="120" value="35"></div>
+<div class="field"><label>الجنس</label><select id="sex"><option>ذكر</option><option>أنثى</option><option>غير محدد</option></select></div>
+<div class="field"><label>رقم العينة</label><input id="sampleNo" value="S-0001"></div>
+<div class="field"><label>تاريخ ووقت السحب</label><input id="collected" type="datetime-local"></div>
+<div class="field"><label>النتيجة</label><input id="result" placeholder="أدخل النتيجة مع الوحدة"></div>
+<div class="field"><label>الوحدة</label><input id="unit" placeholder="مثال: mg/dL أو g/dL"></div>
+<div class="field"><label>المجال المرجعي المعتمد بمختبرك</label><input id="range" placeholder="أدخل المجال والوحدة"></div>
+<div class="field"><label>حالة العينة</label><select id="quality"><option>مقبولة بعد التحقق</option><option>مرفوضة - تحتاج إعادة سحب</option><option>مقبولة مع ملاحظة موثقة</option></select></div>
+<div class="field" style="grid-column:1/-1"><label>ملاحظات المختبري / التداخلات</label><textarea id="notes" placeholder="جودة العينة، QC، flags، التخفيف، إعادة الفحص..."></textarea></div>
+<div class="field" style="grid-column:1/-1"><label>التفسير التعليمي</label><textarea id="interpretation" placeholder="فسر النتيجة بالنسبة للمجال المرجعي والسياق السريري"></textarea></div>
+</div>
+<div class="actions"><button class="btn primary" onclick="makeReport()">إنشاء الشيت المختبري</button><button class="btn" onclick="resetForm()">إعادة ضبط الحقول</button></div></section>
+<section class="panel"><div id="report" class="sheet"><div class="muted">بعد إدخال بيانات الحالة والنتيجة اضغط «إنشاء الشيت المختبري» ليظهر التقرير هنا.</div></div></section>
+<p class="notice">تنبيه: BioLab X منصة تعليمية. بيانات المريض والنتائج في هذا النموذج افتراضية ولا تمثل نظام معلومات مختبر (LIS) معتمداً، ولا تُستخدم لتشخيص أو علاج مريض حقيقي. يجب اعتماد القيم المرجعية والإجراءات من SOP وIFU المحليين.</p>
+</main>
+<script>
+const p=new URLSearchParams(location.search),get=k=>p.get(k)||'يراجع دليل المختبر وIFU المعتمد.';
+const test=get('test'),name=get('name'),dept=get('dept');
+document.title='BioLab X | '+test;document.getElementById('title').textContent='مختبر '+test;document.getElementById('subtitle').textContent=name+' · '+dept+' · صفحة تدريب منفصلة عن الموسوعة';
+for(const [id,key] of [['description','description'],['sample','sample'],['principle','principle'],['reference','reference'],['high','high'],['low','low'],['interference','interference'],['sop','sop'],['method','method']])document.getElementById(id).textContent=get(key);
+const tasks=['مطابقة اسم المريض ومعرفين مع طلب الفحص والملصق.','التأكد من نوع العينة والأنبوب والحجم ووقت السحب وشروط النقل.','فحص العينة بصرياً وتقييم الانحلال والليبمية واليرقان والخثرة والتلوث.','تحضير العينة حسب SOP الخاص بالفحص والجهاز دون تعميم خطوات غير معتمدة.','تشغيل ضبط الجودة الداخلي والتحقق من قبوله قبل تحليل عينة المريض.','إجراء التحليل وفق IFU ومراجعة flags والتنبيهات وإعادة الفحص عند وجود سبب موثق.','مراجعة الوحدات والمجال المرجعي والعوامل المتداخلة والقيم الحرجة.','توثيق النتيجة والملاحظات وإبلاغ القيم الحرجة وفق سياسة المختبر.'];
+document.getElementById('steps').innerHTML=tasks.map((x,i)=>'<div class="step"><label><input type="checkbox" onchange="progress()"> '+(i+1)+'. '+x+'</label></div>').join('');
+function progress(){const a=[...document.querySelectorAll('#steps input')],n=a.filter(x=>x.checked).length;document.getElementById('progress').textContent='إنجاز سير العمل: '+n+' / '+a.length+' خطوات';}
+function val(id){return document.getElementById(id).value.trim()||'—'}
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function makeReport(){const checked=[...document.querySelectorAll('#steps input')].filter(x=>x.checked).length;if(checked!==tasks.length){alert('أكمل خطوات سير العمل الثماني أولاً حتى تنشئ الشيت.');return}
+const rows=[['اسم المريض',val('patient'),'رقم الملف',val('mrn')],['العمر / الجنس',val('age')+' سنة / '+val('sex'),'رقم العينة',val('sampleNo')],['تاريخ السحب',val('collected'),'حالة العينة',val('quality')],['الفحص',test,'التخصص',dept],['النتيجة',val('result')+' '+val('unit'),'المجال المرجعي',val('range')]];
+document.getElementById('report').innerHTML='<div class="sheethead"><div><b style="font-size:20px;color:#087f80">BioLab X</b><div class="muted">نموذج تقرير مختبري تدريبي</div></div><div style="text-align:left;font-size:11px">رقم التقرير: '+esc('BLX-'+Date.now().toString().slice(-8))+'<br>تاريخ الإصدار: '+esc(new Date().toLocaleString('ar-IQ'))+'</div></div><h2 style="margin-top:16px">'+esc(test)+' · '+esc(name)+'</h2><table><tbody>'+rows.map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td><th>'+esc(r[2])+'</th><td>'+esc(r[3])+'</td></tr>').join('')+'</tbody></table><h3>التفسير التعليمي</h3><p>'+esc(val('interpretation'))+'</p><h3>ملاحظات المختبري وضبط الجودة</h3><p>'+esc(val('notes'))+'</p><h3>ملخص خطوات العمل</h3><p>تم إكمال '+checked+' من '+tasks.length+' خطوات في مسار التدريب.</p><div style="display:flex;justify-content:space-between;gap:15px;margin-top:40px"><div>اسم المختبري: __________________</div><div>التوقيع: __________________</div></div><p class="notice" style="border-top:1px solid #ddd;padding-top:10px;margin-top:20px">تقرير تدريبي افتراضي غير صالح للاستخدام السريري. لا يمثل نتيجة مريض حقيقي ولا نظام LIS معتمداً. يجب مراجعة القيم المرجعية وSOP ونتائج QC قبل أي اعتماد مهني.</p><div class="actions no-print"><button class="btn primary" onclick="window.print()">طباعة الشيت / حفظ PDF</button></div>';
+document.getElementById('report').scrollIntoView({behavior:'smooth',block:'start'});}
+function resetForm(){document.querySelectorAll('#steps input').forEach(x=>x.checked=false);progress();['patient','mrn','age','sampleNo','result','unit','range','notes','interpretation'].forEach(id=>document.getElementById(id).value='');document.getElementById('report').innerHTML='<div class="muted">تمت إعادة ضبط النموذج. أدخل البيانات لإنشاء شيت جديد.</div>'}
+document.getElementById('collected').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+</script></body></html>
