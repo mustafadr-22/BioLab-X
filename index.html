@@ -495,6 +495,65 @@ body:not(.blx-light) .dept h3,body:not(.blx-light) .test h3{color:#f0f3f0}
 body.blx-entered .blx-landing{display:none!important}
 body.blx-entered .app{display:grid}
 
+
+/* Simulator contrast repair: clear surfaces, legible machine labels and controls */
+body.blx-light .simstage{
+ background:radial-gradient(circle at 50% 20%,#ffffff 0,#edf4ee 58%,#dfe9e2 100%)!important;
+ border:1px solid #b8cbbd!important;box-shadow:inset 0 2px 8px #ffffff,0 10px 25px #435c4b18!important;
+ color:#17221b!important
+}
+body.blx-light .simstage h1,body.blx-light .simstage h2,
+body.blx-light .simstage h3,body.blx-light .simstage p,
+body.blx-light .simstage label,body.blx-light .simstage strong,
+body.blx-light .simstage span{color:#202b23!important}
+body.blx-light .machine{
+ background:linear-gradient(145deg,#f4faf7,#a9c3bd)!important;
+ border:1px solid #789a91!important;color:#172b2a!important;
+ box-shadow:inset -10px -10px 22px #64867b55,0 18px 32px #304b3b30!important
+}
+body.blx-light .machine .screen{
+ background:#102b32!important;color:#baffdf!important;
+ border:5px solid #91aaa4!important;font-size:13px!important;
+ font-weight:900!important;line-height:1.7!important;
+ text-shadow:0 0 8px #5ee7b477
+}
+body.blx-light .machine .slot{background:linear-gradient(180deg,#496a68,#263f41)!important}
+body.blx-light .machine>div:last-of-type{color:#173b36!important;font-size:12px!important}
+body.blx-light .steps span{background:#f8fbf7!important;color:#26372d!important;border-color:#b8cbbd!important;font-size:12px!important;font-weight:700}
+body.blx-light .steps span.done{background:#d8eee2!important;color:#15583e!important;border-color:#6da88b!important}
+body.blx-light #simcontrols .btn{background:linear-gradient(180deg,#2f826b,#24664f)!important;color:#fff!important;border:1px solid #1f5c49!important}
+body.blx-light #simresult .result{background:#f7faf6!important;color:#202b23!important;border-color:#b8cbbd!important;font-size:14px!important}
+body.blx-light #simresult .result strong{color:#155c43!important}
+body.blx-light #simtitle{color:#17221b!important;font-size:20px!important}
+body.blx-light #simsubtitle{color:#3e5145!important;font-size:14px!important;line-height:1.9!important}
+body.blx-light #sim .sectionhead p,body.blx-light #sim .muted{color:#435348!important;font-size:13px!important;line-height:1.9!important}
+body.blx-light #sim .tag{background:#dcebe1!important;color:#24563f!important;border-color:#b5cdbb!important}
+body:not(.blx-light) .simstage{
+ background:radial-gradient(circle at 50% 20%,#344d53 0,#22363e 58%,#17272f 100%)!important;
+ border:1px solid #58746d!important;color:#f0f4f0!important
+}
+body:not(.blx-light) .simstage h1,body:not(.blx-light) .simstage h2,
+body:not(.blx-light) .simstage h3,body:not(.blx-light) .simstage p,
+body:not(.blx-light) .simstage label,body:not(.blx-light) .simstage strong,
+body:not(.blx-light) .simstage span{color:#eaf1eb}
+body:not(.blx-light) .machine{
+ background:linear-gradient(145deg,#dce9e5,#799d95)!important;
+ color:#17302d!important;border:1px solid #91b4a9!important
+}
+body:not(.blx-light) .machine .screen{background:#0c242b!important;color:#baffdf!important;border-color:#829f99!important;font-size:13px!important;font-weight:900!important;line-height:1.7!important}
+body:not(.blx-light) .steps span{background:#263b40!important;color:#e2ece5!important;border-color:#58716a!important;font-size:12px!important}
+body:not(.blx-light) .steps span.done{background:#294c40!important;color:#b8f0d0!important}
+body:not(.blx-light) #simtitle{color:#edf4ee!important;font-size:20px!important}
+body:not(.blx-light) #simsubtitle,body:not(.blx-light) #sim .muted{color:#c3d2c9!important;font-size:14px!important;line-height:1.9!important}
+body:not(.blx-light) #simcontrols .btn.primary{background:linear-gradient(180deg,#83c9a9,#5b9e82)!important;color:#17372b!important}
+body:not(.blx-light) #simresult .result{background:#1b2d34!important;color:#edf4ee!important;border-color:#526a67!important;font-size:14px!important}
+@media(max-width:600px){
+ #sim .simstage{padding:16px 10px!important;min-height:280px}
+ #sim .machine{width:175px;height:175px}
+ #sim .steps span{font-size:11px!important;padding:8px 10px}
+ #simtitle{font-size:18px!important}
+}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
