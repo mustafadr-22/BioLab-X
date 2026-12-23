@@ -107,6 +107,59 @@ body.blx-light .footer{color:#8299a2}
 .blx-social:hover{text-decoration:underline}
 body.blx-light .blx-social{color:#287f77}
 
+
+/* BioLab X signature palette: warm ivory, beige and soft cocoa */
+:root{--bg:#f4efe6;--panel:#fffaf2;--panel2:#eee5d8;--line:#dfd2c1;--text:#493a30;--muted:#837568;--teal:#438f82;--blue:#779eb0;--gold:#b58b52;--red:#bd6e68;--shadow:0 18px 50px #59463318}
+body.blx-light{color-scheme:light;background:radial-gradient(ellipse at 85% -15%,#e6d8c5 0,transparent 45%),#f4efe6;color:#493a30}
+body.blx-light .blx-landing{background:radial-gradient(ellipse at 78% 10%,#e7d8c4 0,transparent 44%),radial-gradient(ellipse at 10% 90%,#e4e8df 0,transparent 42%),#f4efe6}
+body.blx-light .blx-land-card{background:linear-gradient(125deg,#fffaf2f2,#f0e7dbf5 68%,#e9e1d5f2);border-color:#ded0bd;box-shadow:0 25px 70px #5d49301c}
+body.blx-light .blx-land-copy h1{color:#514033}body.blx-light .blx-land-copy h1 span{color:#568b7e}
+body.blx-light .blx-land-copy p{color:#76685a}body.blx-light .blx-land-copy .eyebrow{color:#8a765e}
+body.blx-light .blx-land-points span{background:#eee5d8;border-color:#ded0be;color:#695746}
+body.blx-light .blx-owner{color:#6c8e7e}body.blx-light .blx-social{color:#557f72}
+body.blx-light .blx-theme,body.blx-light .blx-main-theme{background:#fffaf2;border-color:#d9cbb9;color:#665342}
+body.blx-light .blx-enter{background:linear-gradient(115deg,#9fc8b7,#d6c0a2);color:#40372e;box-shadow:0 10px 26px #92775a2b}
+body.blx-light .side{background:#eee5d8;border-color:#dfd2c1}
+body.blx-light .nav button{color:#69594b}body.blx-light .nav button:hover,body.blx-light .nav button.active{background:#dce8df;color:#3f665b}
+body.blx-light .brand b,body.blx-light .crumb,body.blx-light .profile{color:#493a30}
+body.blx-light .hero{background:linear-gradient(120deg,#e9dfd1,#f7f1e8 65%,#e4e9df);border-color:#dfd2c1}
+body.blx-light .hero h1,body.blx-light .brand-intro h1,body.blx-light .sectionhead h2,body.blx-light .dept h3,body.blx-light .test h3{color:#493a30}
+body.blx-light .hero p,body.blx-light .detail p,body.blx-light .detail li,body.blx-light .brand-intro p{color:#76685a}
+body.blx-light .brand-intro{background:linear-gradient(120deg,#e9e0d3,#f8f3ea 65%,#e4e9e1);border-color:#dfd2c1}
+body.blx-light .stat,body.blx-light .card,body.blx-light .feature,body.blx-light .dept,body.blx-light .test{background:#fffaf3;border-color:#e2d7c9;color:#493a30}
+body.blx-light .feature p,body.blx-light .dept p,body.blx-light .test p,body.blx-light .stat small{color:#837568}
+body.blx-light .btn{background:#eee5d9;color:#594a3d;border-color:#ded1c0}
+body.blx-light .btn.primary{background:linear-gradient(120deg,#9fc8b7,#d6c0a2);color:#40372e}
+body.blx-light .searchrow input,body.blx-light .quizopt,body.blx-light .result{background:#fffaf3;color:#493a30;border-color:#ded2c3}
+body.blx-light .searchrow input::placeholder{color:#9b8c7e}
+body.blx-light .detail h3{color:#568b7e}body.blx-light .tag{background:#e4ece3;color:#55766a}
+body.blx-light .simstage{background:radial-gradient(circle at center,#e9e1d5,#f8f4ed 70%)}
+body.blx-light .steps span{color:#77695c;border-color:#ded2c3}
+body.blx-light .steps span.done{color:#4f806f;border-color:#b8cfc1;background:#e8f0e8}
+body.blx-light .lab3d-shell{background:#eee6da;border-color:#dfd2c1}
+body.blx-light .lab3d-viewport{background:radial-gradient(ellipse at 50% 40%,#e2e6dd,#f3eee5 70%)}
+body.blx-light .lab3d-panel{background:#fffaf2f5;color:#493a30;border-color:#c8b69e}
+body.blx-light .lab3d-panel p,body.blx-light .lab3d-disclaimer{color:#77695c}
+body.blx-light .lab3d-controls button{background:#e8dfd2;color:#594a3d}
+body.blx-light .case-exam{background:linear-gradient(130deg,#e9e0d3,#f8f3ea);border-color:#dfd2c1}
+body.blx-light .footer{color:#958577}
+body.blx-light .sidefoot{background:#e6ddd0;border-color:#d9cbbb;color:#69594b}
+body.blx-light .progress{background:#e3d9cc}
+body.blx-light .toast{background:#e5eee5;color:#426d5e;border-color:#c5d8c8}
+/* Hide the learning app until the visitor explicitly enters */
+body:not(.blx-entered) .app{display:none!important}
+.blx-landing{transition:opacity .55s ease,transform .75s ease}
+body.blx-transitioning .blx-landing{opacity:0;transform:scale(1.035);pointer-events:none}
+.blx-dna-transition{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle,#f1e7d8 0,#d9c7ad 55%,#8b725c 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s}
+body:not(.blx-light) .blx-dna-transition{background:radial-gradient(circle,#17384a 0,#0b1b2a 70%)}
+.blx-dna-transition svg{width:min(78vw,440px);height:min(78vh,440px);overflow:visible;filter:drop-shadow(0 15px 35px #6e574333)}
+.blx-dna-transition .helix{fill:none;stroke-linecap:round;stroke-width:8;stroke-dasharray:14 10;animation:blxHelix 1.25s linear infinite}
+.blx-dna-transition .rungs{stroke-width:4;stroke-linecap:round;animation:blxPulse .9s ease-in-out infinite alternate}
+.blx-dna-transition .orbit{fill:none;stroke:#a9c9ba;stroke-width:1.5;stroke-dasharray:5 10;transform-origin:center;animation:blxSpin 5s linear infinite}
+body.blx-transitioning .blx-dna-transition{opacity:1;visibility:visible}
+@keyframes blxHelix{to{stroke-dashoffset:-48}}@keyframes blxPulse{from{opacity:.35}to{opacity:1}}@keyframes blxSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.blx-dna-transition .helix,.blx-dna-transition .rungs,.blx-dna-transition .orbit{animation:none}.blx-landing{transition:none}}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
@@ -135,6 +188,16 @@ body.blx-light .blx-social{color:#287f77}
   </div>
  </div>
 </div>
+<div class="blx-dna-transition" id="blxDnaTransition" aria-hidden="true">
+<svg viewBox="0 0 400 400" role="img" aria-label="انتقال الحمض النووي">
+<circle class="orbit" cx="200" cy="200" r="165"/>
+<path class="helix" stroke="#55b6a1" d="M125 35 C330 95 70 155 275 215 S70 335 275 365"/>
+<path class="helix" stroke="#789db1" d="M275 35 C70 95 330 155 125 215 S330 335 125 365"/>
+<g class="rungs" stroke="#b99a73">
+<path d="M151 52L249 52M180 88L220 88M216 125L184 125M246 162L154 162M249 200L151 200M220 238L180 238M184 275L216 275M154 312L246 312M151 348L249 348"/>
+</g>
+<circle cx="200" cy="200" r="12" fill="#b99a73"/>
+</svg></div>
 <div class="app">
 <aside class="side"><div class="brand"><div class="logo">✣</div><div><b>BioLab X</b><small>MEDICAL LAB ACADEMY</small></div></div>
 <div class="navlabel">القائمة الرئيسية</div><nav class="nav"><button class="active" data-page="home"><span class="ico">⌂</span>الرئيسية</button><button data-page="library"><span class="ico">▤</span>موسوعة التحاليل</button><button data-page="phlebotomy"><span class="ico">🩸</span>أساسيات سحب الدم</button><button data-page="sim"><span class="ico">⚗</span>المختبر الافتراضي</button><button data-page="lab3d"><span class="ico">🧪</span>المختبر ثلاثي الأبعاد</button><button data-page="cases"><span class="ico">♧</span>الحالات السريرية</button><button data-page="exams"><span class="ico">✎</span>الاختبارات والشهادات</button><button data-page="about"><span class="ico">✉</span>تواصل مع الإدارة</button></nav>
@@ -577,27 +640,41 @@ lab3dChangeDept();
 </script>
 <script>
 (function(){
- const body=document.body;
- const landing=document.getElementById('blxLanding');
+ const body=document.body,landing=document.getElementById('blxLanding');
+ let busy=false;
  function setTheme(mode){
-   body.classList.toggle('blx-light',mode==='light');
-   try{localStorage.setItem('blx-theme',mode)}catch(e){}
-   document.querySelectorAll('[data-theme-toggle]').forEach(b=>{
-     b.textContent=mode==='light'?'🌙 الوضع الليلي':'☀️ الوضع النهاري';
-     b.setAttribute('aria-label',mode==='light'?'تفعيل الوضع الليلي':'تفعيل الوضع النهاري');
-   });
-   const meta=document.querySelector('meta[name="theme-color"]');
-   if(meta)meta.setAttribute('content',mode==='light'?'#f4f7f5':'#071a2b');
+  body.classList.toggle('blx-light',mode==='light');
+  try{localStorage.setItem('blx-theme',mode)}catch(e){}
+  document.querySelectorAll('[data-theme-toggle]').forEach(b=>{
+   b.textContent=mode==='light'?'🌙 الوضع الليلي':'☀️ الوضع النهاري';
+   b.setAttribute('aria-label',mode==='light'?'تفعيل الوضع الليلي':'تفعيل الوضع النهاري');
+  });
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',mode==='light'?'#f4efe6':'#071522');
  }
  let saved='dark';try{saved=localStorage.getItem('blx-theme')||'dark'}catch(e){}
  setTheme(saved);
  document.addEventListener('click',function(e){
-   const toggle=e.target.closest('[data-theme-toggle]');
-   if(toggle){e.preventDefault();setTheme(body.classList.contains('blx-light')?'dark':'light');return}
-   const enter=e.target.closest('#blxEnter');
-   if(enter){e.preventDefault();body.classList.add('blx-entered');if(landing)landing.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{if(typeof window.bioLab3DRender==='function')window.bioLab3DRender()},250)}
+  const toggle=e.target.closest('[data-theme-toggle]');
+  if(toggle){e.preventDefault();setTheme(body.classList.contains('blx-light')?'dark':'light');return}
+  if(e.target.closest('#blxEnter')){
+   e.preventDefault();if(busy||body.classList.contains('blx-entered'))return;busy=true;
+   body.classList.add('blx-transitioning');
+   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   setTimeout(function(){
+    body.classList.add('blx-entered');
+    body.classList.remove('blx-transitioning');
+    if(landing)landing.setAttribute('aria-hidden','true');
+    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+    if(typeof window.bioLab3DRender==='function')window.bioLab3DRender();
+    busy=false;
+   },reduced?80:1750);
+  }
  });
- if(location.hash && location.hash!=='#admin'){body.classList.add('blx-entered');if(landing)landing.setAttribute('aria-hidden','true')}
+ if(location.hash && location.hash!=='#admin'){
+  body.classList.add('blx-entered');
+  if(landing)landing.setAttribute('aria-hidden','true');
+ }
 })();
 </script>
 </body></html>
