@@ -311,6 +311,83 @@ body{overflow-x:hidden}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* Typography contrast + balanced night theme */
+body.blx-light{
+ --text:#303b34;--muted:#58665d;--line:#d1d8ce;
+ color:#303b34
+}
+body.blx-light .crumb,body.blx-light .nav button,body.blx-light .profile,
+body.blx-light .hero p,body.blx-light .brand-intro p,
+body.blx-light .feature p,body.blx-light .dept p,body.blx-light .test p,
+body.blx-light .stat small,body.blx-light .detail p,body.blx-light .detail li,
+body.blx-light .phleb-step p,body.blx-light .sim-stage-copy p,
+body.blx-light .footer,body.blx-light .lab3d-panel p,
+body.blx-light .lab3d-disclaimer{color:#536158!important}
+body.blx-light .sectionhead p,body.blx-light .testfoot,
+body.blx-light .dept .count,body.blx-light .searchrow input::placeholder{color:#68766c!important}
+body.blx-light .nav button.active,body.blx-light .nav button:hover{color:#355d4c!important}
+body.blx-light .brand-owner,body.blx-light .detail h3{color:#47745e!important}
+body.blx-light .tag{color:#426b54!important;background:#e0e9df!important}
+body.blx-light .btn,body.blx-light .quizopt{color:#3d4b41}
+body.blx-light .btn.primary{color:#304b3d}
+body.blx-light .blx-land-copy p{color:#536158}
+body.blx-light .blx-land-copy .eyebrow{color:#5e7968}
+body.blx-light .blx-land-points span{color:#4f5e52}
+/* Dark theme: ink-slate surfaces, soft cool text, restrained mint accents */
+body:not(.blx-light){
+ color-scheme:dark;
+ --bg:#141d25;--panel:#1d2932;--panel2:#25343d;--line:#344650;
+ --text:#e6ece9;--muted:#b2bfba;--teal:#8bc5b0;--blue:#9bb9c6;
+ --gold:#d2bc91;--red:#d99591;--shadow:0 16px 42px #0004;
+ background:radial-gradient(ellipse at 80% -20%,#263b43 0,transparent 44%),#141d25;
+ color:#e6ece9
+}
+body:not(.blx-light) .side{background:#18242c;border-color:#344650}
+body:not(.blx-light) .nav button{color:#c1ccc7}
+body:not(.blx-light) .nav button:hover,body:not(.blx-light) .nav button.active{background:#2a3b42;color:#f0f4f1}
+body:not(.blx-light) .nav button.active{box-shadow:inset -3px 0 #8bc5b0}
+body:not(.blx-light) .brand small,body:not(.blx-light) .crumb,
+body:not(.blx-light) .profile small,body:not(.blx-light) .sectionhead p,
+body:not(.blx-light) .stat small,body:not(.blx-light) .dept p,
+body:not(.blx-light) .test p,body:not(.blx-light) .testfoot,
+body:not(.blx-light) .feature p,body:not(.blx-light) .footer{color:#b2bfba}
+body:not(.blx-light) .brand-intro{background:linear-gradient(120deg,#243740,#202d36 68%,#263a3d);border-color:#3b5057}
+body:not(.blx-light) .hero{background:linear-gradient(120deg,#263a40,#202d36 68%,#26383a);border-color:#3b5057}
+body:not(.blx-light) .stat,body:not(.blx-light) .card,
+body:not(.blx-light) .feature,body:not(.blx-light) .dept,body:not(.blx-light) .test{
+ background:#1d2932;border-color:#344650;color:#e6ece9;box-shadow:0 8px 24px #0002
+}
+body:not(.blx-light) .btn{background:#2a3941;color:#e2eae5;border-color:#40535a}
+body:not(.blx-light) .btn.primary{background:#8bc5b0;color:#20372e}
+body:not(.blx-light) .searchrow input,body:not(.blx-light) .quizopt,body:not(.blx-light) .result{
+ background:#18252d;color:#e6ece9;border-color:#3a4d55
+}
+body:not(.blx-light) .searchrow input::placeholder{color:#aab8b2}
+body:not(.blx-light) .detail p,body:not(.blx-light) .detail li,
+body:not(.blx-light) .phleb-step p,body:not(.blx-light) .sim-stage-copy p,
+body:not(.blx-light) .lab3d-panel p,body:not(.blx-light) .lab3d-disclaimer{color:#c0cbc5}
+body:not(.blx-light) .detail h3,body:not(.blx-light) .dept h3,
+body:not(.blx-light) .test h3,body:not(.blx-light) .sectionhead h2{color:#e6ece9}
+body:not(.blx-light) .tag{background:#30433e;color:#a9d4bd}
+body:not(.blx-light) .simstage{background:radial-gradient(circle at center,#2a4147,#17232b 72%)}
+body:not(.blx-light) .lab3d-shell{background:#17232b;border-color:#3a4e55}
+body:not(.blx-light) .lab3d-hud{background:#202f37;border-color:#3a4e55}
+body:not(.blx-light) .lab3d-viewport{background:radial-gradient(ellipse at 50% 40%,#354c52,#17232b 72%)}
+body:not(.blx-light) .lab3d-panel{background:#202f37f5;color:#e6ece9;border-color:#52675e}
+body:not(.blx-light) .lab3d-controls button{background:#304149;color:#e6ece9;border-color:#4a6067}
+body:not(.blx-light) .case-exam{background:linear-gradient(130deg,#263a40,#202d36);border-color:#40545b}
+body:not(.blx-light) .sidefoot{background:#202f37;border-color:#3a4e55;color:#b2bfba}
+body:not(.blx-light) .progress{background:#34464d}
+body:not(.blx-light) .blx-theme,body:not(.blx-light) .blx-main-theme{background:#25343d;border-color:#42545c;color:#e4ece7}
+body:not(.blx-light) .blx-land-copy p{color:#c0cbc5}
+body:not(.blx-light) .blx-land-copy .eyebrow{color:#a9cbbb}
+body:not(.blx-light) .blx-land-points span{background:#263840;border-color:#40545b;color:#d2ded7}
+body:not(.blx-light) .blx-land-card{background:linear-gradient(125deg,#1d3038ed,#202d36ed 70%,#26383aed);border-color:#40545b}
+body:not(.blx-light) .blx-land-copy h1{color:#edf2ee}
+body:not(.blx-light) .blx-owner,body:not(.blx-light) .blx-social{color:#a9d4bd}
+body:not(.blx-light) .blx-enter{background:linear-gradient(115deg,#8bc5b0,#9bb9c6);color:#20372e;box-shadow:0 8px 22px #0003}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
