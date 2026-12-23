@@ -867,6 +867,21 @@ body.blx-light .footer{color:#607d91}
 .brandmark{width:82px;height:82px;border-radius:18px}
 @media(max-width:650px){.brandmark{width:64px;height:64px}}
 
+
+/* BioLab X palette: calm clinical green, white and blue */
+:root{--blx-green:#159b78;--blx-green-dark:#087b65;--blx-blue:#258bc5;--blx-blue-light:#eaf6fd;--blx-white:#fff}
+body.blx-light{background:linear-gradient(135deg,#e8f6ff 0%,#f7fcff 48%,#ffffff 100%)!important;color:#17364f!important}
+body.blx-light .app,body.blx-light main{background:transparent!important}
+body.blx-light .side{background:linear-gradient(180deg,#e4f5fc,#f7fcff 75%,#fff)!important;border-color:#c9e5f2!important}
+body.blx-light .card,body.blx-light .panel,body.blx-light .feature,body.blx-light .detail,body.blx-light .quiz-card{background:linear-gradient(145deg,#fff,#f0f9ff)!important;border-color:#cce5f2!important;color:#17364f!important}
+body.blx-light .btn.primary,body.blx-light button.primary{background:linear-gradient(120deg,#128d75,#269bd0)!important;color:#fff!important;border-color:transparent!important}
+body.blx-light .nav button.active{background:linear-gradient(110deg,#d9f3ec,#e1f2fb)!important;color:#087b65!important;border-color:#a8ddcf!important}
+body.blx-light h1,body.blx-light h2,body.blx-light h3,body.blx-light .brand b{color:#17364f!important}
+body.blx-light .brandmark,body.blx-light .logo{background-color:#e8f7ff!important}
+body.blx-light .blx-landing{background:linear-gradient(135deg,#e4f4fc,#fff)!important}
+body.blx-light .blx-land-card{background:linear-gradient(130deg,#fff,#eaf6fd)!important;border-color:#cce5f2!important}
+body.blx-light .blx-land-copy h1 span{color:#128d75!important}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
@@ -1042,18 +1057,6 @@ function printCertificate(){let w=window.open('','_blank');if(!w){toast('اسم�
  });
 })();
 
-
-<script>
-(async function(){
- try{
-  const r=await fetch('https://raw.githubusercontent.com/mustafadr-22/BioLab-X/main/assets/biolab-logo-base64.txt?v=1',{cache:'no-store'});
-  if(!r.ok)throw new Error('logo asset unavailable');
-  const b=(await r.text()).trim();
-  const url='data:image/jpeg;base64,'+b;
-  document.querySelectorAll('.logo,.brandmark').forEach(el=>{el.style.backgroundImage='url("'+url+'")';});
- }catch(e){console.warn('BioLab X logo could not load',e);}
-})();
-</script>
 
 </body></html>`);w.document.close();w.print()}
 function sendMessage(){let n=document.getElementById('msgname').value.trim(),m=document.getElementById('msgtext').value.trim();if(!n||!m){toast('اكتب الاسم والرسالة أولاً');return}let a=JSON.parse(localStorage.getItem('blx_messages')||'[]');a.push({n,m,d:new Date().toLocaleString('ar-IQ')});localStorage.setItem('blx_messages',JSON.stringify(a));document.getElementById('msgname').value='';document.getElementById('msgtext').value='';toast('حُفظت الرسالة محلياً في هذا النموذج');}
@@ -1417,4 +1420,21 @@ lab3dChangeDept();
  }
 })();
 </script>
+
+<script>
+(async()=>{
+ try{
+  const r=await fetch('https://raw.githubusercontent.com/mustafadr-22/BioLab-X/main/assets/biolab-logo-base64.txt?raw=1');
+  if(!r.ok)throw new Error('logo asset fetch failed');
+  const b=(await r.text()).trim();
+  if(!b.startsWith('/9j/')&&!b.startsWith('iVBOR'))throw new Error('logo asset format invalid');
+  const mime=b.startsWith('/9j/')?'image/jpeg':'image/png';
+  const src='data:'+mime+';base64,'+b;
+  document.querySelectorAll('.logo,.brandmark').forEach(el=>{
+   el.style.backgroundImage='url("'+src+'")';el.style.backgroundSize='contain';el.style.backgroundPosition='center';el.style.backgroundRepeat='no-repeat';
+  });
+ }catch(e){console.error('BioLab X logo:',e)}
+})();
+</script>
+
 </body></html>
