@@ -858,7 +858,7 @@ body.blx-light .footer{color:#607d91}
 
 /* Official user-approved BioLab X logo */
 .logo,.brandmark{
- background-image:url('https://raw.githubusercontent.com/mustafadr-22/BioLab-X/main/assets/biolab-logo-base64.txt');
+ background-image:none;
  background-position:center;background-repeat:no-repeat;background-size:contain;
 }
 .logo svg,.brandmark svg{display:none!important}
@@ -1041,6 +1041,19 @@ function printCertificate(){let w=window.open('','_blank');if(!w){toast('اسم�
    if(field.value && field.value.includes('@')) field.value='';
  });
 })();
+
+
+<script>
+(async function(){
+ try{
+  const r=await fetch('https://raw.githubusercontent.com/mustafadr-22/BioLab-X/main/assets/biolab-logo-base64.txt?v=1',{cache:'no-store'});
+  if(!r.ok)throw new Error('logo asset unavailable');
+  const b=(await r.text()).trim();
+  const url='data:image/jpeg;base64,'+b;
+  document.querySelectorAll('.logo,.brandmark').forEach(el=>{el.style.backgroundImage='url("'+url+'")';});
+ }catch(e){console.warn('BioLab X logo could not load',e);}
+})();
+</script>
 
 </body></html>`);w.document.close();w.print()}
 function sendMessage(){let n=document.getElementById('msgname').value.trim(),m=document.getElementById('msgtext').value.trim();if(!n||!m){toast('اكتب الاسم والرسالة أولاً');return}let a=JSON.parse(localStorage.getItem('blx_messages')||'[]');a.push({n,m,d:new Date().toLocaleString('ar-IQ')});localStorage.setItem('blx_messages',JSON.stringify(a));document.getElementById('msgname').value='';document.getElementById('msgtext').value='';toast('حُفظت الرسالة محلياً في هذا النموذج');}
