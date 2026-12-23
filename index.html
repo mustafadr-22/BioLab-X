@@ -806,6 +806,55 @@ body.blx-light .logo,body.blx-light .brandmark,.blx-mini-logo{background:linear-
 .blx-mini-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;margin-inline-end:8px}
 body.blx-light .brandmark{background:linear-gradient(145deg,#d9edf7,#91c0d2)!important;color:#24566d!important}
 
+
+/* Blue-to-white calm accessible palette */
+body.blx-light{
+ color-scheme:light;
+ --bg:#eef6fc;--panel:#ffffff;--panel2:#e7f1f9;--line:#cbddea;
+ --text:#17364f;--muted:#526f84;--teal:#087f91;--blue:#347fb4;
+ --gold:#946b32;--red:#b34f5b;--shadow:0 16px 42px #28587918;
+ background:linear-gradient(135deg,#e4f2fc 0%,#f8fbff 48%,#ffffff 100%) !important;
+ color:#17364f !important
+}
+body.blx-light .side{background:linear-gradient(180deg,#e5f1fa,#f8fbff);border-color:#cbddea}
+body.blx-light .main{background:transparent}
+body.blx-light .hero,body.blx-light .brand-intro,body.blx-light .case-exam{
+ background:linear-gradient(120deg,#d9ecf9 0%,#f7fbff 72%,#ffffff 100%);border-color:#bfd7e8;color:#17364f
+}
+body.blx-light .hero p,body.blx-light .brand-intro p{color:#405f75}
+body.blx-light .stat,body.blx-light .card,body.blx-light .dept,body.blx-light .test,body.blx-light .phleb-step{
+ background:linear-gradient(145deg,#ffffff 0%,#f1f7fc 100%);border-color:#d0e0ec;color:#17364f
+}
+body.blx-light .nav button{color:#294d67}
+body.blx-light .nav button:hover,body.blx-light .nav button.active{background:#d5e9f7;color:#123b59}
+body.blx-light .navlabel,body.blx-light .stat small,body.blx-light .dept p,body.blx-light .test p,body.blx-light .muted{color:#526f84}
+body.blx-light .sectionhead h2,body.blx-light .dept h3,body.blx-light .test h3,body.blx-light .brand-intro h1,body.blx-light .hero h1{color:#17364f}
+body.blx-light .searchrow input,body.blx-light input,body.blx-light textarea,body.blx-light select{
+ background:#fff !important;color:#17364f !important;border:1px solid #bfd3e2 !important
+}
+body.blx-light input::placeholder,body.blx-light textarea::placeholder{color:#71899a}
+body.blx-light textarea{background:#fff !important}
+body.blx-light .btn{background:#e4eff7;color:#173f5c;border-color:#c5d9e8}
+body.blx-light .btn.primary{background:linear-gradient(120deg,#4a9bc9,#8bc5e5);color:#082e49}
+body.blx-light .tag{background:#dceef8;color:#17647e}
+body.blx-light .result,body.blx-light .quizopt{background:#f5faff;color:#17364f;border-color:#cbddea}
+body.blx-light .feature{border-color:#d4e2ec}
+body.blx-light .feature p,body.blx-light .detail p,body.blx-light .detail li{color:#405f75}
+body.blx-light .blx-landing{background:linear-gradient(135deg,#e2f1fb 0%,#f7fbff 55%,#ffffff 100%)}
+body.blx-light .blx-land-card{background:linear-gradient(125deg,#ffffff,#edf6fc 68%,#e3f1fa);border-color:#cbddea}
+body.blx-light .blx-land-copy h1{color:#17364f}
+body.blx-light .blx-land-copy h1 span{color:#087f91}
+body.blx-light .blx-land-copy p{color:#405f75}
+body.blx-light .blx-land-points span{background:#e5f1f9;border-color:#cbddea;color:#294d67}
+body.blx-light .blx-theme,body.blx-light .blx-main-theme{background:#fff;color:#244b66;border-color:#cbddea}
+body.blx-light .blx-enter{background:linear-gradient(115deg,#55afd7,#9bd1ed);color:#123a55;box-shadow:0 10px 26px #397fa52b}
+body.blx-light .simstage{background:radial-gradient(circle at center,#e0eff8,#f8fbff 72%)}
+body.blx-light .lab3d-shell{background:#edf6fc;border-color:#cbddea}
+body.blx-light .lab3d-hud,body.blx-light .lab3d-bottom{background:#e1eef8;color:#17364f}
+body.blx-light .lab3d-viewport{background:radial-gradient(ellipse at 50% 40%,#d8eafa,#f4f9fd 72%)}
+body.blx-light .lab3d-task p,body.blx-light .lab3d-panel p{color:#405f75}
+body.blx-light .footer{color:#607d91}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
@@ -884,7 +933,7 @@ body.blx-light .brandmark{background:linear-gradient(145deg,#d9edf7,#91c0d2)!imp
 <section id="cases" class="page"><div class="sectionhead"><div><h2>الحالات السريرية</h2><p>اربط نتائج المختبر بالقصة السريرية</p></div></div><div class="grid" id="casegrid"></div><div class="card" id="casebox" style="margin-top:15px"><p class="muted">اختر حالة لعرض القصة والنتائج والأسئلة.</p></div><div class="case-exam"><h3 style="margin:0;color:var(--teal)">الاختبارات السريرية Clinical Assessments</h3><p class="muted" style="font-size:11px;line-height:2">اختبر قدرتك على ربط الأعراض والنتائج المخبرية واختيار الفحص التالي وتفسير النتائج. بعد الاختبار تظهر الإجابات والتفسيرات وتصدر شهادة تعليمية عند النجاح.</p><button class="btn primary" onclick="startClinicalExam()">ابدأ الاختبار السريري الآن ←</button><div id="clinicalquiz" style="margin-top:14px"></div><div id="clinicalreview" class="exam-review"></div><div id="clinicalcertificate" style="margin-top:12px"></div></div></section>
 <section id="exams" class="page"><div class="sectionhead"><div><h2>مركز الاختبارات</h2><p>اختبر فهمك واحصل على تقييم تعليمي</p></div></div><div class="card"><span class="tag">QUIZ 01 • HEMATOLOGY</span><h2 style="font-size:18px">اختبار مبادئ CBC</h2><p class="muted" style="font-size:12px">50 سؤالاً متنوعاً من بنك أسئلة، مع ترتيب مختلف في كل محاولة ومراجعة مفصلة للأخطاء.</p><label style="font-size:12px">اسم المتدرب الذي يظهر في الشهادة</label><input id="studentname" class="searchrow" placeholder="اكتب اسمك الكامل" style="width:100%;margin:6px 0 12px" oninput="localStorage.setItem('blx_student',this.value)"><div id="quiz"></div><button class="btn primary" onclick="startQuiz()">ابدأ الاختبار</button><div id="quizresult"></div><div id="mistakes" style="margin-top:12px"></div><div id="certificate" style="margin-top:12px"></div></div><div class="card" style="margin-top:14px"><h3 style="color:var(--gold);margin-top:0">الشهادات التعليمية</h3><p class="muted" style="font-size:11px;line-height:2">يمكن إصدار شهادة إتمام تدريبية قابلة للطباعة عند تحقيق 80% أو أكثر. هذه شهادة تعليمية محلية غير معتمدة مهنياً ولا يمكن التحقق منها عبر الإنترنت في النسخة التجريبية.</p></div></section>
 <section id="progress" class="page"><div class="sectionhead"><div><h2>إنجازاتي التعليمية</h2><p>ملخص التقدم في هذا الجهاز التجريبي</p></div></div><div class="stats"><div class="stat"><small>تحاليل فتحتها</small><strong id="opened">0</strong></div><div class="stat"><small>تجارب مكتملة</small><strong id="completed">0</strong></div><div class="stat"><small>اختبارات مجتازة</small><strong id="passed">0</strong></div><div class="stat"><small>نسبة التقدم</small><strong id="percent">0%</strong></div></div><div class="card"><h3 style="margin-top:0;color:var(--teal)">سجل التعلم</h3><p class="muted" style="font-size:11px">تُحفظ هذه البيانات محلياً في متصفحك في النموذج الأولي. لا تمثل حساباً سحابياً بعد.</p><div id="activity"></div></div></section>
-<section id="about" class="page"><div class="sectionhead"><div><h2>راسل إدارة BioLab X</h2><p>أرسل اقتراحك أو ملاحظتك مباشرة إلى إدارة المنصة</p></div></div><div class="card" style="max-width:650px"><label style="font-size:12px">اسمك</label><input id="msgname" class="searchrow" style="width:100%;margin:6px 0 15px" placeholder="اكتب اسمك"><label style="font-size:12px">الرسالة</label><textarea id="msgtext" rows="5" style="display:block;width:100%;margin-top:6px;background:#091d2b;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;font:inherit;resize:vertical" placeholder="اكتب رسالتك هنا..."></textarea><button class="btn primary" style="margin-top:14px" onclick="sendMessage()">إرسال الرسالة</button><p class="muted" style="font-size:10px">في هذه النسخة التجريبية تحفظ الرسالة على هذا الجهاز فقط. سنربطها لاحقاً بصندوق وارد خاص وآمن للإدارة.</p></div></section>
+<section id="about" class="page"><div class="sectionhead"><div><h2>راسل إدارة BioLab X</h2><p>أرسل اقتراحك أو ملاحظتك مباشرة إلى إدارة المنصة</p></div></div><div class="card" style="max-width:650px"><label style="font-size:12px">اسمك</label><input id="msgname" name="blx_sender_display_name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" inputmode="text" class="searchrow" style="width:100%;margin:6px 0 15px" placeholder="اكتب اسمك" value=""><label style="font-size:12px">الرسالة</label><textarea id="msgtext" rows="5" style="display:block;width:100%;margin-top:6px;background:#091d2b;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;font:inherit;resize:vertical" placeholder="اكتب رسالتك هنا..."></textarea><button class="btn primary" style="margin-top:14px" onclick="sendMessage()">إرسال الرسالة</button><p class="muted" style="font-size:10px">في هذه النسخة التجريبية تحفظ الرسالة على هذا الجهاز فقط. سنربطها لاحقاً بصندوق وارد خاص وآمن للإدارة.</p></div></section>
 <section id="admin" class="page"><div class="sectionhead"><div><h2>لوحة إدارة المالك</h2><p>مؤشرات محلية تجريبية وليست إحصائيات زوار الإنترنت</p></div><span class="tag">OWNER AREA</span></div><div class="stats"><div class="stat"><small>زيارات هذا المتصفح</small><strong id="visits">1</strong></div><div class="stat"><small>رسائل محلية</small><strong id="messages">0</strong></div><div class="stat"><small>تحاليل بالمكتبة</small><strong id="adminTests">0</strong></div><div class="stat"><small>محاكاة مكتملة</small><strong id="adminsim">0</strong></div></div><div class="stats" style="margin-top:14px"><div class="stat"><small>الشهادات الصادرة من هذا المتصفح</small><strong id="adminCertCount">0</strong></div><div class="stat"><small>ناجحون بدرجة 80% فأكثر</small><strong id="adminCertPassed">0</strong></div><div class="stat"><small>معدل نتائج الشهادات</small><strong id="adminCertAvg">—</strong></div><div class="stat"><small>آخر شهادة</small><strong id="adminCertLatest" style="font-size:13px">—</strong></div></div><div class="card" style="margin-bottom:14px"><h3 style="margin-top:0;color:var(--gold)">سجل الشهادات والنتائج</h3><p class="muted" style="font-size:11px">يعرض اسم المتدرب، نوع الاختبار، الدرجة، رقم الشهادة والتاريخ. السجل محلي في هذا المتصفح حالياً.</p><div id="certificateLedger" style="overflow:auto">لا توجد شهادات مسجلة بعد.</div><button class="btn" onclick="exportCertificateLedger()" style="margin-top:12px">تصدير سجل الشهادات CSV</button></div><div class="card"><h3 style="margin-top:0;color:var(--teal)">صندوق الرسائل التجريبي</h3><div id="inbox" class="muted" style="font-size:11px">لا توجد رسائل محفوظة.</div><p class="muted" style="font-size:10px">مهم: إخفاء الرسائل عن الزوار وتأمين دخول الإدارة يتطلبان خادماً وقاعدة بيانات وتسجيل دخول حقيقي قبل الإطلاق العام.</p></div></section>
 <div class="footer"><div style="margin-bottom:8px"><b style="color:var(--teal)">MUSTAFA M HADI</b> · <a href="https://instagram.com/info_medic7" target="_blank" rel="noopener" style="color:var(--teal)">@info_medic7</a></div>BioLab X © 2026 · جميع الحقوق محفوظة لـ MUSTAFA M HADI · Medical Education | info_medic7 · جميع الحالات والنتائج بيانات تدريبية اصطناعية</div></main></div><div class="toast" id="toast"></div>
 <script>
@@ -967,6 +1016,20 @@ const cases=[['حمّى وسعال','مريض افتراضي بعمر 26 سنة 
 document.getElementById('casegrid').innerHTML=cases.map((c,i)=>`<div class="card dept" onclick="openCase(${i})"><div class="symbol">${['🌡️','🩸','🍬','🧫'][i]}</div><h3>${c[0]}</h3><p>حالة تدريبية تفاعلية</p><span class="count">ابدأ الحالة ←</span></div>`).join('');function openCase(i){let c=cases[i];document.getElementById('casebox').innerHTML=`<span class="tag">CLINICAL CASE ${i+1}</span><h3 style="color:var(--teal)">${c[0]}</h3><p style="font-size:12px;line-height:2">${c[1]}</p><div class="result">${c[2]}</div><h3 style="color:var(--gold)">فكر كمختبري</h3><p style="font-size:12px">${c[3]}</p><p class="muted" style="font-size:10px">ناقش الاحتمالات والفحوص المكملة، ولا تصدر تشخيصاً من نتيجة منفردة.</p>`}
 const qs=[['ما الأنبوب الأكثر استخداماً لعينة CBC؟',['أحمر','بنفسجي EDTA','أزرق سترات','رمادي فلورايد'],1,'EDTA يمنع التخثر ويحافظ على خلايا الدم للفحص.'],['ماذا يعني MCV؟',['متوسط حجم الكرية','تركيز الهيموغلوبين','عدد الصفائح','عدد الكريات البيضاء'],0,'MCV هو متوسط حجم الكرية الحمراء.'],['هل ارتفاع WBC يثبت عدوى بكتيرية؟',['نعم دائماً','لا، يحتاج إلى سياق وفحوص أخرى'],1,'ارتفاع WBC غير نوعي وقد يحدث لأسباب متعددة.'],['أي عامل قد يؤثر على HbA1c؟',['عمر كريات الدم','لون الأنبوب فقط','وقت centrifuge فقط'],0,'تغير عمر الكريات قد يغيّر HbA1c بصرف النظر عن الغلوكوز.'],['ما الإجراء عند وجود clot بعينة CBC؟',['تشغيلها مباشرة','رفضها وطلب عينة جديدة وفق السياسة','تخفيفها'],1,'الخثرة تجعل العدّ غير موثوق وقد تسد الجهاز.']];let qi=0,score=0,answers=[];function startQuiz(){qi=0;score=0;answers=[];document.getElementById('mistakes').innerHTML='';document.getElementById('certificate').innerHTML='';drawQ()}function drawQ(){if(qi>=qs.length){let pct=Math.round(score/qs.length*100);document.getElementById('quiz').innerHTML=`<div class="result"><strong>نتيجتك: ${score} / ${qs.length} (${pct}%)</strong><p>${pct>=80?'ممتاز! اجتزت الاختبار.':'لم تصل إلى درجة الاجتياز (80%). راجع أخطاءك وأعد المحاولة.'}</p></div>`;document.getElementById('mistakes').innerHTML='<h3 style="color:var(--gold)">مراجعة إجاباتك</h3>'+answers.map((a,i)=>`<div class="result"><b>السؤال ${i+1}: ${a.correct?'صحيح ✓':'غير صحيح ✗'}</b><p>${a.question}</p><p>إجابتك: ${a.chosen}</p><p>الإجابة الصحيحة: ${a.right}</p><p>${a.explain}</p></div>`).join('');if(pct>=80){passed++;localStorage.setItem('blx_passed',passed);let certId='BLX-'+Date.now().toString().slice(-8);document.getElementById('certificate').innerHTML=`<div class="card" id="certprint" style="text-align:center;border:2px solid var(--gold);background:#102b3d;padding:28px"><div style="font-size:30px">🏅</div><h2 style="color:var(--gold)">شهادة إتمام اختبار</h2><p>تشهد منصة BioLab X بأن المتدرب</p><h2 style="color:var(--teal)">${localStorage.getItem('blx_student')||'المتدرب'}</h2><p>قد أتم اختبار مبادئ CBC بنجاح</p><h2>${pct}%</h2><p>رقم الشهادة: ${certId}</p><p>MUSTAFA M HADI · BioLab X</p><small>شهادة تعليمية تجريبية غير معتمدة مهنياً وغير قابلة للتحقق الإلكتروني في هذه النسخة.</small></div><button class="btn primary" onclick="printCertificate()">طباعة / حفظ PDF للشهادة</button>`}document.getElementById('quizresult').innerHTML='<p class="muted">حُفظت النتيجة في هذا المتصفح فقط.</p>';return}let q=qs[qi];document.getElementById('quiz').innerHTML=`<p style="font-size:12px;color:var(--teal)">السؤال ${qi+1} من ${qs.length}</p><b style="font-size:14px">${q[0]}</b>${q[1].map((a,i)=>`<button class="quizopt" onclick="answer(${i})">${a}</button>`).join('')}`}function answer(i){let q=qs[qi];if(i===q[2])score++;answers.push({question:q[0],chosen:q[1][i],right:q[1][q[2]],correct:i===q[2],explain:q[3]});toast((i===q[2]?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+q[3]);qi++;setTimeout(drawQ,350)}
 function printCertificate(){let w=window.open('','_blank');if(!w){toast('اسمح بالنوافذ المنبثقة للطباعة');return}w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>BioLab X Certificate</title><body style="font-family:Arial;text-align:center;padding:50px;border:8px double #168b91;margin:25px"><h1>BioLab X</h1><h2>شهادة إتمام اختبار تعليمي</h2><p>تشهد المنصة بأن المتدرب</p><h1>${localStorage.getItem('blx_student')||'المتدرب'}</h1><p>اجتاز اختبار مبادئ CBC بنجاح</p><h2>${Math.round(score/qs.length*100)}%</h2><p>MUSTAFA M HADI · info_medic7</p><p>شهادة تعليمية تجريبية غير معتمدة مهنياً</p>
+
+/* Prevent browser autofill from exposing an account email in the public contact-name field. */
+(function(){
+ const field=document.getElementById('msgname');
+ if(!field)return;
+ field.value='';
+ field.addEventListener('focus',function(){
+   if(this.value && this.value.includes('@')) this.value='';
+ });
+ window.addEventListener('pageshow',function(){
+   if(field.value && field.value.includes('@')) field.value='';
+ });
+})();
+
 </body></html>`);w.document.close();w.print()}
 function sendMessage(){let n=document.getElementById('msgname').value.trim(),m=document.getElementById('msgtext').value.trim();if(!n||!m){toast('اكتب الاسم والرسالة أولاً');return}let a=JSON.parse(localStorage.getItem('blx_messages')||'[]');a.push({n,m,d:new Date().toLocaleString('ar-IQ')});localStorage.setItem('blx_messages',JSON.stringify(a));document.getElementById('msgname').value='';document.getElementById('msgtext').value='';toast('حُفظت الرسالة محلياً في هذا النموذج');}
 function renderProgress(){document.getElementById('opened').textContent=opened.length;document.getElementById('completed').textContent=completed;document.getElementById('passed').textContent=passed;document.getElementById('percent').textContent=Math.min(100,Math.round((opened.length+completed+passed)/20*100))+'%';document.getElementById('activity').innerHTML=opened.map(x=>`<div class="feature"><div class="featureicon">📘</div><div><b>${x}</b><p>تم فتح ملف التحليل</p></div></div>`).join('')||'<p>ابدأ بفتح تحليل من الموسوعة.</p>'}
