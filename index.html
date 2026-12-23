@@ -604,6 +604,38 @@ body:not(.blx-light) #sim #simsubtitle{color:#c8d8ce!important}
  #sim .steps{gap:8px}
 }
 
+
+/* Critical responsive correction: entry state must never override mobile layout */
+@media(max-width:900px){
+ body.blx-entered .app{display:flex!important;flex-direction:column!important;grid-template-columns:1fr!important;width:100%!important}
+ body.blx-entered .side{position:relative!important;width:100%!important;max-width:100%!important;height:auto!important;min-width:0!important}
+ body.blx-entered .main{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+}
+@media(max-width:520px){
+ body.blx-entered .main{padding:15px 13px 40px!important}
+ body.blx-entered .simstage{padding:14px 10px!important}
+}
+/* Simulator: a single clear column, never a dark low-contrast text slab */
+#sim .simstage{display:block!important;text-align:center!important;min-width:0!important;overflow:hidden!important}
+#sim .simstage>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:720px!important;margin:0 auto!important;gap:10px!important}
+#sim .machine{flex:0 0 auto!important;margin:0 auto!important}
+#sim .steps{width:100%!important;display:flex!important;justify-content:center!important;flex-wrap:wrap!important}
+#sim #simcontrols{width:100%!important;max-width:680px!important;box-sizing:border-box!important}
+#sim #simcontrols p{background:transparent!important}
+body.blx-light #sim .simstage{background:linear-gradient(135deg,#fbfaf5,#e8f0e9)!important;color:#17231c!important}
+body.blx-light #sim .simstage p,body.blx-light #sim .simstage span{color:#26352b!important}
+body.blx-light #sim .machine{background:linear-gradient(145deg,#f6faf7,#b5cfc3)!important}
+body.blx-light #sim .machine .screen{background:#102b2b!important;color:#c8ffe1!important}
+body.blx-light #sim .steps span{background:#fff!important;color:#26352b!important}
+body.blx-light #sim #simcontrols{background:#fff!important;color:#202b23!important}
+body.blx-light #sim #simcontrols p{color:#202b23!important}
+body:not(.blx-light) #sim .simstage{background:linear-gradient(135deg,#1b2c33,#294344)!important}
+body:not(.blx-light) #sim .steps span{background:#263b40!important;color:#f0f4f0!important}
+@media(max-width:900px){
+ #sim .machine{width:180px!important;height:180px!important}
+ #sim #simcontrols p{font-size:14px!important;line-height:2!important}
+}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
