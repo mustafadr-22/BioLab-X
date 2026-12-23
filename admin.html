@@ -2,35 +2,61 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071a2b"><title>BioLab X | دخول الإدارة</title>
+<meta name="theme-color" content="#071a2b"><title>BioLab X | إدارة المالك</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#071522,#10324a);color:#eaf5fb;font-family:Arial,sans-serif}.card{width:min(100%,460px);padding:28px;border:1px solid #24516a;border-radius:22px;background:#102b3d;box-shadow:0 18px 60px #0005}h1{margin:0 0 8px;color:#42d2c2}p{color:#b7cbd8;line-height:1.7}label{display:block;margin:16px 0 7px}input{width:100%;padding:13px;border:1px solid #365b70;border-radius:10px;background:#071a2b;color:white;font-size:16px}button{width:100%;padding:13px;margin-top:14px;border:0;border-radius:10px;background:#32d6c1;color:#06202b;font-weight:bold;font-size:16px;cursor:pointer}.secondary{background:#1d4960;color:#eaf5fb}#msg{min-height:30px;color:#f6c66b;white-space:pre-wrap}.small{font-size:13px;color:#91a9b9}
-</style>
-</head>
-<body><main class="card">
-<h1>BioLab X</h1><h2>بوابة إدارة المالك</h2>
-<p>الدخول مخصص لبريد المالك المعتمد فقط.</p>
-<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" value="mustafadr2112@gmail.com" readonly>
-<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" minlength="8">
-<button id="signin">تسجيل الدخول</button>
-<button id="signup" class="secondary">إنشاء حساب المالك لأول مرة</button>
-<button id="reset" class="secondary">نسيت كلمة المرور؟</button>
-<div id="msg" role="status"></div><p class="small">لن نطلب منك إرسال كلمة المرور في المحادثة. أدخلها هنا فقط بعد فتح الموقع الرسمي.</p>
-<a href="index.html" style="color:#42d2c2">العودة إلى المنصة</a>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:linear-gradient(135deg,#071522,#10324a);color:#eaf5fb;font-family:Arial,sans-serif}.wrap{max-width:1100px;margin:auto}.card{padding:24px;border:1px solid #24516a;border-radius:18px;background:#102b3d;box-shadow:0 12px 35px #0004}h1{color:#42d2c2;margin-top:0}h2{font-size:20px}.login{width:min(100%,460px);margin:4vh auto}.hidden{display:none!important}label{display:block;margin:16px 0 7px}input{width:100%;padding:13px;border:1px solid #365b70;border-radius:10px;background:#071a2b;color:white;font-size:16px}button{padding:12px 18px;border:0;border-radius:10px;background:#32d6c1;color:#06202b;font-weight:bold;font-size:15px;cursor:pointer;margin:8px 4px 0 0}.secondary{background:#1d4960;color:#eaf5fb}#msg{min-height:28px;color:#f6c66b;white-space:pre-wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}.stat{padding:20px;border-radius:14px;background:#12384c;border:1px solid #28576b}.num{font-size:30px;font-weight:bold;color:#42d2c2;margin-top:8px}section{margin:18px 0}table{width:100%;border-collapse:collapse;background:#0b2435;border-radius:12px;overflow:hidden}th,td{padding:11px;text-align:right;border-bottom:1px solid #244456;vertical-align:top}th{color:#42d2c2}td{font-size:14px}.muted{color:#a9c0ce}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.scroll{overflow:auto}
+</style></head>
+<body><div class="wrap">
+<main id="login" class="card login">
+<h1>BioLab X</h1><h2>بوابة إدارة المالك</h2><p class="muted">الدخول مخصص لبريد المالك المعتمد فقط.</p>
+<label for="email">البريد الإلكتروني</label><input id="email" type="email" value="mustafadr2112@gmail.com" readonly>
+<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور">
+<button id="signin">تسجيل الدخول</button><button id="signup" class="secondary">إنشاء حساب المالك لأول مرة</button><button id="reset" class="secondary">نسيت كلمة المرور؟</button><div id="msg" role="status"></div>
+<p class="muted">لا ترسل كلمة المرور لأي شخص أو عبر المحادثة.</p><a href="index.html" style="color:#42d2c2">العودة إلى المنصة</a>
 </main>
+<main id="dashboard" class="hidden">
+<div class="top"><div><h1>لوحة إدارة BioLab X</h1><div class="muted">مرحباً بالمالك — البيانات من قاعدة البيانات المركزية</div></div><div><button id="refresh">تحديث البيانات</button><button id="logout" class="secondary">تسجيل الخروج</button></div></div>
+<div id="dashmsg" class="muted">جارٍ تحميل البيانات...</div>
+<div class="grid">
+<div class="stat">زيارات الموقع<div class="num" id="visits">—</div></div>
+<div class="stat">رسائل الزوار<div class="num" id="messages">—</div></div>
+<div class="stat">محاولات الاختبار<div class="num" id="attempts">—</div></div>
+<div class="stat">الشهادات<div class="num" id="certs">—</div></div>
+<div class="stat">التحاليل المنشورة<div class="num" id="analyses">—</div></div>
+<div class="stat">الأقسام المنشورة<div class="num" id="categories">—</div></div>
+</div>
+<section class="card"><h2>آخر رسائل الزوار</h2><div class="scroll"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>الرسالة</th><th>التاريخ</th></tr></thead><tbody id="messageRows"><tr><td colspan="5">لا توجد بيانات بعد</td></tr></tbody></table></div></section>
+<section class="card"><h2>آخر محاولات الاختبار</h2><div class="scroll"><table><thead><tr><th>الاختبار</th><th>الدرجة</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody id="attemptRows"><tr><td colspan="4">لا توجد بيانات بعد</td></tr></tbody></table></div></section>
+</main></div>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 const supabase=createClient('https://mpskscimtfjvlvbfasab.supabase.co','sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh');
-const OWNER='mustafadr2112@gmail.com';
-const email=document.querySelector('#email'), password=document.querySelector('#password'), msg=document.querySelector('#msg');
-function say(t){msg.textContent=t}
-async function check(session){
- if(!session?.user){return}
- if((session.user.email||'').toLowerCase()!==OWNER){await supabase.auth.signOut();say('هذا البريد غير مخوّل للدخول إلى الإدارة.');return}
- say('تم التحقق من البريد. جارٍ تجهيز لوحة الإدارة...');
+const OWNER='mustafadr2112@gmail.com', $=s=>document.querySelector(s);
+function say(t){$('#msg').textContent=t}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function count(table,filter){let q=supabase.from(table).select('id',{count:'exact',head:true});if(filter)q=q.eq(filter[0],filter[1]);const {count,error}=await q;if(error)throw error;return count??0}
+async function loadDashboard(){
+ $('#dashmsg').textContent='جارٍ تحميل البيانات...';
+ try{
+ const [v,m,a,c,an,cat]=await Promise.all([count('page_visits'),count('contact_messages'),count('quiz_attempts'),count('certificates'),count('analyses',['is_published',true]),count('analysis_categories',['is_published',true])]);
+ [['#visits',v],['#messages',m],['#attempts',a],['#certs',c],['#analyses',an],['#categories',cat]].forEach(([s,n])=>$(s).textContent=n.toLocaleString('en'));
+ const [mr,ar]=await Promise.all([supabase.from('contact_messages').select('sender_name,email,phone,message,created_at').order('created_at',{ascending:false}).limit(10),supabase.from('quiz_attempts').select('quiz_id,score,total_questions,passed,created_at').order('created_at',{ascending:false}).limit(10)]);
+ if(mr.error)throw mr.error;if(ar.error)throw ar.error;
+ $('#messageRows').innerHTML=mr.data.length?mr.data.map(x=>'<tr><td>'+safe(x.sender_name)+'</td><td>'+safe(x.email)+'</td><td>'+safe(x.phone)+'</td><td>'+safe(x.message)+'</td><td>'+new Date(x.created_at).toLocaleString('ar-IQ')+'</td></tr>').join(''):'<tr><td colspan="5">لا توجد رسائل حالياً</td></tr>';
+ $('#attemptRows').innerHTML=ar.data.length?ar.data.map(x=>'<tr><td>'+safe(x.quiz_id)+'</td><td>'+safe(x.score)+' / '+safe(x.total_questions)+'</td><td>'+(x.passed?'ناجح':'لم يجتز')+'</td><td>'+new Date(x.created_at).toLocaleString('ar-IQ')+'</td></tr>').join(''):'<tr><td colspan="4">لا توجد محاولات حالياً</td></tr>';
+ $('#dashmsg').textContent='تم تحديث البيانات بنجاح.';
+ }catch(e){$('#dashmsg').textContent='تعذر تحميل بعض البيانات: '+(e.message||'خطأ غير معروف')+' — تأكد من تسجيل الخروج ثم الدخول مجدداً لتحديث صلاحيات الحساب.'}
 }
-document.querySelector('#signin').onclick=async()=>{say('جارٍ التحقق...');const {data,error}=await supabase.auth.signInWithPassword({email:OWNER,password:password.value});if(error){say(error.message);return}await check(data.session)};
-document.querySelector('#signup').onclick=async()=>{if(password.value.length<8){say('اختر كلمة مرور لا تقل عن 8 أحرف.');return}say('جارٍ إنشاء حساب المالك...');const {data,error}=await supabase.auth.signUp({email:OWNER,password:password.value,options:{emailRedirectTo:location.origin+location.pathname}});if(error){say(error.message);return}say(data.session?'تم إنشاء الحساب. يمكنك تسجيل الدخول.':'أرسلنا رسالة تأكيد إلى بريدك الإلكتروني. افتحها لتأكيد الحساب ثم ارجع وسجّل الدخول.')};
-document.querySelector('#reset').onclick=async()=>{say('جارٍ إرسال رابط الاستعادة...');const {error}=await supabase.auth.resetPasswordForEmail(OWNER,{redirectTo:location.origin+location.pathname});say(error?error.message:'إذا كان الحساب موجوداً، سيصلك رابط استعادة إلى بريد المالك.')};
-const {data:{session}}=await supabase.auth.getSession();await check(session);
+async function showSession(session){
+ if(!session?.user){$('#login').classList.remove('hidden');$('#dashboard').classList.add('hidden');return}
+ if((session.user.email||'').toLowerCase()!==OWNER){await supabase.auth.signOut();say('هذا البريد غير مخوّل.');return}
+ const role=session.user.app_metadata?.role;
+ if(role!=='admin'){say('تم الدخول، لكن صلاحية المالك لم تصل بعد. سجّل الخروج ثم ادخل مجدداً.');return}
+ $('#login').classList.add('hidden');$('#dashboard').classList.remove('hidden');await loadDashboard();
+}
+$('#signin').onclick=async()=>{say('جارٍ التحقق...');const {data,error}=await supabase.auth.signInWithPassword({email:OWNER,password:$('#password').value});if(error){say(error.message);return}await showSession(data.session)};
+$('#signup').onclick=async()=>{if($('#password').value.length<8){say('اختر كلمة مرور لا تقل عن 8 أحرف.');return}say('جارٍ إنشاء الحساب...');const {data,error}=await supabase.auth.signUp({email:OWNER,password:$('#password').value,options:{emailRedirectTo:location.origin+location.pathname}});say(error?error.message:(data.session?'تم إنشاء الحساب. سجّل الدخول الآن.':'تم إرسال رسالة التأكيد إلى بريدك.'))};
+$('#reset').onclick=async()=>{const {error}=await supabase.auth.resetPasswordForEmail(OWNER,{redirectTo:location.origin+location.pathname});say(error?error.message:'إذا كان الحساب موجوداً فستصلك رسالة استعادة.')};
+$('#refresh').onclick=loadDashboard;$('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
+const {data:{session}}=await supabase.auth.getSession();await showSession(session);
 </script></body></html>
