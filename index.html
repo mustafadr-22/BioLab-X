@@ -660,6 +660,35 @@ body:not(.blx-light) #sim .sim-stage-copy p{
  color:#e1ebe4!important;font-size:15px!important;font-weight:600!important;line-height:2.05!important
 }
 
+
+/* Landing page readability + raised test-tube entry button */
+body.blx-light .blx-land-copy h1{color:#292f2b!important}
+body.blx-light .blx-land-copy h1 span{color:#176f65!important}
+body.blx-light .blx-land-copy p{color:#414b45!important;font-weight:600!important}
+body.blx-light .blx-land-copy .eyebrow{color:#286e62!important;font-weight:900}
+body.blx-light .blx-land-points span{color:#30473e!important;background:#e4eee7!important;border-color:#b9cec1!important;font-weight:800}
+body.blx-light .blx-owner{color:#285e50!important}
+body.blx-light .blx-social{color:#315d54!important;font-weight:700}
+body:not(.blx-light) .blx-land-copy p{color:#d5e1e6!important}
+body:not(.blx-light) .blx-land-points span{color:#e2f0f2!important}
+body:not(.blx-light) .blx-social{color:#b8d6d8!important}
+.blx-enter{
+ display:flex!important;align-items:center;justify-content:center;gap:13px;
+ min-height:68px;padding:12px 25px!important;border:1px solid #238b80!important;
+ border-radius:17px!important;
+ background:linear-gradient(145deg,#8fe0c8 0%,#48bda9 48%,#258d83 100%)!important;
+ color:#123b35!important;font-size:17px!important;font-weight:900!important;
+ box-shadow:0 7px 0 #176b64,0 12px 22px #123d3540,inset 0 2px 0 #ffffffb8,inset 0 -4px 8px #145e5838!important;
+ text-shadow:0 1px 0 #ffffff80;transform:translateY(0);
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
+}
+.blx-enter:hover{transform:translateY(-3px)!important;filter:brightness(1.04);box-shadow:0 10px 0 #176b64,0 18px 28px #123d3545,inset 0 2px 0 #ffffffc9!important}
+.blx-enter:active{transform:translateY(4px)!important;box-shadow:0 2px 0 #176b64,0 5px 12px #123d3535,inset 0 2px 5px #145e5838!important}
+.blx-tube{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#f5fffc,#c6eee3);font-size:27px;box-shadow:0 4px 8px #174f4640,inset 0 2px 3px #fff}
+.blx-enter-arrow{font-size:21px;font-weight:900;margin-inline-start:2px}
+@media(max-width:760px){.blx-enter{min-height:62px!important;font-size:16px!important}.blx-tube{width:38px;height:38px;font-size:25px}}
+@media(prefers-reduced-motion:reduce){.blx-enter{transition:none}}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
@@ -670,7 +699,7 @@ body:not(.blx-light) #sim .sim-stage-copy p{
    <h1>اكتشف عالم<br><span>المختبرات الطبية</span></h1>
    <p>منصة تعليمية تفاعلية تجمع موسوعة التحاليل الطبية، المبادئ العلمية، خطوات العمل المختبري والمحاكاة الافتراضية؛ لتتعلم بثقة من العينة إلى النتيجة.</p>
    <div class="blx-land-points"><span>🧬 علوم الجينات وDNA</span><span>🔬 التحاليل الطبية</span><span>🧪 محاكاة المختبر</span></div>
-   <button class="blx-enter" id="blxEnter">دخول إلى المنصة <span aria-hidden="true">←</span></button>
+   <button class="blx-enter" id="blxEnter"><span class="blx-tube" aria-hidden="true">🧪</span><span>دخول إلى المنصة</span><span class="blx-enter-arrow" aria-hidden="true">←</span></button>
    <div class="blx-owner">MUSTAFA M HADI</div><a class="blx-social" href="https://instagram.com/info_medic7" target="_blank" rel="noopener noreferrer">◎ @info_medic7 · الصفحة الطبية</a>
   </div>
   <div class="blx-art" aria-label="رسم توضيحي للحمض النووي وأدوات المختبر">
