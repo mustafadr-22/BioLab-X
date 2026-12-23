@@ -86,3 +86,6 @@ This archive is a static site bundle. To obtain a public URL, publish the `biola
 - Disabled the browser-only admin gate and replaced `admin.html` with a safe temporary notice.
 - The admin dashboard must remain disabled until server-side authentication and owner authorization are integrated with the backend.
 - Do not re-enable admin by adding a password to HTML or JavaScript.
+
+
+Scientific content update: reviewed test-specific profiles are being expanded in audited batches; reference intervals must always follow the local validated method and reagent IFU.
