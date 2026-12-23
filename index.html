@@ -489,6 +489,12 @@ body:not(.blx-light) .detail p,body:not(.blx-light) .detail li{color:#c4cfca}
 body:not(.blx-light) h1,body:not(.blx-light) h2,body:not(.blx-light) h3,
 body:not(.blx-light) .dept h3,body:not(.blx-light) .test h3{color:#f0f3f0}
 
+
+/* Once the visitor enters, remove the welcome screen from layout entirely.
+   Keep it visible only before entry; page navigation must stay inside the app. */
+body.blx-entered .blx-landing{display:none!important}
+body.blx-entered .app{display:grid}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
