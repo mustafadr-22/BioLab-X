@@ -941,6 +941,133 @@ body.blx-light .sim-stage-copy,body.blx-light .sim-stage-copy h3,body.blx-light 
 }
 body.blx-light .sim-stage-copy h3,body.blx-light .sim-stage-copy p{background:transparent!important;color:#12354e!important}
 
+
+/* BioLab X — complete dashboard redesign, matching the approved reference */
+:root{--blx-emerald:#079b72;--blx-green:#16b981;--blx-blue:#168fc8;--blx-ink:#102f50;--blx-soft:#e9f7fc}
+body.blx-light{
+ color-scheme:light;--bg:#edf7fc;--panel:#fff;--panel2:#eaf5fb;--line:#c8e2ee;
+ --text:#102f50;--muted:#46657d;--teal:#078b70;--blue:#168fc8;
+ --gold:#8b6a32;--red:#c04c60;--shadow:0 12px 30px rgba(22,86,125,.12);
+ background:linear-gradient(135deg,#dff1fb 0%,#f9fdff 48%,#e4f8f0 100%)!important;color:#102f50!important
+}
+body.blx-light .app{grid-template-columns:292px minmax(0,1fr);background:transparent!important}
+body.blx-light .side{
+ background:linear-gradient(180deg,#e2f2fb 0%,#f9fdff 52%,#e5f8f1 100%)!important;
+ border-left:1px solid #c7e2ed!important;padding:22px 17px!important;
+ box-shadow:-10px 0 34px rgba(25,94,126,.06)
+}
+body.blx-light .brand{padding:8px 7px 20px;margin-bottom:18px!important;border-bottom:1px solid #c8e4ed}
+body.blx-light .brand b{color:#0d3152!important;font-size:23px!important;font-weight:900}
+body.blx-light .brand small{color:#3f6c85!important;font-weight:700}
+body.blx-light .logo,body.blx-light .brandmark,body.blx-light .blx-mini-logo{
+ background:linear-gradient(145deg,#e4f6ff,#cceee7)!important;color:#087d75!important;
+ border:1px solid #b8e1e7!important;box-shadow:0 8px 22px rgba(22,113,145,.16)!important;overflow:hidden
+}
+body.blx-light .nav{gap:10px!important;margin:14px 0 24px!important}
+body.blx-light .nav button{
+ width:100%;min-height:49px;padding:10px 13px!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#fff 0%,#edf7fc 100%)!important;
+ color:#173d5b!important;border:1px solid #c5dfeb!important;
+ box-shadow:0 4px 0 #c5dce8,0 7px 14px rgba(26,86,118,.09)!important;
+ font-size:13px!important;font-weight:800!important;transition:transform .18s,box-shadow .18s
+}
+body.blx-light .nav button:hover{transform:translateY(-2px);box-shadow:0 6px 0 #b8d9e5,0 12px 18px #1a567622!important}
+body.blx-light .nav button.active{
+ background:linear-gradient(120deg,#079b72,#13a8a0)!important;color:#fff!important;
+ border-color:#079b72!important;box-shadow:0 4px 0 #08785f,0 8px 18px #079b7233!important
+}
+body.blx-light .nav .ico{font-size:18px!important}
+body.blx-light .main{padding:24px 28px 55px!important;background:transparent!important;min-width:0}
+body.blx-light .top{background:rgba(255,255,255,.78)!important;border:1px solid #cfe4ef!important;border-radius:18px;padding:12px 17px!important;box-shadow:0 5px 18px #245d7d0c;margin-bottom:22px}
+body.blx-light .crumb,body.blx-light .profile,body.blx-light .who{color:#244761!important}
+body.blx-light .profile small{color:#54738a!important}
+body.blx-light #home .brand-intro{display:none!important}
+body.blx-light #home .hero{
+ min-height:330px;display:flex;flex-direction:column;justify-content:center;
+ padding:38px 42px!important;margin:0 0 24px!important;overflow:hidden;position:relative;
+ border:2px solid #b8e4ed!important;border-radius:28px!important;
+ background:linear-gradient(112deg,#08b98b 0%,#61d9e4 24%,#d9f3fb 54%,#fff 100%)!important;
+ box-shadow:0 16px 34px rgba(28,108,145,.16)!important;color:#102f50!important
+}
+body.blx-light #home .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8% 12%,#fff9,transparent 28%),linear-gradient(90deg,transparent 35%,#ffffff66 100%);pointer-events:none}
+body.blx-light #home .hero .eyebrow,body.blx-light #home .hero h1,body.blx-light #home .hero p,body.blx-light #home .heroactions{position:relative;z-index:2;max-width:62%;text-align:right}
+body.blx-light #home .hero .eyebrow{color:#075c58!important;font-size:11px;font-weight:900;letter-spacing:1.2px}
+body.blx-light #home .hero h1{color:#102f50!important;font-size:clamp(30px,3.2vw,43px)!important;line-height:1.45!important;font-weight:900!important;margin:8px 0 10px}
+body.blx-light #home .hero p{color:#244b66!important;font-size:15px!important;line-height:2!important;max-width:58%!important}
+body.blx-light #home .hero-art{
+ width:34%;height:88%;left:2%;top:6%;border:0!important;border-radius:24px!important;
+ background:radial-gradient(circle,#ffffffa8,#ffffff00 70%);box-shadow:none!important;
+ color:#087f9e!important;opacity:1!important;z-index:1
+}
+body.blx-light #home .hero-art svg{width:100%;height:100%;filter:drop-shadow(0 12px 14px #176d8933)}
+body.blx-light .heroactions{display:flex;gap:13px;margin-top:14px}
+body.blx-light .btn{border-radius:15px!important;padding:12px 20px!important;font-size:13px!important;font-weight:800!important}
+body.blx-light .btn.primary{background:linear-gradient(115deg,#079b72,#168fc8)!important;color:#fff!important;box-shadow:0 5px 0 #08765e,0 10px 18px #087d6b2b!important}
+body.blx-light .stats{gap:14px!important;margin:24px 0 30px!important}
+body.blx-light .stat,body.blx-light .card,body.blx-light .dept,body.blx-light .test,body.blx-light .feature{
+ background:linear-gradient(145deg,#fff 0%,#f1f9fd 70%,#e8f8f1 100%)!important;
+ border:1px solid #c8e2ed!important;border-radius:21px!important;color:#123653!important;
+ box-shadow:0 7px 0 #d7eaf1,0 12px 24px rgba(27,89,120,.09)!important
+}
+body.blx-light .stat{padding:20px!important;min-height:115px}
+body.blx-light .stat small{color:#45677f!important;font-size:12px!important;font-weight:800}
+body.blx-light .stat strong{color:#0e3153!important;font-size:31px!important;font-weight:900}
+body.blx-light .stat em{color:#16856f!important;font-style:normal}
+body.blx-light .sectionhead{margin:28px 0 16px!important;align-items:center}
+body.blx-light .sectionhead h2{color:#087f65!important;font-size:24px!important;font-weight:900!important}
+body.blx-light .sectionhead p{color:#45677f!important;font-size:13px!important}
+body.blx-light .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+body.blx-light .dept{padding:20px!important;min-height:145px;transition:transform .18s,box-shadow .18s}
+body.blx-light .dept:hover,body.blx-light .test:hover{transform:translateY(-3px);box-shadow:0 10px 0 #cce3ec,0 17px 28px #1c648022!important}
+body.blx-light .dept h3,body.blx-light .test h3{color:#123653!important;font-size:16px!important;font-weight:900!important}
+body.blx-light .dept p,body.blx-light .test p{color:#45677f!important;font-size:12px!important;line-height:1.9}
+body.blx-light .dept .symbol,body.blx-light .featureicon{
+ background:linear-gradient(145deg,#d5f4e9,#d9effb)!important;color:#087d75!important;
+ border:1px solid #b9e3e2!important;border-radius:16px!important
+}
+body.blx-light .testlist{gap:13px!important}
+body.blx-light .test{padding:18px!important}
+body.blx-light .lower{gap:18px!important}
+body.blx-light .feature{padding:13px!important;margin:10px 0!important;box-shadow:none!important}
+body.blx-light .progress{background:#d9eaf1!important}
+body.blx-light .progress span{background:linear-gradient(90deg,#0aa779,#1c9bd0)!important}
+body.blx-light .tag{background:#dff5ed!important;color:#08735e!important;border:1px solid #bce5d7!important}
+body.blx-light input,body.blx-light textarea,body.blx-light select{background:#fff!important;color:#123653!important;border:1px solid #bad9e7!important;border-radius:13px!important}
+body.blx-light input::placeholder,body.blx-light textarea::placeholder{color:#668397!important}
+body.blx-light h1,body.blx-light h2,body.blx-light h3,body.blx-light h4{color:#123653!important}
+body.blx-light p,body.blx-light li,body.blx-light label,body.blx-light small{color:inherit}
+body.blx-light .footer{color:#496a80!important}
+body.blx-light .blx-landing{background:linear-gradient(135deg,#dff1fb,#fff 52%,#e3f8ef)!important}
+body.blx-light .blx-land-card{background:linear-gradient(115deg,#08b98b 0%,#75dce7 22%,#e3f5fb 54%,#fff 100%)!important;border:2px solid #b8e4ed!important;box-shadow:0 16px 35px #1c668822!important}
+body.blx-light .blx-land-copy h1{color:#102f50!important}
+body.blx-light .blx-land-copy h1 span{color:#087f65!important}
+body.blx-light .blx-land-copy p{color:#244b66!important}
+body.blx-light .blx-land-points span{background:#e4f8f1!important;color:#15516a!important;border:1px solid #bfe6dd!important}
+body.blx-light .blx-enter{background:linear-gradient(115deg,#079b72,#168fc8)!important;color:#fff!important;border:0!important;box-shadow:0 5px 0 #08765e,0 12px 24px #087d6b35!important}
+body.blx-light .blx-theme,body.blx-light .blx-main-theme{background:linear-gradient(120deg,#fff,#eaf6fc)!important;color:#16435d!important;border:1px solid #bddce6!important;border-radius:999px!important}
+@media(max-width:1000px){
+ body.blx-light .app{grid-template-columns:1fr!important}
+ body.blx-light .side{position:relative!important;height:auto!important;padding:12px 14px!important}
+ body.blx-light .brand{padding:4px 6px 10px!important;margin:0!important;border:0!important}
+ body.blx-light .nav{display:flex!important;flex-direction:row!important;overflow-x:auto!important;gap:8px!important;margin:10px 0!important;padding:4px 2px 9px}
+ body.blx-light .nav button{width:auto!important;min-width:max-content!important;min-height:43px!important;padding:8px 13px!important}
+ body.blx-light .main{padding:16px 14px 40px!important}
+ body.blx-light #home .hero{padding:25px!important;min-height:300px}
+ body.blx-light #home .hero .eyebrow,body.blx-light #home .hero h1,body.blx-light #home .hero p,body.blx-light #home .heroactions{max-width:66%}
+ body.blx-light .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ body.blx-light #home .hero{min-height:0;padding:22px 18px!important}
+ body.blx-light #home .hero .eyebrow,body.blx-light #home .hero h1,body.blx-light #home .hero p,body.blx-light #home .heroactions{max-width:100%!important}
+ body.blx-light #home .hero-art{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:165px!important;opacity:.9!important;margin:8px auto 0}
+ body.blx-light #home .hero h1{font-size:28px!important}
+ body.blx-light #home .hero p{font-size:13px!important}
+ body.blx-light .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.blx-light .grid{grid-template-columns:1fr!important}
+ body.blx-light .sectionhead h2{font-size:20px!important}
+ body.blx-light .top{padding:10px!important}
+}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
