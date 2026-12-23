@@ -1138,7 +1138,7 @@ body.blx-light .detail .card .tag{background:#e3f4fb!important;color:#087b78!imp
   </div>
  </div>
 </div>
-<div id="learnerGate" class="learner-gate" hidden><div class="learner-gate-backdrop"></div><section class="learner-gate-card" role="dialog" aria-modal="true" aria-labelledby="learnerGateTitle"><div class="learner-gate-icon">🧪</div><span class="eyebrow">WELCOME TO BIOLAB X</span><h2 id="learnerGateTitle">أهلاً بك في BioLab X</h2><p>قبل الدخول، اكتب اسمك الثلاثي أو الاسم الذي تريد ظهوره في سجل المتدربين ونتائج الاختبارات.</p><label for="learnerName">اسم المتدرب</label><input id="learnerName" maxlength="160" autocomplete="name" placeholder="اكتب اسمك هنا"><div id="learnerGateMsg" role="status"></div><button type="button" id="learnerContinue" class="btn primary">حفظ الاسم والدخول إلى المنصة ←</button><small>سيظهر اسمك ودرجات اختباراتك في لوحة إدارة المنصة.</small></section></div>
+<div id="learnerGate" class="learner-gate" hidden><div class="learner-gate-backdrop"></div><section class="learner-gate-card" role="dialog" aria-modal="true" aria-labelledby="learnerGateTitle"><div class="learner-gate-icon">🧪</div><span class="eyebrow">WELCOME TO BIOLAB X</span><h2 id="learnerGateTitle">أهلاً بك في BioLab X</h2><p>قبل الدخول، اكتب اسمك كما تريد ظهوره في المنصة والاختبارات.</p><label for="learnerName">الاسم</label><input id="learnerName" maxlength="160" autocomplete="name" placeholder="اكتب اسمك هنا"><div id="learnerGateMsg" role="status"></div><button type="button" id="learnerContinue" class="btn primary">حفظ الاسم والدخول إلى المنصة ←</button><small></small></section></div>
 <div class="blx-dna-transition" id="blxDnaTransition" aria-hidden="true">
 <svg viewBox="0 0 400 400" role="img" aria-label="انتقال الحمض النووي">
 <circle class="orbit" cx="200" cy="200" r="165"/>
@@ -2097,7 +2097,7 @@ lab3dChangeDept();
   setTimeout(function(){body.classList.add('blx-entered');body.classList.remove('blx-transitioning');if(landing)landing.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});if(typeof window.bioLab3DRender==='function')window.bioLab3DRender();busy=false;},reduced?80:1750);
  }
  const gate=document.getElementById('learnerGate'),nameInput=document.getElementById('learnerName'),gateMsg=document.getElementById('learnerGateMsg');
- try{const saved=localStorage.getItem('blx_learner_name')||'';if(saved){nameInput.value=saved;const who=document.querySelector('.profile .who b');if(who)who.textContent=saved;const sub=document.querySelector('.profile .who small');if(sub)sub.textContent='متدرب مسجل';}}catch(e){}
+ try{const saved=localStorage.getItem('blx_learner_name')||'';if(saved){nameInput.value=saved;const who=document.querySelector('.profile .who b');if(who)who.textContent=saved;const sub=document.querySelector('.profile .who small');if(sub)sub.textContent='مستخدم المنصة';}}catch(e){}
  document.addEventListener('click',function(e){
   const toggle=e.target.closest('[data-theme-toggle]');
   if(toggle){e.preventDefault();setTheme(body.classList.contains('blx-light')?'dark':'light');return}
@@ -2114,10 +2114,10 @@ lab3dChangeDept();
    if(!response.ok)throw new Error('HTTP '+response.status);
    localStorage.setItem('blx_learner_name',n);localStorage.setItem('blx_student',n);
    const who=document.querySelector('.profile .who b');if(who)who.textContent=n;
-   const sub=document.querySelector('.profile .who small');if(sub)sub.textContent='متدرب مسجل';
+   const sub=document.querySelector('.profile .who small');if(sub)sub.textContent='مستخدم المنصة';
    const student=document.getElementById('studentname');if(student)student.value=n;
    gate.hidden=true;enterPlatform();
-  }catch(err){gateMsg.textContent='تعذر تسجيل الاسم حالياً. تحقق من الاتصال وحاول مرة أخرى.';console.error('Learner registration failed',err);}
+  }catch(err){gateMsg.textContent='تعذر الحفظ ('+(err.message||'خطأ اتصال')+'). أعد المحاولة.';console.error('Learner registration failed',err);}
   finally{btn.disabled=false;btn.textContent='حفظ الاسم والدخول إلى المنصة ←';}
  });
  nameInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('learnerContinue').click()});
