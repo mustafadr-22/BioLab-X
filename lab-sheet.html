@@ -40,7 +40,8 @@
 <p class="notice">تنبيه: BioLab X منصة تعليمية. بيانات المريض والنتائج في هذا النموذج افتراضية ولا تمثل نظام معلومات مختبر (LIS) معتمداً، ولا تُستخدم لتشخيص أو علاج مريض حقيقي. يجب اعتماد القيم المرجعية والإجراءات من SOP وIFU المحليين.</p>
 </main>
 <script>
-const p=new URLSearchParams(location.search),get=k=>p.get(k)||'يراجع دليل المختبر وIFU المعتمد.';
+const p=new URLSearchParams(location.search);let saved={};try{saved=JSON.parse(sessionStorage.getItem('blx_active_lab_sheet')||'{}')}catch(e){}
+const get=k=>saved[k]||p.get(k)||'هذه المعلومة غير متوفرة لهذا الفحص حالياً.';
 const test=get('test'),name=get('name'),dept=get('dept');
 document.title='BioLab X | '+test;document.getElementById('title').textContent='مختبر '+test;document.getElementById('subtitle').textContent=name+' · '+dept+' · صفحة تدريب منفصلة عن الموسوعة';
 for(const [id,key] of [['description','description'],['sample','sample'],['principle','principle'],['reference','reference'],['high','high'],['low','low'],['interference','interference'],['sop','sop'],['method','method']])document.getElementById(id).textContent=get(key);
