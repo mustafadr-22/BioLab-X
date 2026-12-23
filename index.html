@@ -1076,6 +1076,40 @@ body.blx-light .detail .card h3:after{content:"";display:block;width:54px;height
 body.blx-light .detail .card p{color:#294d66!important;line-height:2.05!important;font-size:13px!important}
 body.blx-light .detail .card .tag{background:#e3f4fb!important;color:#087b78!important}
 
+
+/* Mobile navigation and always-visible glossary */
+@media(max-width:760px){
+ body .app{display:flex!important;flex-direction:column!important}
+ body .side{position:relative!important;width:100%!important;height:auto!important;min-height:0!important;padding:10px 12px!important;overflow:visible!important}
+ body .brand{justify-content:center!important;margin:0!important;padding:4px 0 9px!important}
+ body .brand small{font-size:9px!important}
+ body .navlabel{display:block!important;margin:8px 4px 5px!important;font-size:10px!important}
+ body .nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:6px 0 8px!important;overflow:visible!important}
+ body .nav button{width:100%!important;min-width:0!important;min-height:45px!important;white-space:normal!important;justify-content:flex-start!important;text-align:right!important;padding:9px 10px!important;font-size:12px!important;line-height:1.5!important;border:1px solid #c8e0e8!important;background:linear-gradient(145deg,#fff,#e8f5f8)!important;color:#173d55!important;border-radius:13px!important;box-shadow:0 3px 0 #c9e0e8!important}
+ body .nav button.active{background:linear-gradient(120deg,#0aa77d,#168fc8)!important;color:#fff!important;border-color:#138f91!important}
+ body .nav .ico{flex:0 0 20px!important}
+ body .main{width:100%!important;padding:12px 12px 32px!important;min-width:0!important}
+ body .top{flex-wrap:wrap!important;gap:8px!important;margin-bottom:14px!important}
+ body .sectionhead{margin:12px 0!important}
+ body .sectionhead h2{font-size:20px!important}
+ body .glossary-list{grid-template-columns:1fr!important;gap:10px!important}
+ body .glossary-entry{padding:14px!important}
+ body .glossary-entry p{font-size:14px!important;line-height:1.9!important}
+ body .glossary-entry h3{font-size:15px!important}
+ body .sidefoot{display:none!important}
+}
+@media(min-width:761px){
+ .glossary-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.glossary-intro{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px;padding:13px 15px;border-radius:14px;background:linear-gradient(110deg,#e1f5ee,#e4f2fb,#fff);border:1px solid #c6e5e8;color:#173d55}
+.glossary-intro b{color:#087c68;font-size:14px}.glossary-intro span{font-size:12px;color:#45677d}
+.glossary-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.glossary-entry{min-width:0;padding:16px;border-radius:15px;background:linear-gradient(145deg,#fff,#eff8fb);border:1px solid #c9e2e9;box-shadow:0 4px 0 #d9eaf0,0 9px 18px #24566b0c}
+.glossary-entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.glossary-entry-head b{font-size:19px;color:#087e8b;letter-spacing:.3px}
+.glossary-entry-head span{font-size:11px;color:#08735e;background:#e1f5ed;border-radius:20px;padding:5px 9px}
+.glossary-entry h3{font-size:14px;color:#173d55;margin:9px 0 6px}
+.glossary-entry p{font-size:13px;line-height:1.85;color:#38596d;margin:0}
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
@@ -1170,12 +1204,101 @@ body.blx-light .detail .card .tag{background:#e3f4fb!important;color:#087b78!imp
 <div class="footer"><div style="margin-bottom:8px"><b style="color:var(--teal)">MUSTAFA M HADI</b> · <a href="https://instagram.com/info_medic7" target="_blank" rel="noopener" style="color:var(--teal)">@info_medic7</a></div>BioLab X © 2026 · جميع الحقوق محفوظة لـ MUSTAFA M HADI · Medical Education | info_medic7 · جميع الحالات والنتائج بيانات تدريبية اصطناعية</div>
 <section id="glossary" class="page">
  <div class="sectionhead"><div><span class="eyebrow">LABORATORY GLOSSARY</span><h2>الاختصارات العلمية والعملية</h2><p>قاموس مبسط للاختصارات والمصطلحات المستخدمة في موسوعة التحاليل، سحب العينات، ضبط الجودة، الأجهزة، والمحاكاة العملية.</p></div></div>
- <div class="card" style="padding:16px;margin-bottom:14px">
-  <label for="glossary-search"><b>ابحث عن اختصار أو معناه</b></label>
-  <input id="glossary-search" class="input" type="search" placeholder="مثال: SOP أو ضبط الجودة أو CBC" oninput="renderGlossary()" style="width:100%;margin-top:8px">
-  <div id="glossary-count" class="muted" style="margin-top:8px"></div>
- </div>
- <div id="glossary-list" class="grid"></div>
+ <div class="glossary-intro"><b>94 مصطلحاً علمياً وعملياً</b><span>مرتبة للقراءة مباشرة، دون الحاجة إلى البحث.</span></div>
+ <div id="glossary-list" class="glossary-list"><article class="glossary-entry"><div class="glossary-entry-head"><b>SOP</b><span>إجراء التشغيل القياسي</span></div><h3>Standard Operating Procedure</h3><p>وثيقة معتمدة تشرح تنفيذ العمل خطوة بخطوة، والمسؤوليات، ومعايير القبول والتوثيق.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>IFU</b><span>تعليمات الاستخدام</span></div><h3>Instructions for Use</h3><p>تعليمات الشركة المصنّعة الخاصة بالكِت أو الجهاز؛ تشمل العينة والتحضير والتشغيل والتحذيرات.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>QC</b><span>ضبط الجودة</span></div><h3>Quality Control</h3><p>مواد أو إجراءات تتحقق من أن أداء الفحص ضمن حدود القبول قبل اعتماد نتائج المرضى.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>QA</b><span>ضمان الجودة</span></div><h3>Quality Assurance</h3><p>نظام شامل يمنع الأخطاء ويراقب جودة جميع مراحل العمل من طلب الفحص حتى التقرير.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>IQC</b><span>ضبط الجودة الداخلي</span></div><h3>Internal Quality Control</h3><p>متابعة يومية/دورية داخل المختبر باستخدام مواد ضبط معروفة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>EQA</b><span>تقييم الجودة الخارجي</span></div><h3>External Quality Assessment</h3><p>مقارنة أداء المختبر مع مختبرات أخرى أو جهة تقييم خارجية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>PT</b><span>اختبار الكفاءة</span></div><h3>Proficiency Testing</h3><p>عينات مجهولة القيمة ترسلها جهة خارجية لتقييم دقة أداء المختبر.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>CLSI</b><span>معهد المعايير السريرية والمخبرية</span></div><h3>Clinical and Laboratory Standards Institute</h3><p>منظمة تصدر معايير وإرشادات للمختبرات مثل جمع العينات واختبارات الحساسية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>EUCAST</b><span>اللجنة الأوروبية لاختبار حساسية مضادات الميكروبات</span></div><h3>European Committee on Antimicrobial Susceptibility Testing</h3><p>تصدر جداول ومعايير تفسير حساسية الجراثيم للمضادات.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>WHO</b><span>منظمة الصحة العالمية</span></div><h3>World Health Organization</h3><p>جهة دولية تصدر إرشادات صحية ومخبرية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>CDC</b><span>مراكز مكافحة الأمراض والوقاية منها</span></div><h3>Centers for Disease Control and Prevention</h3><p>جهة مرجعية للصحة العامة ومكافحة العدوى والأمراض.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>ISO</b><span>المنظمة الدولية للتوحيد القياسي</span></div><h3>International Organization for Standardization</h3><p>تصدر معايير أنظمة الجودة والكفاءة مثل ISO 15189 للمختبرات الطبية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>LIS</b><span>نظام معلومات المختبر</span></div><h3>Laboratory Information System</h3><p>برنامج لإدارة طلبات الفحوص والعينات والنتائج والتقارير.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>LIMS</b><span>نظام إدارة معلومات المختبر</span></div><h3>Laboratory Information Management System</h3><p>نظام أوسع لإدارة سير العينات والبيانات والمخزون والتتبع بحسب المنصة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>TAT</b><span>زمن إنجاز الفحص</span></div><h3>Turnaround Time</h3><p>المدة بين نقطة البداية المحددة في سياسة المختبر وإتاحة النتيجة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>STAT</b><span>طلب عاجل</span></div><h3>Urgent / Immediate</h3><p>وصف لطلب يحتاج أولوية وسرعة وفق سياسة المختبر؛ لا يعني تجاوز إجراءات السلامة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>PPE</b><span>معدات الوقاية الشخصية</span></div><h3>Personal Protective Equipment</h3><p>مثل القفازات ومعطف المختبر وواقي العين والكمامة حسب تقييم المخاطر.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>MSDS / SDS</b><span>نشرة بيانات سلامة المادة</span></div><h3>Material Safety Data Sheet / Safety Data Sheet</h3><p>وثيقة مخاطر المادة الكيميائية والتعامل والتخزين والإسعاف والتخلص الآمن.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>EDTA</b><span>حمض إيثيلين ثنائي الأمين رباعي الأسيتيك</span></div><h3>Ethylenediaminetetraacetic Acid</h3><p>مضاد تخثر يرتبط بالكالسيوم؛ يستخدم غالباً في أنبوب CBC ذي الغطاء البنفسجي.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>CBC</b><span>تعداد الدم الكامل</span></div><h3>Complete Blood Count</h3><p>يقيس خلايا الدم الحمراء والبيضاء والصفائح والهيموغلوبين ومؤشرات الكريات.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>WBC</b><span>كريات الدم البيضاء</span></div><h3>White Blood Cells</h3><p>خلايا المناعة؛ يعبّر العدد عن مجموعها ويُفسر مع التفريق العددي.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>RBC</b><span>كريات الدم الحمراء</span></div><h3>Red Blood Cells</h3><p>الخلايا الناقلة للأكسجين؛ يُفسر عددها مع Hb وHCT والمؤشرات.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>Hb / HGB</b><span>الهيموغلوبين</span></div><h3>Hemoglobin</h3><p>البروتين الحامل للأكسجين داخل كريات الدم الحمراء.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>HCT</b><span>الهيماتوكريت / حجم الخلايا المرصوصة</span></div><h3>Hematocrit</h3><p>النسبة المئوية لحجم كريات الدم الحمراء من حجم الدم.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>PLT</b><span>الصفائح الدموية</span></div><h3>Platelets</h3><p>عناصر خلوية مهمة في الإرقاء وتكوين الخثرة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>MCV</b><span>متوسط حجم الكرية الحمراء</span></div><h3>Mean Corpuscular Volume</h3><p>متوسط حجم كرية الدم الحمراء؛ يساعد في تصنيف فقر الدم.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>MCH</b><span>متوسط كمية الهيموغلوبين في الكرية</span></div><h3>Mean Corpuscular Hemoglobin</h3><p>كمية الهيموغلوبين الوسطية في كرية الدم الحمراء.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>MCHC</b><span>متوسط تركيز الهيموغلوبين في الكرية</span></div><h3>Mean Corpuscular Hemoglobin Concentration</h3><p>تركيز الهيموغلوبين داخل حجم الكريات الحمراء.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>RDW</b><span>عرض توزع كريات الدم الحمراء</span></div><h3>Red Cell Distribution Width</h3><p>مؤشر تفاوت أحجام الكريات الحمراء.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>ESR</b><span>سرعة ترسب كريات الدم الحمراء</span></div><h3>Erythrocyte Sedimentation Rate</h3><p>مؤشر التهابي غير نوعي يتأثر بعوامل عديدة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>CRP</b><span>البروتين المتفاعل C</span></div><h3>C-Reactive Protein</h3><p>بروتين طور حاد يرتفع غالباً مع الالتهاب؛ لا يحدد السبب وحده.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>PT</b><span>زمن البروثرومبين</span></div><h3>Prothrombin Time</h3><p>اختبار لمسار التخثر الخارجي والمشترك؛ يستخدم مع INR في سياقات محددة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>INR</b><span>النسبة المعيارية الدولية</span></div><h3>International Normalized Ratio</h3><p>قيمة محسوبة لتوحيد تفسير PT خصوصاً لمتابعة الوارفارين.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>aPTT</b><span>زمن الثرومبوبلاستين الجزئي المنشط</span></div><h3>Activated Partial Thromboplastin Time</h3><p>يقيم المسار الداخلي والمشترك للتخثر.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>D-dimer</b><span>نواتج تحلل الفيبرين المتصالبة</span></div><h3>Fibrin Degradation Fragment</h3><p>قد يرتفع عند تشكل وتحلل الخثرة؛ النتيجة الإيجابية غير نوعية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>ABO</b><span>نظام فصائل الدم ABO</span></div><h3>ABO Blood Group System</h3><p>تصنيف فصائل الدم إلى A وB وAB وO بحسب المستضدات.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>Rh(D)</b><span>مستضد العامل الريزيسي D</span></div><h3>Rhesus D Antigen</h3><p>مستضد مهم في تصنيف موجب/سالب وتوافق نقل الدم والحمل.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>DAT</b><span>اختبار مضاد الغلوبولين المباشر</span></div><h3>Direct Antiglobulin Test</h3><p>يكشف الغلوبولين/المتممة المرتبطة بكريات الدم الحمراء داخل الجسم.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>IAT</b><span>اختبار مضاد الغلوبولين غير المباشر</span></div><h3>Indirect Antiglobulin Test</h3><p>يكشف الأجسام المضادة الحرة في مصل/بلازما المريض بعد حضنها مع خلايا اختبار.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>PCR</b><span>تفاعل البوليميراز المتسلسل</span></div><h3>Polymerase Chain Reaction</h3><p>تقنية تضخيم أجزاء محددة من الحمض النووي.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>RT-PCR</b><span>تفاعل PCR بعد النسخ العكسي</span></div><h3>Reverse Transcription PCR</h3><p>يحوّل RNA إلى cDNA ثم يضخمه؛ وقد يستخدم المصطلح بشكل ملتبس لوصف real-time PCR.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>qPCR</b><span>تفاعل PCR الكمي/الآني</span></div><h3>Quantitative / Real-Time PCR</h3><p>يراقب التضخيم أثناء حدوثه باستخدام إشارة فلورية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>Ct / Cq</b><span>عتبة/دورة القياس</span></div><h3>Cycle Threshold / Quantification Cycle</h3><p>الدورة التي تتجاوز عندها الإشارة حد الكشف المحدد؛ تتأثر بالكِت والجهاز والعينة ولا تقارن آلياً بين المنصات.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>DNA</b><span>الحمض النووي DNA</span></div><h3>Deoxyribonucleic Acid</h3><p>المادة الوراثية التي تحمل المعلومات الجينية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>RNA</b><span>الحمض النووي الريبي RNA</span></div><h3>Ribonucleic Acid</h3><p>جزيء يشارك في التعبير الجيني وقد يكون المادة المستهدفة في اختبارات فيروسية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>HPLC</b><span>الكروماتوغرافيا السائلة عالية الأداء</span></div><h3>High-Performance Liquid Chromatography</h3><p>تقنية فصل تستخدم في اختبارات مثل HbA1c وبعض تحاليل المركبات.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>ELISA</b><span>المقايسة المناعية المرتبطة بالإنزيم</span></div><h3>Enzyme-Linked Immunosorbent Assay</h3><p>اختبار مناعي يستخدم إنزيماً لإظهار إشارة قابلة للقياس.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>IHC</b><span>الكيمياء المناعية النسيجية</span></div><h3>Immunohistochemistry</h3><p>كشف مستضدات في مقاطع الأنسجة باستخدام أجسام مضادة موسومة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>FISH</b><span>التهجين الموضعي المتألق</span></div><h3>Fluorescence In Situ Hybridization</h3><p>تقنية مجسات فلورية للكشف عن تسلسلات كروموسومية/جينية في الخلايا.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>NGS</b><span>التسلسل من الجيل التالي</span></div><h3>Next-Generation Sequencing</h3><p>تقنيات تسلسل متوازٍ واسع النطاق لمناطق أو جينومات متعددة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>G6PD</b><span>إنزيم نازعة هيدروجين الغلوكوز-6-فوسفات</span></div><h3>Glucose-6-Phosphate Dehydrogenase</h3><p>إنزيم يحمي كريات الدم الحمراء من الإجهاد التأكسدي؛ نقصه قد يسبب انحلالاً.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>HbA1c</b><span>الهيموغلوبين السكري</span></div><h3>Glycated Hemoglobin</h3><p>نسبة الهيموغلوبين المرتبط بالغلوكوز؛ تعكس متوسط التعرض للسكر خلال نحو 2–3 أشهر.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>FBS</b><span>سكر الدم الصائم</span></div><h3>Fasting Blood Sugar</h3><p>قياس الغلوكوز بعد فترة صيام محددة وفق الإرشادات.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>RBS</b><span>سكر الدم العشوائي</span></div><h3>Random Blood Sugar</h3><p>قياس الغلوكوز دون اشتراط الصيام.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>OGTT</b><span>اختبار تحمل الغلوكوز الفموي</span></div><h3>Oral Glucose Tolerance Test</h3><p>قياس استجابة الغلوكوز بعد تناول محلول غلوكوز وفق بروتوكول محدد.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>TSH</b><span>الهرمون المنبه للدرقية</span></div><h3>Thyroid-Stimulating Hormone</h3><p>هرمون نخامي ينظم نشاط الغدة الدرقية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>FT4</b><span>الثيروكسين الحر</span></div><h3>Free Thyroxine</h3><p>الجزء الحر غير المرتبط من هرمون T4.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>FT3</b><span>ثلاثي يودوثيرونين الحر</span></div><h3>Free Triiodothyronine</h3><p>الجزء الحر من هرمون T3.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>ALT</b><span>ناقلة أمين الألانين</span></div><h3>Alanine Aminotransferase</h3><p>إنزيم يرتبط تقييمه غالباً بإصابة خلايا الكبد.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>AST</b><span>ناقلة أمين الأسبارتات</span></div><h3>Aspartate Aminotransferase</h3><p>إنزيم يوجد في الكبد والعضلات وأنسجة أخرى؛ ليس نوعياً للكبد وحده.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>ALP</b><span>الفوسفاتاز القلوي</span></div><h3>Alkaline Phosphatase</h3><p>إنزيم يرتبط بمسارات الكبد/القنوات الصفراوية والعظام.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>GGT</b><span>ناقلة غاما غلوتاميل</span></div><h3>Gamma-Glutamyl Transferase</h3><p>إنزيم يساعد في تقييم نمط ركودي صفراوي ضمن السياق.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>LDH</b><span>نازعة هيدروجين اللاكتات</span></div><h3>Lactate Dehydrogenase</h3><p>إنزيم واسع الانتشار يرتفع مع تلف أنسجة متعددة والانحلال.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>BUN</b><span>نيتروجين يوريا الدم</span></div><h3>Blood Urea Nitrogen</h3><p>مؤشر ناتج استقلاب البروتين ويُفسر مع الكرياتينين والحالة السريرية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>eGFR</b><span>معدل الترشيح الكبيبي المقدر</span></div><h3>Estimated Glomerular Filtration Rate</h3><p>قيمة محسوبة لتقدير وظيفة الترشيح الكلوي باستخدام معادلة مناسبة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>TG</b><span>الدهون الثلاثية</span></div><h3>Triglycerides</h3><p>نوع من الدهون في الدم؛ يتأثر بالطعام وعوامل استقلابية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>HDL</b><span>البروتين الدهني عالي الكثافة</span></div><h3>High-Density Lipoprotein</h3><p>ناقل دهني؛ يفسر ضمن تقييم الخطورة القلبية الوعائية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>LDL</b><span>البروتين الدهني منخفض الكثافة</span></div><h3>Low-Density Lipoprotein</h3><p>ناقل للكوليسترول ويرتبط تقييمه بخطورة التصلب العصيدي.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>VLDL</b><span>البروتين الدهني شديد الانخفاض</span></div><h3>Very-Low-Density Lipoprotein</h3><p>ناقل دهني غني بالدهون الثلاثية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>TIBC</b><span>السعة الكلية لارتباط الحديد</span></div><h3>Total Iron-Binding Capacity</h3><p>تقدير لقدرة الترانسفيرين على حمل الحديد.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>POCT</b><span>الفحص عند نقطة الرعاية</span></div><h3>Point-of-Care Testing</h3><p>اختبار يجرى قرب المريض خارج المختبر المركزي مع متطلبات ضبط جودة وتوثيق.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>TDM</b><span>المراقبة العلاجية لتركيز الدواء</span></div><h3>Therapeutic Drug Monitoring</h3><p>قياس تركيز أدوية محددة للمساعدة في ضبط الجرعة ضمن توقيت سحب مناسب.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>RPM</b><span>دورة في الدقيقة</span></div><h3>Revolutions Per Minute</h3><p>وحدة سرعة دوران جهاز الطرد المركزي؛ لا تكفي وحدها لمقارنة القوة بين أجهزة مختلفة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>RCF</b><span>القوة النابذة النسبية</span></div><h3>Relative Centrifugal Force</h3><p>القوة النسبية المؤثرة على العينة أثناء الطرد المركزي، وتكتب غالباً ×g.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>CV</b><span>معامل الاختلاف</span></div><h3>Coefficient of Variation</h3><p>مقياس للتشتت النسبي، يحسب عادة كنسبة الانحراف المعياري إلى المتوسط ×100%.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>SD</b><span>الانحراف المعياري</span></div><h3>Standard Deviation</h3><p>مقياس انتشار النتائج حول المتوسط.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>LOD</b><span>حد الكشف</span></div><h3>Limit of Detection</h3><p>أقل كمية/تركيز يمكن كشفه وفق أداء الطريقة، وليس بالضرورة قياسه كمياً بدقة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>LOQ</b><span>حد التقدير الكمي</span></div><h3>Limit of Quantification</h3><p>أقل تركيز يمكن قياسه كمياً بدقة/انحياز مقبولين وفق التحقق.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>OD</b><span>الكثافة الضوئية</span></div><h3>Optical Density</h3><p>مقياس امتصاص/توهين الضوء في بعض طرائق القياس الضوئي؛ يعتمد التعريف التشغيلي على الجهاز.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>KOH</b><span>هيدروكسيد البوتاسيوم</span></div><h3>Potassium Hydroxide</h3><p>محلول يستخدم في تحضير بعض العينات للفحص المجهري للفطريات.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>AFB</b><span>العصيات المقاومة للحمض</span></div><h3>Acid-Fast Bacilli</h3><p>وصف لمجموعات جرثومية تُكشف بصبغات خاصة مثل Ziehl–Neelsen.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>CSF</b><span>السائل الدماغي الشوكي</span></div><h3>Cerebrospinal Fluid</h3><p>سائل يحيط بالدماغ والنخاع الشوكي ويحلل عند استطبابات عصبية/إنتانية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>BAL</b><span>غسالة القصبات والأسناخ</span></div><h3>Bronchoalveolar Lavage</h3><p>عينة تنفسية تؤخذ بتنظير القصبات لفحوص خلوية وميكروبية وغيرها.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>HIV</b><span>فيروس نقص المناعة البشرية</span></div><h3>Human Immunodeficiency Virus</h3><p>فيروس يستهدف خلايا مناعية؛ الاختبارات تختلف بين التحري والتأكيد.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>HBsAg</b><span>مستضد سطح التهاب الكبد B</span></div><h3>Hepatitis B Surface Antigen</h3><p>واسم مصلي يستخدم ضمن تقييم عدوى التهاب الكبد B.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>HCV</b><span>فيروس التهاب الكبد C</span></div><h3>Hepatitis C Virus</h3><p>فيروس يسبب التهاب الكبد؛ الاختبارات تشمل الأجسام المضادة وRNA.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>VDRL</b><span>اختبار VDRL</span></div><h3>Venereal Disease Research Laboratory Test</h3><p>اختبار غير لولبي للتحري عن الزهري ومتابعة النشاط ضمن السياق.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>RPR</b><span>اختبار RPR</span></div><h3>Rapid Plasma Reagin</h3><p>اختبار غير لولبي للتحري والمتابعة؛ يحتاج تفسيراً مع الاختبارات اللولبية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>TAT</b><span>زمن إنجاز النتيجة</span></div><h3>Turnaround Time</h3><p>الوقت المستغرق لإكمال الفحص وإتاحة النتيجة وفق تعريف المختبر.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>MRN</b><span>رقم الملف الطبي</span></div><h3>Medical Record Number</h3><p>معرّف المريض داخل نظام المؤسسة الصحية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>ID</b><span>معرّف الهوية</span></div><h3>Identification</h3><p>بيانات تعريف المريض/العينة؛ يجب استخدام معرفين مستقلين عند التحقق حسب السياسة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>H&E</b><span>الهيماتوكسيلين والإيوزين</span></div><h3>Hematoxylin and Eosin</h3><p>صبغة نسيجية روتينية تظهر النوى والسيتوبلازم/المصفوفة بألوان متباينة.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>IATA</b><span>الاتحاد الدولي للنقل الجوي</span></div><h3>International Air Transport Association</h3><p>مرجع لقواعد نقل المواد الخطرة جواً، بما فيها بعض العينات البيولوجية.</p></article>
+<article class="glossary-entry"><div class="glossary-entry-head"><b>UN3373</b><span>مادة بيولوجية من الفئة B</span></div><h3>Biological Substance, Category B</h3><p>تصنيف شحن لبعض العينات البيولوجية وفق قواعد النقل المعمول بها.</p></article></div>
  <p class="muted" style="margin-top:14px">ملاحظة: قد يختلف تعريف بعض الاختصارات أو استخدامها باختلاف التخصص والجهاز والسياق. عند العمل الفعلي يُرجع إلى SOP وIFU المعتمدين في المختبر.</p>
 </section>
 </main></div><div class="toast" id="toast"></div>
