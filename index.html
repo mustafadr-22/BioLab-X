@@ -2110,7 +2110,7 @@ lab3dChangeDept();
   try{
    let visitor=localStorage.getItem('blx_visitor_key');
    if(!visitor||visitor.length<16||visitor.length>128){visitor=(crypto.randomUUID?crypto.randomUUID():('blx-'+Date.now()+'-'+Math.random().toString(36).slice(2))).replace(/[^a-zA-Z0-9-]/g,'');while(visitor.length<16)visitor+='x';localStorage.setItem('blx_visitor_key',visitor);}
-   const response=await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/learner_registrations',{method:'POST',headers:{apikey:'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh','Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({visitor_key:visitor,learner_name:n})});
+   const response=await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/rpc/register_learner',{method:'POST',headers:{apikey:'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh','Content-Type':'application/json'},body:JSON.stringify({p_visitor_key:visitor,p_learner_name:n})});
    if(!response.ok)throw new Error('HTTP '+response.status);
    localStorage.setItem('blx_learner_name',n);localStorage.setItem('blx_student',n);
    const who=document.querySelector('.profile .who b');if(who)who.textContent=n;
