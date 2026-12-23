@@ -160,6 +160,77 @@ body.blx-transitioning .blx-dna-transition{opacity:1;visibility:visible}
 @keyframes blxHelix{to{stroke-dashoffset:-48}}@keyframes blxPulse{from{opacity:.35}to{opacity:1}}@keyframes blxSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.blx-dna-transition .helix,.blx-dna-transition .rungs,.blx-dna-transition .orbit{animation:none}.blx-landing{transition:none}}
 
+
+/* Final comfort palette: muted sage + warm paper, calibrated for long reading */
+:root{
+ --bg:#101b20;--panel:#18272d;--panel2:#203238;--line:#30434a;
+ --text:#e5e9e5;--muted:#a5b0a8;--teal:#82b5a2;--blue:#91adba;
+ --gold:#c4ad83;--red:#d18b83;--shadow:0 16px 42px #0003;
+ color-scheme:dark
+}
+body.blx-light{
+ color-scheme:light;
+ --bg:#f1f0e9;--panel:#faf9f4;--panel2:#eaeae1;--line:#d9dcd2;
+ --text:#414840;--muted:#737c72;--teal:#668d7d;--blue:#7895a0;
+ --gold:#a88e68;--red:#b87972;--shadow:0 12px 34px #4b574b12;
+ background:#f1f0e9;color:#414840
+}
+body.blx-light .blx-landing{
+ background:radial-gradient(ellipse at 78% 8%,#e7ebe1 0,transparent 48%),radial-gradient(ellipse at 8% 92%,#e9ece8 0,transparent 45%),#f1f0e9
+}
+body.blx-light .blx-landing:before,body.blx-light .blx-landing:after{border-color:#9aafa12a}
+body.blx-light .blx-land-card{
+ background:linear-gradient(135deg,#fbfaf6f5,#f1f1eaf5 70%,#edf0eaf5);
+ border-color:#dce0d6;box-shadow:0 22px 58px #45554a12
+}
+body.blx-light .blx-land-copy h1{color:#414b43}
+body.blx-light .blx-land-copy h1 span{color:#668d7d}
+body.blx-light .blx-land-copy p{color:#70796f}
+body.blx-light .blx-land-copy .eyebrow{color:#788c7e}
+body.blx-light .blx-land-points span{background:#edf0e9;border-color:#dce2d8;color:#667368}
+body.blx-light .blx-owner{color:#718c7c}
+body.blx-light .blx-social{color:#668777}
+body.blx-light .blx-theme,body.blx-light .blx-main-theme{
+ background:#faf9f4;border-color:#dce0d6;color:#58665b;box-shadow:0 3px 12px #4b574b0b
+}
+body.blx-light .blx-enter{
+ background:linear-gradient(115deg,#b7cdbd,#c6d4d0);color:#3e5147;
+ box-shadow:0 7px 20px #688c7c20
+}
+body.blx-light .side{background:#e9ebe3;border-color:#d9dcd2}
+body.blx-light .nav button{color:#687369}
+body.blx-light .nav button:hover,body.blx-light .nav button.active{background:#dce6dc;color:#4f7161}
+body.blx-light .brand b,body.blx-light .crumb,body.blx-light .profile{color:#414840}
+body.blx-light .hero{background:linear-gradient(120deg,#e5ebe2,#f5f5ef 68%,#e8eeeb);border-color:#dce0d6}
+body.blx-light .hero h1,body.blx-light .brand-intro h1,body.blx-light .sectionhead h2,body.blx-light .dept h3,body.blx-light .test h3{color:#414840}
+body.blx-light .hero p,body.blx-light .detail p,body.blx-light .detail li,body.blx-light .brand-intro p{color:#70796f}
+body.blx-light .brand-intro{background:linear-gradient(120deg,#e8eee7,#f8f8f3 68%,#e9efeb);border-color:#dce0d6}
+body.blx-light .stat,body.blx-light .card,body.blx-light .feature,body.blx-light .dept,body.blx-light .test{
+ background:#faf9f4;border-color:#dfe2d9;color:#414840;box-shadow:0 7px 22px #4b574b0a
+}
+body.blx-light .feature p,body.blx-light .dept p,body.blx-light .test p,body.blx-light .stat small{color:#737c72}
+body.blx-light .btn{background:#e9ece5;color:#59655b;border-color:#d9ded5}
+body.blx-light .btn.primary{background:#b7cdbd;color:#3e5147}
+body.blx-light .searchrow input,body.blx-light .quizopt,body.blx-light .result{background:#fbfaf6;color:#414840;border-color:#dce0d6}
+body.blx-light .searchrow input::placeholder{color:#929a90}
+body.blx-light .detail h3{color:#668d7d}
+body.blx-light .tag{background:#e6eee6;color:#607c6b}
+body.blx-light .simstage{background:radial-gradient(circle at center,#e9eee8,#f5f5ef 72%)}
+body.blx-light .steps span{color:#70796f;border-color:#d9ded5}
+body.blx-light .steps span.done{color:#567965;border-color:#b9cdbd;background:#e8f0e8}
+body.blx-light .lab3d-shell{background:#e9ece5;border-color:#d9ded5}
+body.blx-light .lab3d-viewport{background:radial-gradient(ellipse at 50% 40%,#e4ebe5,#f0f2ec 72%)}
+body.blx-light .lab3d-panel{background:#faf9f4f5;color:#414840;border-color:#cbd8ce}
+body.blx-light .lab3d-panel p,body.blx-light .lab3d-disclaimer{color:#737c72}
+body.blx-light .lab3d-controls button{background:#e5eae3;color:#59655b}
+body.blx-light .case-exam{background:linear-gradient(130deg,#e8eee7,#f6f6f0);border-color:#dce0d6}
+body.blx-light .footer{color:#879187}
+body.blx-light .sidefoot{background:#e5e9e1;border-color:#d5dbd1;color:#687369}
+body.blx-light .progress{background:#dfe5dc}
+body.blx-light .toast{background:#e5eee7;color:#4f7161;border-color:#cbdace}
+body.blx-light .blx-dna-transition{background:radial-gradient(circle,#f4f4ed 0,#e5ebe3 72%)}
+body.blx-light .blx-dna-transition .orbit{stroke:#9eb5a5}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
