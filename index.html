@@ -388,6 +388,43 @@ body:not(.blx-light) .blx-land-copy h1{color:#edf2ee}
 body:not(.blx-light) .blx-owner,body:not(.blx-light) .blx-social{color:#a9d4bd}
 body:not(.blx-light) .blx-enter{background:linear-gradient(115deg,#8bc5b0,#9bb9c6);color:#20372e;box-shadow:0 8px 22px #0003}
 
+
+/* Richer BioLab identity and tactile 3D navigation */
+:root{--teal:#36bfa9;--blue:#5b9fbd;--gold:#c39a5d}
+body:not(.blx-light) .hero{background:linear-gradient(120deg,#263f48,#24333d 58%,#304b4a);border-color:#54716d}
+body.blx-light .hero{background:linear-gradient(120deg,#dce9df,#f5f4eb 62%,#dce9e6);border-color:#b9cec0}
+.hero-art{width:220px;height:205px;border-radius:28px!important;border:1px solid #70b9a64a!important;background:linear-gradient(145deg,#d7ebe2aa,#b9d6d455)!important;box-shadow:0 15px 30px #375d4b22,inset 0 2px 0 #ffffff8c!important;opacity:1!important;left:4%!important;top:14%!important}
+.hero-art svg{width:100%;height:100%;padding:9px;filter:drop-shadow(0 8px 8px #36584b22)}
+body:not(.blx-light) .hero-art{background:linear-gradient(145deg,#375b5c,#2b414b)!important;border-color:#83cdb477!important;box-shadow:0 16px 34px #0004,inset 0 2px 0 #ffffff20!important}
+body:not(.blx-light) .hero-art svg{filter:drop-shadow(0 8px 9px #0005)}
+/* Raised 3D feel for primary navigation and section tiles */
+.nav button{
+ position:relative;border:1px solid transparent;
+ transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.nav button:hover{transform:translateY(-2px);box-shadow:0 5px 0 #0002,0 9px 18px #0002}
+.nav button.active{border-color:#77bda344;box-shadow:inset -3px 0 var(--teal),0 4px 0 #0002,0 8px 18px #0002}
+.btn,.dept,.test,.stat{
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.btn{box-shadow:0 4px 0 #0002,0 7px 15px #00000012}
+.btn:active,.nav button:active{transform:translateY(2px);box-shadow:0 1px 0 #0002}
+.btn.primary{box-shadow:0 4px 0 #287f78,0 9px 18px #318c7a2a}
+.dept{border:1px solid #9bb8a655!important;box-shadow:0 5px 0 #8b9f8a22,0 12px 24px #344d3b13!important;background:linear-gradient(145deg,#fffdf7,#edf2e9)!important}
+.dept:hover{transform:translateY(-3px);box-shadow:0 8px 0 #8b9f8a25,0 18px 28px #344d3b1c!important}
+body:not(.blx-light) .dept{background:linear-gradient(145deg,#2a3b40,#202e37)!important;border-color:#58766e!important;box-shadow:0 5px 0 #101a20,0 12px 24px #0003!important}
+body:not(.blx-light) .dept:hover{box-shadow:0 8px 0 #101a20,0 18px 28px #0004!important}
+body.blx-light .nav button{background:linear-gradient(180deg,#fbfcf7,#e6ece4)!important;border-color:#d1dbd0!important;color:#405348!important;box-shadow:0 3px 0 #cbd5ca,0 6px 12px #455b4a12}
+body.blx-light .nav button.active{background:linear-gradient(180deg,#dcebe0,#cbded0)!important;color:#315c49!important;box-shadow:inset -3px 0 #5e967a,0 3px 0 #b8cdbd,0 7px 15px #455b4a18}
+body:not(.blx-light) .nav button{background:linear-gradient(180deg,#2b3d46,#202e37)!important;border-color:#40565d!important;box-shadow:0 3px 0 #101a20,0 7px 13px #0002}
+body:not(.blx-light) .nav button.active{background:linear-gradient(180deg,#354d4d,#293f43)!important;color:#f0f5ef!important;box-shadow:inset -3px 0 #8bc5b0,0 3px 0 #101a20,0 7px 15px #0003}
+body.blx-light .btn{background:linear-gradient(180deg,#fffdf8,#e9eee7);border-color:#d2dbd0;color:#3e5146}
+body:not(.blx-light) .btn{background:linear-gradient(180deg,#354650,#263740);border-color:#50636a;color:#edf2ef}
+body:not(.blx-light) .btn.primary{background:linear-gradient(180deg,#9bd2bd,#70b69e);color:#203b32;border:0}
+@media(max-width:900px){.hero-art{width:145px;height:135px;left:-12px!important;top:auto!important;bottom:8px!important;opacity:.92!important}.hero{padding-bottom:150px!important}.nav button{min-height:44px!important}.nav button.active{transform:translateY(-1px)}}
+@media(max-width:520px){.hero-art{width:112px;height:105px;left:2px!important;bottom:5px!important}.hero{padding-bottom:120px!important}}
+@media(prefers-reduced-motion:reduce){.nav button,.btn,.dept,.test,.stat{transition:none}}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
@@ -431,7 +468,13 @@ body:not(.blx-light) .blx-enter{background:linear-gradient(115deg,#8bc5b0,#9bb9c
 <div class="navlabel">القائمة الرئيسية</div><nav class="nav"><button class="active" data-page="home"><span class="ico">⌂</span>الرئيسية</button><button data-page="library"><span class="ico">▤</span>موسوعة التحاليل</button><button data-page="phlebotomy"><span class="ico">🩸</span>أساسيات سحب الدم</button><button data-page="sim"><span class="ico">⚗</span>المختبر الافتراضي</button><button data-page="lab3d"><span class="ico">🧪</span>المختبر ثلاثي الأبعاد</button><button data-page="cases"><span class="ico">♧</span>الحالات السريرية</button><button data-page="exams"><span class="ico">✎</span>الاختبارات والشهادات</button><button data-page="about"><span class="ico">✉</span>تواصل مع الإدارة</button></nav>
 <div class="navlabel">مساحة المتدرب</div><nav class="nav"><button data-page="progress"><span class="ico">◷</span>إنجازاتي</button></nav></aside>
 <main class="main"><header class="top"><div class="crumb">الأكاديمية / <span id="crumb">الرئيسية</span></div><div style="display:flex;align-items:center;gap:12px"><button class="blx-main-theme" type="button" data-theme-toggle>☀️ الوضع النهاري</button><div class="profile"><div class="avatar">م</div><div class="who"><b style="font-size:12px">مساحة المتعلم</b><small>زائر • الوضع التجريبي</small></div></div></div></header>
-<section id="home" class="page show"><div class="brand-intro"><div class="brandmark">✣</div><div><div class="eyebrow">MEDICAL LABORATORY LEARNING PLATFORM</div><h1>BioLab X</h1><p>أكاديمية تعليمية تفاعلية لعلوم المختبرات الطبية<br>من المعرفة الأساسية إلى الممارسة المختبرية والمحاكاة السريرية.</p><div class="brand-owner">MUSTAFA M HADI</div><a href="https://instagram.com/info_medic7" target="_blank" rel="noopener" style="color:#9ed9e5;font-size:11px;text-decoration:none">@info_medic7</a></div></div><div class="hero"><div class="eyebrow">WELCOME TO THE FUTURE OF LAB LEARNING</div><h1>من أول قطرة عينة<br>إلى آخر رقم في التقرير.</h1><p>تعلّم التحاليل الطبية بعمق، افهم المبدأ العلمي، تدرب على خطوات العمل، وجرّب بنفسك داخل مختبر افتراضي تفاعلي.</p><div class="heroactions"><button class="btn primary" onclick="go('library')">استكشف الموسوعة ←</button><button class="btn" onclick="go('sim')">ادخل المختبر الافتراضي ⚗</button></div><div class="hero-art">⚕</div></div>
+<section id="home" class="page show"><div class="brand-intro"><div class="brandmark">✣</div><div><div class="eyebrow">MEDICAL LABORATORY LEARNING PLATFORM</div><h1>BioLab X</h1><p>أكاديمية تعليمية تفاعلية لعلوم المختبرات الطبية<br>من المعرفة الأساسية إلى الممارسة المختبرية والمحاكاة السريرية.</p><div class="brand-owner">MUSTAFA M HADI</div><a href="https://instagram.com/info_medic7" target="_blank" rel="noopener" style="color:#9ed9e5;font-size:11px;text-decoration:none">@info_medic7</a></div></div><div class="hero"><div class="eyebrow">WELCOME TO THE FUTURE OF LAB LEARNING</div><h1>من أول قطرة عينة<br>إلى آخر رقم في التقرير.</h1><p>تعلّم التحاليل الطبية بعمق، افهم المبدأ العلمي، تدرب على خطوات العمل، وجرّب بنفسك داخل مختبر افتراضي تفاعلي.</p><div class="heroactions"><button class="btn primary" onclick="go('library')">استكشف الموسوعة ←</button><button class="btn" onclick="go('sim')">ادخل المختبر الافتراضي ⚗</button></div><div class="hero-art" aria-label="أدوات المختبر والحمض النووي والعين"><svg viewBox="0 0 260 220" role="img">
+<defs><linearGradient id="syringeG" x1="0" x2="1"><stop stop-color="#69dbc8"/><stop offset="1" stop-color="#4e9ec5"/></linearGradient><linearGradient id="tubeG" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d8f5ef" stop-opacity=".8"/><stop offset="1" stop-color="#62c8b5" stop-opacity=".4"/></linearGradient></defs>
+<g transform="translate(8 42) rotate(-28 32 60)" stroke="#8bdacb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="25" width="34" height="95" rx="9" fill="url(#tubeG)"/><path d="M14 84h32v25q-16 16-32 0z" fill="#df8990" stroke="none"/><path d="M8 24h44v-13H8zM30 11V0M30 120v20M22 140h16" fill="none"/><path d="M23 40v27" stroke="#fff" opacity=".8"/></g>
+<g transform="translate(180 38) rotate(25 24 65)" stroke="#78cbbb" stroke-width="4" stroke-linecap="round"><rect x="8" y="26" width="34" height="102" rx="8" fill="url(#tubeG)"/><path d="M10 88h30v26q-15 14-30 0z" fill="#69b7d0" stroke="none"/><path d="M4 25h42V12H4zM25 12V0M25 128v14" fill="none"/></g>
+<g transform="translate(75 8)"><path d="M26 5C130 38 5 84 109 117S5 173 109 205" fill="none" stroke="#5bcbb8" stroke-width="5" stroke-linecap="round"/><path d="M109 5C5 38 130 84 26 117S130 173 26 205" fill="none" stroke="#77aeca" stroke-width="5" stroke-linecap="round"/><g stroke="#b5d6c9" stroke-width="3"><path d="M42 14h51M27 48h81M30 83h76M42 117h51M27 152h81M42 187h51"/></g></g>
+<g transform="translate(93 84)"><path d="M-26 22Q0-10 26 22Q0 54-26 22Z" fill="#e6f3e8" stroke="#5b9e91" stroke-width="3"/><circle r="11" fill="#59bda9"/><circle r="5" fill="#244b55"/></g>
+</svg></div></div>
 <div class="stats"><div class="stat"><small>أقسام علمية مخططة</small><strong>16</strong><em>تغطية متعددة التخصصات</em></div><div class="stat"><small>فحوص مدرجة في الموسوعة</small><strong id="testcount">12</strong><em>قابلة للتوسع إلى 700+</em></div><div class="stat"><small>تجارب افتراضية أولية</small><strong>03</strong><em>قابلة لإضافة سيناريوهات</em></div><div class="stat"><small>حالات سريرية تجريبية</small><strong>08</strong><em>تعلم قائم على الحالات</em></div></div>
 <div class="sectionhead"><div><h2>استكشف التخصصات</h2><p>اختر القسم لتصل إلى تحاليله ومحتواه التدريبي</p></div><button class="btn" onclick="go('library')">كل الأقسام</button></div><div class="grid" id="deptgrid"></div>
 <div class="sectionhead"><div><h2>مختارة لك من الموسوعة</h2><p>ابدأ بالتعرف على التحاليل الأساسية والمتقدمة</p></div><button class="btn" onclick="go('library')">عرض الكل</button></div><div class="testlist" id="featured"></div>
