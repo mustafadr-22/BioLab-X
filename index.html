@@ -2077,23 +2077,28 @@ lab3dChangeDept();
  }
  let saved='dark';try{saved=localStorage.getItem('blx-theme')||'dark'}catch(e){}
  setTheme(saved);
+ function enterPlatform(){
+  if(busy||body.classList.contains('blx-entered'))return;busy=true;
+  body.classList.add('blx-transitioning');
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function(){body.classList.add('blx-entered');body.classList.remove('blx-transitioning');if(landing)landing.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});if(typeof window.bioLab3DRender==='function')window.bioLab3DRender();busy=false;},reduced?80:1750);
+ }
+ const gate=document.getElementById('learnerGate'),nameInput=document.getElementById('learnerName'),gateMsg=document.getElementById('learnerGateMsg');
+ try{const saved=localStorage.getItem('blx_learner_name')||'';if(saved){nameInput.value=saved;const who=document.querySelector('.profile .who b');if(who)who.textContent=saved;const sub=document.querySelector('.profile .who small');if(sub)sub.textContent='متدرب مسجل';}}catch(e){}
  document.addEventListener('click',function(e){
   const toggle=e.target.closest('[data-theme-toggle]');
   if(toggle){e.preventDefault();setTheme(body.classList.contains('blx-light')?'dark':'light');return}
-  if(e.target.closest('#blxEnter')){
-   e.preventDefault();if(busy||body.classList.contains('blx-entered'))return;busy=true;
-   body.classList.add('blx-transitioning');
-   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-   setTimeout(function(){
-    body.classList.add('blx-entered');
-    body.classList.remove('blx-transitioning');
-    if(landing)landing.setAttribute('aria-hidden','true');
-    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
-    if(typeof window.bioLab3DRender==='function')window.bioLab3DRender();
-    busy=false;
-   },reduced?80:1750);
-  }
+  if(e.target.closest('#blxEnter')){e.preventDefault();if(busy||body.classList.contains('blx-entered'))return;gate.hidden=false;setTimeout(()=>nameInput.focus(),60);}
  });
+ document.getElementById('learnerContinue').addEventListener('click',function(){
+  const n=(nameInput.value||'').trim().replace(/\\s+/g,' ');
+  if(n.length<2){gateMsg.textContent='يرجى كتابة اسم صحيح (حرفان على الأقل).';nameInput.focus();return}
+  try{localStorage.setItem('blx_learner_name',n);localStorage.setItem('blx_student',n);}catch(e){}
+  const who=document.querySelector('.profile .who b');if(who)who.textContent=n;
+  const sub=document.querySelector('.profile .who small');if(sub)sub.textContent='متدرب مسجل';
+  gate.hidden=true;enterPlatform();
+ });
+ nameInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('learnerContinue').click()});
  if(location.hash && location.hash!=='#admin'){
   body.classList.add('blx-entered');
   if(landing)landing.setAttribute('aria-hidden','true');
