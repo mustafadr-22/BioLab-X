@@ -425,6 +425,70 @@ body:not(.blx-light) .btn.primary{background:linear-gradient(180deg,#9bd2bd,#70b
 @media(max-width:520px){.hero-art{width:112px;height:105px;left:2px!important;bottom:5px!important}.hero{padding-bottom:120px!important}}
 @media(prefers-reduced-motion:reduce){.nav button,.btn,.dept,.test,.stat{transition:none}}
 
+
+/* Strong readable typography: near-black text in daylight, larger body copy */
+body.blx-light{--text:#171d19;--muted:#303a33;color:#171d19}
+body.blx-light p,body.blx-light li,body.blx-light small,
+body.blx-light .crumb,body.blx-light .nav button,
+body.blx-light .profile,body.blx-light .hero p,
+body.blx-light .brand-intro p,body.blx-light .feature p,
+body.blx-light .dept p,body.blx-light .test p,
+body.blx-light .stat small,body.blx-light .stat em,
+body.blx-light .detail p,body.blx-light .detail li,
+body.blx-light .sectionhead p,body.blx-light .testfoot,
+body.blx-light .footer,body.blx-light .phleb-step p,
+body.blx-light .sim-stage-copy p,body.blx-light .lab3d-panel p,
+body.blx-light .lab3d-disclaimer{color:#303a33!important}
+body.blx-light h1,body.blx-light h2,body.blx-light h3,
+body.blx-light h4,body.blx-light b,body.blx-light strong,
+body.blx-light .brand b,body.blx-light .dept h3,
+body.blx-light .test h3,body.blx-light .sectionhead h2,
+body.blx-light .hero h1,body.blx-light .brand-intro h1{color:#171d19!important}
+body.blx-light .eyebrow{color:#315f4c!important}
+body.blx-light .brand-owner,body.blx-light .detail h3{color:#285d46!important}
+body.blx-light a{color:#245b48}
+body.blx-light .tag{color:#254e3c!important}
+body.blx-light .nav button.active{color:#183d2d!important}
+/* Larger type scale for comfortable reading */
+body.blx-light{font-size:16px}
+body.blx-light .crumb,body.blx-light .profile small{font-size:13px!important}
+body.blx-light .nav button{font-size:14px!important;font-weight:700}
+body.blx-light .hero h1{font-size:clamp(29px,4vw,46px)!important;line-height:1.5!important}
+body.blx-light .hero p,body.blx-light .brand-intro p{font-size:15px!important;line-height:2.05!important}
+body.blx-light .eyebrow{font-size:12px!important;letter-spacing:1.4px}
+body.blx-light .sectionhead h2{font-size:21px!important}
+body.blx-light .sectionhead p{font-size:14px!important;line-height:1.9}
+body.blx-light .dept h3,body.blx-light .test h3{font-size:16px!important;line-height:1.8}
+body.blx-light .dept p,body.blx-light .test p,
+body.blx-light .feature p,body.blx-light .stat small{font-size:13px!important;line-height:1.9}
+body.blx-light .stat strong{font-size:29px!important}
+body.blx-light .detail p,body.blx-light .detail li{font-size:15px!important;line-height:2.1!important}
+body.blx-light .detail h3{font-size:18px!important}
+body.blx-light .btn{font-size:14px!important;font-weight:800;min-height:44px}
+body.blx-light input,body.blx-light select,body.blx-light textarea{font-size:16px!important;color:#171d19}
+body.blx-light input::placeholder,body.blx-light textarea::placeholder{color:#59645c!important}
+@media(max-width:900px){
+ body.blx-light .hero h1{font-size:clamp(27px,5vw,36px)!important}
+ body.blx-light .hero p,body.blx-light .brand-intro p{font-size:15px!important}
+ body.blx-light .dept h3,body.blx-light .test h3{font-size:16px!important}
+ body.blx-light .dept p,body.blx-light .test p{font-size:13px!important}
+}
+@media(max-width:520px){
+ body.blx-light .main{font-size:16px}
+ body.blx-light .hero h1{font-size:27px!important}
+ body.blx-light .sectionhead h2{font-size:20px!important}
+ body.blx-light .detail p,body.blx-light .detail li{font-size:15px!important}
+}
+/* Keep dark mode readable without harsh pure-white glare */
+body:not(.blx-light){--text:#f0f3f0;--muted:#c4cfca}
+body:not(.blx-light) p,body:not(.blx-light) li,
+body:not(.blx-light) .crumb,body:not(.blx-light) .dept p,
+body:not(.blx-light) .test p,body:not(.blx-light) .feature p,
+body:not(.blx-light) .stat small,body:not(.blx-light) .sectionhead p,
+body:not(.blx-light) .detail p,body:not(.blx-light) .detail li{color:#c4cfca}
+body:not(.blx-light) h1,body:not(.blx-light) h2,body:not(.blx-light) h3,
+body:not(.blx-light) .dept h3,body:not(.blx-light) .test h3{color:#f0f3f0}
+
 </style></head>
 <body>
 <div class="blx-landing" id="blxLanding">
