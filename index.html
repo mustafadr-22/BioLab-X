@@ -1808,6 +1808,7 @@ function shuffled(a){let x=a.slice();for(let i=x.length-1;i>0;i--){let j=Math.fl
 function updateExamNotice(){const sel=document.getElementById('examDept');if(!sel)return;const n=sel.value==='all'?qbank.length:qbank.filter(q=>examCategory(q)===sel.value).length;document.getElementById('examNotice').textContent='الأسئلة المتاحة لهذا الاختيار: '+n+' سؤالاً من بنك الأسئلة الحالي. إذا اخترت عدداً أكبر من المتاح، سيستخدم النظام كل الأسئلة المتوفرة لهذا التخصص.'}
 document.getElementById('examDept')?.addEventListener('change',updateExamNotice);updateExamNotice();
 function startQuiz(){
+ const learner=(localStorage.getItem('blx_learner_name')||'').trim();if(learner.length<2){alert('سجل اسمك أولاً من واجهة الدخول قبل بدء الاختبار.');return}
  const dept=document.getElementById('examDept')?.value||'all',requested=Number(document.getElementById('examCount')?.value||20);
  const pool=dept==='all'?qbank:qbank.filter(q=>examCategory(q)===dept);
  if(!pool.length){document.getElementById('examNotice').textContent='لا توجد أسئلة كافية لهذا التخصص حالياً؛ اختر الاختبار الشامل.';return}
@@ -1826,8 +1827,20 @@ function answerExam(i){
  let q=examSet[examPos],ok=i===q[2];if(ok)examScore++;
  examAnswers.push({q:q[0],chosen:q[1][i],right:q[1][q[2]],ok,why:q[3]});examPos++;drawExamQuestion();
 }
+async function saveQuizAttemptToCloud(pct){
+ try{
+  const learner=(localStorage.getItem('blx_learner_name')||localStorage.getItem('blx_student')||'').trim();
+  if(learner.length<2)return;
+  let visitor=localStorage.getItem('blx_visitor_key');
+  if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():('blx-'+Date.now()+'-'+Math.random().toString(36).slice(2))).replace(/[^a-zA-Z0-9-]/g,'');localStorage.setItem('blx_visitor_key',visitor);}
+  const payload={visitor_key:visitor,learner_name:learner,quiz_id:examTitle,score:examScore,total_questions:examSet.length,passed:pct>=80,answers:examAnswers.map(a=>({question:a.q,chosen:a.chosen,correct_answer:a.right,is_correct:a.ok,explanation:a.why}))};
+  const res=await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/quiz_attempts',{method:'POST',headers:{apikey:'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const notice=document.getElementById('examNotice');if(notice)notice.textContent+=' · تم حفظ الدرجة في سجل الإدارة.';
+ }catch(err){const notice=document.getElementById('examNotice');if(notice)notice.textContent+=' · تعذر حفظ الدرجة سحابياً؛ احتفظ بنتيجتك على هذا الجهاز.';console.error('BioLab quiz save failed',err);}
+}
 function finishGeneralExam(){
- let total=examSet.length,pct=Math.round(examScore/total*100);examLastPct=pct;
+ let total=examSet.length,pct=Math.round(examScore/total*100);examLastPct=pct;saveQuizAttemptToCloud(pct);
  document.getElementById('quiz').innerHTML='<div class="result"><h3>انتهى الاختبار</h3><strong>نتيجتك '+examScore+' من '+total+' – '+pct+'%</strong><p>'+(pct>=80?'مبارك! اجتزت الاختبار.':'لم تحقق درجة الاجتياز (80%). راجع إجاباتك ثم أعد الاختبار.')+'</p></div>';
  document.getElementById('mistakes').innerHTML='<h3 style="color:var(--gold)">مراجعة الإجابات والتفسيرات</h3>'+examAnswers.map((a,i)=>'<div class="result '+(a.ok?'correct':'')+'"><b>س'+(i+1)+' · '+(a.ok?'إجابة صحيحة ✓':'إجابة خاطئة ✗')+'</b><p>'+a.q+'</p><p>إجابتك: '+a.chosen+'</p><p>الصحيح: <b style="color:var(--teal)">'+a.right+'</b></p><p>'+a.why+'</p></div>').join('');
  document.getElementById('quizresult').innerHTML='<div class="exam-tools"><button class="btn primary" onclick="startQuiz()">أعد الاختبار – أسئلة مختلفة ↻</button></div>';
