@@ -15,15 +15,15 @@
 <p class="muted">لا ترسل كلمة المرور لأي شخص أو عبر المحادثة.</p><a href="index.html" style="color:#42d2c2">العودة إلى المنصة</a>
 </main>
 <main id="dashboard" class="hidden">
-<div class="top"><div><h1>لوحة إدارة BioLab X</h1><div class="muted">مرحباً بالمالك — البيانات من قاعدة البيانات المركزية</div></div><div><button id="refresh">تحديث البيانات</button><button id="logout" class="secondary">تسجيل الخروج</button></div></div>
+<div class="top"><div><h1>لوحة إدارة BioLab X</h1><div class="muted">مرحباً دكتور مصطفى 👨‍⚕️ — لوحة إدارة BioLab X</div></div><div><button id="refresh">تحديث البيانات</button><button id="logout" class="secondary">تسجيل الخروج</button></div></div>
 <div id="dashmsg" class="muted">جارٍ تحميل البيانات...</div>
 <div class="grid">
 <div class="stat">زيارات الموقع<div class="num" id="visits">—</div></div>
 <div class="stat">رسائل الزوار<div class="num" id="messages">—</div></div>
 <div class="stat">محاولات الاختبار<div class="num" id="attempts">—</div></div>
 <div class="stat">الشهادات<div class="num" id="certs">—</div></div>
-<div class="stat">التحاليل المنشورة<div class="num" id="analyses">—</div></div>
-<div class="stat">الأقسام المنشورة<div class="num" id="categories">—</div></div>
+<div class="stat">تحاليل قاعدة البيانات<div class="num" id="analyses">—</div><small class="muted">السجلات المنشورة مركزياً فقط</small></div><div class="stat">تحاليل موسوعة المنصة<div class="num">678</div><small class="muted">مدرجة في المكتبة التعليمية؛ ليست كلها مدققة علمياً فردياً بعد</small></div>
+<div class="stat">الأقسام المنشورة بقاعدة البيانات<div class="num" id="categories">—</div></div><div class="stat">أقسام الموسوعة<div class="num">16</div></div>
 </div>
 <section class="card"><h2>آخر رسائل الزوار</h2><div class="scroll"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>الرسالة</th><th>التاريخ</th></tr></thead><tbody id="messageRows"><tr><td colspan="5">لا توجد بيانات بعد</td></tr></tbody></table></div></section>
 <section class="card"><h2>آخر محاولات الاختبار</h2><div class="scroll"><table><thead><tr><th>الاختبار</th><th>الدرجة</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody id="attemptRows"><tr><td colspan="4">لا توجد بيانات بعد</td></tr></tbody></table></div></section>
@@ -44,7 +44,7 @@ async function loadDashboard(){
  if(mr.error)throw mr.error;if(ar.error)throw ar.error;
  $('#messageRows').innerHTML=mr.data.length?mr.data.map(x=>'<tr><td>'+safe(x.sender_name)+'</td><td>'+safe(x.email)+'</td><td>'+safe(x.phone)+'</td><td>'+safe(x.message)+'</td><td>'+new Date(x.created_at).toLocaleString('ar-IQ')+'</td></tr>').join(''):'<tr><td colspan="5">لا توجد رسائل حالياً</td></tr>';
  $('#attemptRows').innerHTML=ar.data.length?ar.data.map(x=>'<tr><td>'+safe(x.quiz_id)+'</td><td>'+safe(x.score)+' / '+safe(x.total_questions)+'</td><td>'+(x.passed?'ناجح':'لم يجتز')+'</td><td>'+new Date(x.created_at).toLocaleString('ar-IQ')+'</td></tr>').join(''):'<tr><td colspan="4">لا توجد محاولات حالياً</td></tr>';
- $('#dashmsg').textContent='تم تحديث البيانات بنجاح.';
+ $('#dashmsg').textContent='تم تحديث بيانات الزوار والرسائل والاختبارات من Supabase. كتالوج التحاليل والأقسام يُعرض من ملفات المنصة الثابتة، وليس من جدول analyses بعد.';
  }catch(e){$('#dashmsg').textContent='تعذر تحميل بعض البيانات: '+(e.message||'خطأ غير معروف')+' — تأكد من تسجيل الخروج ثم الدخول مجدداً لتحديث صلاحيات الحساب.'}
 }
 async function showSession(session){
