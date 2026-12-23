@@ -26,6 +26,7 @@
 <div class="stat">الأقسام المنشورة بقاعدة البيانات<div class="num" id="categories">—</div></div><div class="stat">أقسام الموسوعة<div class="num">16</div></div>
 </div>
 <section class="card"><h2>آخر رسائل الزوار</h2><div class="scroll"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>الرسالة</th><th>التاريخ</th></tr></thead><tbody id="messageRows"><tr><td colspan="5">لا توجد بيانات بعد</td></tr></tbody></table></div></section>
+<section class="card"><h2>قائمة المتدربين المسجلين</h2><div class="scroll"><table><thead><tr><th>اسم المتدرب</th><th>تاريخ التسجيل</th></tr></thead><tbody id="learnerRows"><tr><td colspan="2">لا توجد أسماء مسجلة بعد</td></tr></tbody></table></div></section>
 <section class="card"><h2>آخر محاولات الاختبار</h2><div class="scroll"><table><thead><tr><th>اسم المتدرب</th><th>الاختبار</th><th>الدرجة</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody id="attemptRows"><tr><td colspan="5">لا توجد بيانات بعد</td></tr></tbody></table></div></section>
 </main></div>
 <script type="module">
@@ -40,10 +41,11 @@ async function loadDashboard(){
  try{
  const [v,m,a,c,an,cat]=await Promise.all([count('page_visits'),count('contact_messages'),count('quiz_attempts'),count('certificates'),count('analyses',['is_published',true]),count('analysis_categories',['is_published',true])]);
  [['#visits',v],['#messages',m],['#attempts',a],['#certs',c],['#analyses',an],['#categories',cat]].forEach(([s,n])=>$(s).textContent=n.toLocaleString('en'));
- const [mr,ar]=await Promise.all([supabase.from('contact_messages').select('sender_name,email,phone,message,created_at').order('created_at',{ascending:false}).limit(10),supabase.from('quiz_attempts').select('learner_name,quiz_id,score,total_questions,passed,created_at').order('created_at',{ascending:false}).limit(10)]);
- if(mr.error)throw mr.error;if(ar.error)throw ar.error;
+ const [mr,ar,lr]=await Promise.all([supabase.from('contact_messages').select('sender_name,email,phone,message,created_at').order('created_at',{ascending:false}).limit(10),supabase.from('quiz_attempts').select('learner_name,quiz_id,score,total_questions,passed,created_at').order('created_at',{ascending:false}).limit(50),supabase.from('learner_registrations').select('learner_name,created_at').order('created_at',{ascending:false}).limit(100)]);
+ if(mr.error)throw mr.error;if(ar.error)throw ar.error;if(lr.error)throw lr.error;
  $('#messageRows').innerHTML=mr.data.length?mr.data.map(x=>'<tr><td>'+safe(x.sender_name)+'</td><td>'+safe(x.email)+'</td><td>'+safe(x.phone)+'</td><td>'+safe(x.message)+'</td><td>'+new Date(x.created_at).toLocaleString('ar-IQ')+'</td></tr>').join(''):'<tr><td colspan="5">لا توجد رسائل حالياً</td></tr>';
- $('#attemptRows').innerHTML=ar.data.length?ar.data.map(x=>'<tr><td>'+safe(x.learner_name||'—')+'</td><td>'+safe(x.quiz_id)+'</td><td>'+safe(x.score)+' / '+safe(x.total_questions)+' ('+Math.round((Number(x.score)/Math.max(1,Number(x.total_questions)))*100)+'%)</td><td>'+(x.passed?'ناجح':'لم يجتز')+'</td><td>'+new Date(x.created_at).toLocaleString('ar-IQ')+'</td></tr>').join(''):'<tr><td colspan="4">لا توجد محاولات حالياً</td></tr>';
+ $('#learnerRows').innerHTML=lr.data.length?lr.data.map(x=>'<tr><td>'+safe(x.learner_name)+'</td><td>'+new Date(x.created_at).toLocaleString('ar-IQ')+'</td></tr>').join(''):'<tr><td colspan="2">لا توجد أسماء مسجلة حالياً</td></tr>';
+ $('#attemptRows').innerHTML=ar.data.length?ar.data.map(x=>'<tr><td>'+safe(x.learner_name||'—')+'</td><td>'+safe(x.quiz_id)+'</td><td>'+safe(x.score)+' / '+safe(x.total_questions)+' ('+Math.round((Number(x.score)/Math.max(1,Number(x.total_questions)))*100)+'%)</td><td>'+(x.passed?'ناجح':'لم يجتز')+'</td><td>'+new Date(x.created_at).toLocaleString('ar-IQ')+'</td></tr>').join(''):'<tr><td colspan="5">لا توجد محاولات حالياً</td></tr>';
  $('#dashmsg').textContent='تم تحديث بيانات الزوار والرسائل والاختبارات من Supabase. كتالوج التحاليل والأقسام يُعرض من ملفات المنصة الثابتة، وليس من جدول analyses بعد.';
  }catch(e){$('#dashmsg').textContent='تعذر تحميل بعض البيانات: '+(e.message||'خطأ غير معروف')+' — تأكد من تسجيل الخروج ثم الدخول مجدداً لتحديث صلاحيات الحساب.'}
 }
