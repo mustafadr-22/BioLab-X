@@ -148,17 +148,32 @@ body.blx-light .progress{background:#e3d9cc}
 body.blx-light .toast{background:#e5eee5;color:#426d5e;border-color:#c5d8c8}
 /* Hide the learning app until the visitor explicitly enters */
 body:not(.blx-entered) .app{display:none!important}
-.blx-landing{transition:opacity .55s ease,transform .75s ease}
-body.blx-transitioning .blx-landing{opacity:0;transform:scale(1.035);pointer-events:none}
-.blx-dna-transition{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle,#f1e7d8 0,#d9c7ad 55%,#8b725c 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s}
-body:not(.blx-light) .blx-dna-transition{background:radial-gradient(circle,#17384a 0,#0b1b2a 70%)}
-.blx-dna-transition svg{width:min(78vw,440px);height:min(78vh,440px);overflow:visible;filter:drop-shadow(0 15px 35px #6e574333)}
-.blx-dna-transition .helix{fill:none;stroke-linecap:round;stroke-width:8;stroke-dasharray:14 10;animation:blxHelix 1.25s linear infinite}
-.blx-dna-transition .rungs{stroke-width:4;stroke-linecap:round;animation:blxPulse .9s ease-in-out infinite alternate}
-.blx-dna-transition .orbit{fill:none;stroke:#a9c9ba;stroke-width:1.5;stroke-dasharray:5 10;transform-origin:center;animation:blxSpin 5s linear infinite}
+.blx-landing{transition:opacity .45s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+body.blx-transitioning .blx-landing{opacity:0;transform:scale(1.025);pointer-events:none}
+.blx-dna-transition{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#173e50 0,#0b1d2b 62%,#07131f 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s ease,visibility .32s}
+body.blx-light .blx-dna-transition{background:radial-gradient(ellipse at 50% 42%,#effaf6 0,#dcefe9 60%,#c7ddd7 100%)}
 body.blx-transitioning .blx-dna-transition{opacity:1;visibility:visible}
-@keyframes blxHelix{to{stroke-dashoffset:-48}}@keyframes blxPulse{from{opacity:.35}to{opacity:1}}@keyframes blxSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.blx-dna-transition .helix,.blx-dna-transition .rungs,.blx-dna-transition .orbit{animation:none}.blx-landing{transition:none}}
+.blx-dna-transition:before,.blx-dna-transition:after{content:"";position:absolute;width:min(90vw,520px);aspect-ratio:1;border:1px solid #71d9cb22;border-radius:50%;box-shadow:0 0 70px #39c9c022,inset 0 0 70px #39c9c012;animation:blxHalo 3s ease-in-out infinite alternate}
+.blx-dna-transition:after{width:min(68vw,390px);animation-delay:-1.5s}
+.blx-dna-transition svg{position:relative;z-index:1;width:min(88vw,470px);height:min(78vh,560px);overflow:visible;filter:drop-shadow(0 22px 32px #0005)}
+.blx-dna-transition .helix{fill:none;stroke-linecap:round;stroke-width:10;stroke-dasharray:18 10;animation:blxHelix .9s linear infinite;filter:drop-shadow(0 0 7px #56d8d0aa)}
+.blx-dna-transition .rungs{stroke:#d4f3e8;stroke-width:4;stroke-linecap:round;opacity:.82;animation:blxPulse 1s ease-in-out infinite alternate}
+.blx-dna-transition .orbit{fill:none;stroke:#9bded0;stroke-width:1.5;stroke-dasharray:4 11;transform-origin:center;animation:blxSpin 12s linear infinite}
+.blx-dna-transition .tube{filter:drop-shadow(0 8px 12px #0005);transform-box:fill-box;transform-origin:center;animation:blxTube 2.2s ease-in-out infinite}
+.blx-dna-transition .blood{animation:blxBlood 1.6s ease-in-out infinite alternate}
+.blx-dna-transition .cell{transform-box:fill-box;transform-origin:center;animation:blxCell 3s ease-in-out infinite}
+.blx-dna-transition .cell:nth-of-type(2n){animation-delay:-1.2s}
+.blx-transition-caption{position:absolute;z-index:2;bottom:calc(10vh + env(safe-area-inset-bottom));font:600 13px Arial,sans-serif;letter-spacing:2px;color:#d7f3ed;text-align:center}
+body.blx-light .blx-transition-caption{color:#285d59}
+.blx-transition-caption span{display:block;margin-top:8px;font-size:11px;letter-spacing:0;opacity:.72}
+@keyframes blxHelix{to{stroke-dashoffset:-56}}@keyframes blxPulse{from{opacity:.35}to{opacity:1}}@keyframes blxSpin{to{transform:rotate(360deg)}}@keyframes blxHalo{from{transform:scale(.92);opacity:.35}to{transform:scale(1.06);opacity:.9}}@keyframes blxTube{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}@keyframes blxBlood{from{transform:translateY(8px)}to{transform:translateY(-3px)}}@keyframes blxCell{0%,100%{transform:translateY(0) scale(.9);opacity:.55}50%{transform:translateY(-15px) scale(1.12);opacity:1}}
+.learner-gate-backdrop{opacity:0;transition:opacity .28s ease}
+.learner-gate:not([hidden]) .learner-gate-backdrop{opacity:1}
+.learner-gate-card{opacity:0;transform:translateY(22px) scale(.96);transition:opacity .38s ease,transform .48s cubic-bezier(.2,.8,.2,1)}
+.learner-gate:not([hidden]) .learner-gate-card{opacity:1;transform:translateY(0) scale(1)}
+.learner-gate-icon{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:18px;background:linear-gradient(145deg,#d7f7f1,#e2effb);box-shadow:inset 0 1px #fff,0 8px 22px #1b819322;animation:blxGateIcon 2.4s ease-in-out infinite}
+@keyframes blxGateIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.blx-dna-transition *,.learner-gate-card,.learner-gate-icon{animation:none!important;transition:none!important}.blx-landing{transition:none}}
 
 
 /* Final comfort palette: muted sage + warm paper, calibrated for long reading */
@@ -1140,15 +1155,40 @@ body.blx-light .detail .card .tag{background:#e3f4fb!important;color:#087b78!imp
 </div>
 <div id="learnerGate" class="learner-gate" hidden><div class="learner-gate-backdrop"></div><section class="learner-gate-card" role="dialog" aria-modal="true" aria-labelledby="learnerGateTitle"><div class="learner-gate-icon">🧪</div><span class="eyebrow">WELCOME TO BIOLAB X</span><h2 id="learnerGateTitle">أهلاً بك في BioLab X</h2><p>قبل الدخول، اكتب اسمك كما تريد ظهوره في المنصة والاختبارات.</p><label for="learnerName">الاسم</label><input id="learnerName" maxlength="160" autocomplete="name" placeholder="اكتب اسمك هنا"><div id="learnerGateMsg" role="status"></div><button type="button" id="learnerContinue" class="btn primary">حفظ الاسم والدخول إلى المنصة ←</button><small></small></section></div>
 <div class="blx-dna-transition" id="blxDnaTransition" aria-hidden="true">
-<svg viewBox="0 0 400 400" role="img" aria-label="انتقال الحمض النووي">
-<circle class="orbit" cx="200" cy="200" r="165"/>
-<path class="helix" stroke="#55b6a1" d="M125 35 C330 95 70 155 275 215 S70 335 275 365"/>
-<path class="helix" stroke="#789db1" d="M275 35 C70 95 330 155 125 215 S330 335 125 365"/>
-<g class="rungs" stroke="#b99a73">
-<path d="M151 52L249 52M180 88L220 88M216 125L184 125M246 162L154 162M249 200L151 200M220 238L180 238M184 275L216 275M154 312L246 312M151 348L249 348"/>
+<svg viewBox="0 0 440 500" role="img" aria-label="مختبر BioLab X ثلاثي الأبعاد">
+<defs>
+ <linearGradient id="blxStrandA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67f0cf"/><stop offset=".55" stop-color="#2cb9ad"/><stop offset="1" stop-color="#72c9ef"/></linearGradient>
+ <linearGradient id="blxStrandB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bd9f2"/><stop offset=".5" stop-color="#4d83b4"/><stop offset="1" stop-color="#8be2d6"/></linearGradient>
+ <linearGradient id="blxGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#b9f4f1" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+ <linearGradient id="blxRed" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff8795"/><stop offset="1" stop-color="#b9234a"/></linearGradient>
+ <filter id="blxGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="220" cy="440" rx="140" ry="18" fill="#50d7cb" opacity=".12"/>
+<circle class="orbit" cx="220" cy="240" r="190"/>
+<g opacity=".92" fill="none" stroke-linecap="round">
+ <path class="helix" stroke="url(#blxStrandA)" d="M125 35 C365 95 70 160 315 235 S70 380 315 445"/>
+ <path class="helix" stroke="url(#blxStrandB)" d="M315 35 C75 95 370 160 125 235 S370 380 125 445"/>
 </g>
-<circle cx="200" cy="200" r="12" fill="#b99a73"/>
-</svg></div>
+<g class="rungs" fill="none"><path d="M160 55L280 55M198 95L242 95M260 137L180 137M304 180L136 180M315 225L125 225M278 272L162 272M205 320L235 320M140 365L300 365M125 415L315 415"/></g>
+<g class="cell" fill="#f4a9a0" stroke="#ffe0d5" stroke-width="2"><circle cx="70" cy="115" r="10"/><circle cx="67" cy="112" r="3" fill="#fff" stroke="none"/><circle cx="365" cy="300" r="13"/><circle cx="361" cy="296" r="4" fill="#fff" stroke="none"/></g>
+<g class="cell" fill="#f4a9a0" stroke="#ffe0d5" stroke-width="2"><circle cx="350" cy="90" r="8"/><circle cx="95" cy="345" r="11"/></g>
+<g class="tube" transform="translate(20 290) rotate(-12 35 75)">
+ <rect x="10" y="8" width="58" height="18" rx="5" fill="#d94d61" stroke="#ffd5dc" stroke-width="2"/>
+ <path d="M15 25h48l-5 132q-19 20-38 0z" fill="url(#blxGlass)" stroke="#d9faff" stroke-width="3"/>
+ <path class="blood" d="M19 103h40l-3 49q-17 17-34 0z" fill="url(#blxRed)" opacity=".95"/>
+ <path d="M24 39h8v50" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+ <path d="M18 99h42" stroke="#ffd7de" stroke-width="2" opacity=".8"/>
+</g>
+<g class="tube" transform="translate(350 285) rotate(12 35 75)">
+ <rect x="10" y="8" width="58" height="18" rx="5" fill="#39a9ba" stroke="#c7faff" stroke-width="2"/>
+ <path d="M15 25h48l-5 132q-19 20-38 0z" fill="url(#blxGlass)" stroke="#d9faff" stroke-width="3"/>
+ <path d="M19 115h40l-3 37q-17 17-34 0z" fill="#57c9d5" opacity=".82"/>
+ <path d="M24 39h8v60" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+</g>
+<g transform="translate(170 5)" filter="url(#blxGlow)"><path d="M0 0h100v12H0z" rx="5" fill="#b5e9ed" opacity=".22"/><circle cx="50" cy="6" r="4" fill="#75f0d5"/></g>
+</svg>
+<div class="blx-transition-caption">BIOLAB X<span>FROM SAMPLE TO SCIENCE</span></div>
+</div>
 <div class="app">
 <aside class="side"><div class="brand"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="labBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#36c8df"/><stop offset="1" stop-color="#2369a8"/></linearGradient></defs><g stroke="url(#labBlue)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 15l9-7 8 5-5 8-8-1z"/><path d="M18 20l9 9M21 17l7-7"/><path d="M30 30l7-7 7 4-2 8-9 1z"/><path d="M35 37l-3 10M42 35l7 8"/><path d="M43 10c-8 8-8 15 0 22s8 14 0 22M53 10c-8 8-8 15 0 22s8 14 0 22M43 17h10M41 26h14M41 37h14M43 47h10"/></g><g fill="#eefaff" stroke="#2a91bd" stroke-width="2.4"><path d="M8 34h10l-1 20q-4 5-8 0z"/><path d="M5 32h16v-4H5z"/><path d="M22 38h8l-1 16q-3 4-6 0z"/><path d="M20 36h12v-4H20z"/></g><path d="M9 45h8v8q-4 4-8 0z" fill="#df86a6"/><path d="M23 47h7v7q-3 3-7 0z" fill="#53c6dc"/><circle cx="37" cy="16" r="4" fill="#56c7df"/><circle cx="37" cy="16" r="1.6" fill="#fff"/></svg></div><div><b>BioLab X</b><small>MEDICAL LAB ACADEMY</small></div></div>
 <div class="navlabel">القائمة الرئيسية</div><nav class="nav"><button class="active" data-page="home"><span class="ico">⌂</span>الرئيسية</button><button data-page="library"><span class="ico">▤</span>موسوعة التحاليل</button><button data-page="phlebotomy"><span class="ico">🩸</span>أساسيات سحب الدم</button><button data-page="sim"><span class="ico">⚗</span>المختبر الافتراضي</button><button data-page="lab3d"><span class="ico">🧪</span>المختبر ثلاثي الأبعاد</button><button data-page="cases"><span class="ico">♧</span>الحالات السريرية</button><button data-page="exams"><span class="ico">✎</span>الاختبارات والشهادات</button><button data-page="about"><span class="ico">✉</span>تواصل مع الإدارة</button><button data-page="glossary"><span class="ico">📘</span>اختصارات علمية وعملية</button></nav>
@@ -2101,7 +2141,7 @@ lab3dChangeDept();
  document.addEventListener('click',function(e){
   const toggle=e.target.closest('[data-theme-toggle]');
   if(toggle){e.preventDefault();setTheme(body.classList.contains('blx-light')?'dark':'light');return}
-  if(e.target.closest('#blxEnter')){e.preventDefault();if(busy||body.classList.contains('blx-entered'))return;gate.hidden=false;setTimeout(()=>nameInput.focus(),60);}
+  if(e.target.closest('#blxEnter')){e.preventDefault();if(busy||body.classList.contains('blx-entered'))return;gate.hidden=false;requestAnimationFrame(()=>gate.classList.add('gate-open'));setTimeout(()=>nameInput.focus(),380);}
  });
  document.getElementById('learnerContinue').addEventListener('click',async function(){
   const n=(nameInput.value||'').trim().replace(/\\s+/g,' ');
@@ -2116,7 +2156,7 @@ lab3dChangeDept();
    const who=document.querySelector('.profile .who b');if(who)who.textContent=n;
    const sub=document.querySelector('.profile .who small');if(sub)sub.textContent='مستخدم المنصة';
    const student=document.getElementById('studentname');if(student)student.value=n;
-   gate.hidden=true;enterPlatform();
+   gate.hidden=true;gate.classList.remove('gate-open');enterPlatform();
   }catch(err){gateMsg.textContent='تعذر الحفظ ('+(err.message||'خطأ اتصال')+'). أعد المحاولة.';console.error('Learner registration failed',err);}
   finally{btn.disabled=false;btn.textContent='حفظ الاسم والدخول إلى المنصة ←';}
  });
