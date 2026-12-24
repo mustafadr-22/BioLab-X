@@ -73,6 +73,7 @@ function buildReports(rows){
 function exportRows(){downloadCSV('BioLab-X-participant-report.csv',[['الاسم','الاختبار','الدرجة','الدرجة الكلية','النسبة','الاجتياز','التاريخ'],...latestAttempts.map(x=>[x.learner_name,x.quiz_id,x.score,x.total_questions,Math.round(Number(x.score)/Math.max(1,Number(x.total_questions))*100)+'%',x.passed?'نعم':'لا',x.created_at])])}
 $('#exportReport').onclick=exportRows;$('#exportAttempts').onclick=exportRows;
 const savedTheme=localStorage.getItem('blx_admin_theme')||'dark';if(savedTheme==='day')document.body.classList.add('day');function updateThemeButton(){$('#themeToggle').textContent=document.body.classList.contains('day')?'🌙 الوضع الليلي':'☀️ الوضع النهاري'}updateThemeButton();$('#themeToggle').onclick=()=>{document.body.classList.toggle('day');localStorage.setItem('blx_admin_theme',document.body.classList.contains('day')?'day':'dark');updateThemeButton()};
-\n$('#refresh').onclick=loadDashboard;$('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
+
+$('#refresh').onclick=loadDashboard;$('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
 const {data:{session}}=await supabase.auth.getSession();await showSession(session);
 </script></body></html>
