@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medical Quest | BioLab X</title>
+<style>
+:root{--navy:#10334f;--teal:#08a98d;--cyan:#159ed0;--ink:#173b52;--muted:#607b8b;--bg:#edf8fc;--card:#fff;--line:#d5e9ef;--good:#16865e;--bad:#b45a35}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 5%,#d0f6ef,transparent 30%),linear-gradient(135deg,#eaf7ff,#f7fcfd);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{padding:16px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffffffd9;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px}.brand img{width:54px;height:42px;object-fit:contain}.back{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff;font-weight:700}
+.wrap{max-width:1120px;margin:auto;padding:26px 18px 70px}.hero{border-radius:28px;padding:clamp(22px,4vw,42px);background:linear-gradient(120deg,#0ba98f,#12a4ca);color:#fff;box-shadow:0 16px 35px #0b6b7b25;position:relative;overflow:hidden}.hero:after{content:"🧬";position:absolute;left:28px;bottom:-24px;font-size:150px;opacity:.15}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:900;opacity:.85}.hero h1{font-size:clamp(30px,5vw,48px);margin:12px 0}.hero p{max-width:690px;line-height:1.9;font-size:17px;margin:0}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{background:#ffffff25;border:1px solid #ffffff50;padding:9px 14px;border-radius:999px;font-weight:700}
+.grid{display:grid;grid-template-columns: minmax(0,1.55fr) minmax(260px,.8fr);gap:18px;margin-top:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 24px #1a60730b}.card h2{margin:0 0 12px;font-size:21px}.muted{color:var(--muted);line-height:1.8}.progress{height:12px;background:#e6f0f4;border-radius:99px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--cyan));transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{background:#f2fafc;border:1px solid var(--line);padding:12px;border-radius:15px;text-align:center}.stat b{display:block;font-size:23px;color:var(--navy)}.stat small{color:var(--muted)}
+.levels{display:grid;gap:10px}.level{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:16px;background:#fbfeff}.level.active{border:2px solid var(--teal);background:#effcf9}.level.locked{opacity:.55}.level .num{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#e3f4f8;font-weight:900;color:var(--navy)}.level b{display:block}.level small{color:var(--muted)}
+.mission{margin-top:18px}.stephead{display:flex;align-items:center;justify-content:space-between;gap:10px}.stepcount{color:var(--muted);font-size:13px;font-weight:700}.task{background:#f3fafc;border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}.task h3{margin:0 0 8px}.options{display:grid;gap:10px;margin-top:14px}.option{border:1px solid #c9dfe8;background:#fff;border-radius:13px;padding:14px;text-align:right;font:inherit;color:var(--ink);cursor:pointer;transition:.15s}.option:hover{border-color:var(--cyan);transform:translateY(-1px)}.option:disabled{cursor:default;opacity:1}.option.correct{border-color:#55b88b;background:#eaf9f1}.option.wrong{border-color:#e2a18a;background:#fff2ed}.feedback{display:none;padding:13px;border-radius:13px;margin-top:12px;line-height:1.8}.feedback.show{display:block}.feedback.good{background:#e9f8ef;color:#176444}.feedback.bad{background:#fff1eb;color:#914b31}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:13px;padding:13px 19px;font:inherit;font-weight:800;cursor:pointer}.primary{color:white;background:linear-gradient(100deg,#08a88d,#159fd0);box-shadow:0 4px 0 #087a71}.secondary{background:#edf7fa;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{border-right:4px solid #e2aa49;background:#fff9e9;padding:13px 15px;border-radius:10px;line-height:1.8;color:#70531f;margin-top:16px}.result{display:none;text-align:center;padding:22px;background:#effbf5;border:1px solid #ccebd8;border-radius:18px;margin-top:16px}.result.show{display:block}.result strong{font-size:42px;color:var(--good)}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}header{padding:12px}.brand{font-size:16px}.brand img{width:42px}}
+</style></head>
+<body>
+<header><div class="brand"><img src="assets/biolab-logo.svg" alt="BioLab X"><span>BioLab X <small style="display:block;font-size:11px;color:#688395;font-weight:600">MEDICAL QUEST</small></span></div><a class="back" href="index.html">← العودة للمنصة</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">GAMIFIED LABORATORY LEARNING</div><h1>رحلتك تبدأ من أول عينة 🧪</h1><p>تعلم مهارات المختبر عبر مهام قصيرة وحالات سريرية افتراضية. أجب، افهم سبب الإجابة، واجمع النقاط حتى تفتح المستوى التالي.</p><div class="hero-meta"><span class="pill">🎯 المستوى 0: أساسيات سحب الدم</span><span class="pill">⭐ XP ونقاط خبرة</span><span class="pill">📱 مناسب للهاتف</span></div></section>
+<div class="grid">
+<section class="card">
+ <div class="stephead"><div><h2>مهمة المستوى صفر</h2><div class="muted" id="missionIntro">أكمل المهام الخمس لتثبت فهمك لأساسيات سحب الدم.</div></div><span class="stepcount" id="stepCount">المهمة 1 من 5</span></div>
+ <div class="progress"><span id="progressBar"></span></div>
+ <div class="stats"><div class="stat"><b id="xp">0</b><small>نقاط XP</small></div><div class="stat"><b id="score">0</b><small>الإجابات الصحيحة</small></div><div class="stat"><b id="accuracy">0%</b><small>الدقة</small></div></div>
+ <div id="taskArea" class="mission"></div>
+ <div id="result" class="result"><div style="font-size:42px">🏅</div><h2>أكملت المستوى صفر!</h2><strong id="finalScore">0/100</strong><p id="resultText" class="muted"></p><button class="btn primary" onclick="restart()">إعادة المستوى</button></div>
+ <div class="note">تنبيه مهني: هذه محاكاة تعليمية. التطبيق العملي لسحب الدم يجب أن يتم وفق سياسة المؤسسة وتحت إشراف مختص مؤهل، مع الالتزام بمكافحة العدوى وسلامة المريض.</div>
+</section>
+<aside class="card"><h2>خريطة الرحلة</h2><p class="muted">اجتز كل مستوى حتى تفتح المرحلة التالية.</p><div class="levels">
+ <div class="level active"><div class="num">0</div><div><b>أساسيات سحب الدم</b><small>5 مهام · البداية</small></div></div>
+ <div class="level locked"><div class="num">🔒</div><div><b>التعامل مع العينات</b><small>الاستلام، الرفض، النقل</small></div></div>
+ <div class="level locked"><div class="num">🔒</div><div><b>أمراض الدم</b><small>CBC واللطاخة والتخثر</small></div></div>
+ <div class="level locked"><div class="num">🔒</div><div><b>الكيمياء السريرية</b><small>السكر والكلى والكبد</small></div></div>
+ <div class="level locked"><div class="num">🔒</div><div><b>البول والخروج</b><small>الفحص والتحليل المجهري</small></div></div>
+ <div class="level locked"><div class="num">🔒</div><div><b>الأحياء المجهرية</b><small>الزرع والحساسية</small></div></div>
+ <div class="level locked"><div class="num">🔒</div><div><b>التشخيص الجزيئي</b><small>PCR وDNA</small></div></div>
+ <div class="level locked"><div class="num">🔒</div><div><b>التحدي السريري النهائي</b><small>حالات متكاملة</small></div></div>
+</div><div class="note" style="border-color:#16a7c7;background:#effaff;color:#28556a">تقدمك في هذه النسخة التجريبية يُحفظ على هذا الجهاز. ربط الدرجات بلوحة الإدارة وحسابات المستخدمين سيكون مرحلة الربط التالية.</div></aside>
+</div>
+</main>
+<script>
+const questions=[
+{title:"قبل البدء بسحب عينة الدم، ما أول خطوة أساسية؟",opts:["اختيار الأنبوب مباشرة","التأكد من هوية المريض ومطابقة طلب الفحص","وضع العاصبة فوراً","ملء الأنبوب"],correct:1,why:"التحقق من هوية المريض باستخدام معرفين معتمدين ومطابقة الطلب خطوة أساسية لمنع أخطاء تعريف العينة."},
+{title:"أي ممارسة تقلل انتقال العدوى بين المرضى؟",opts:["استخدام القفازات نفسها لكل المرضى","إعادة استخدام الإبرة إذا بدت نظيفة","نظافة اليدين واستخدام أدوات سحب أحادية الاستعمال","ترك الأدوات المستعملة على الطاولة"],correct:2,why:"نظافة اليدين قبل وبعد التعامل مع المريض، واستخدام أدوات أحادية الاستعمال والتخلص الآمن منها، أساس مكافحة العدوى."},
+{title:"بعد تطهير موضع الوخز بمطهر مناسب، ماذا تفعل؟",opts:["تلمس الموضع مجدداً دون تعقيم","تترك المطهر يجف تماماً قبل الوخز","تنفخ على الموضع لتجفيفه","تمسح المطهر بقطعة غير معقمة"],correct:1,why:"يجب ترك المطهر يجف حسب تعليمات المنتج وسياسة المؤسسة؛ لمس الموقع بعد التطهير قد يعيد تلويثه."},
+{title:"ما الترتيب الشائع لسحب الأنابيب في سحب وريدي روتيني؟",opts:["EDTA ثم Serum ثم Citrate","Blood culture ثم Citrate ثم Serum ثم Heparin ثم EDTA ثم Fluoride","Fluoride ثم EDTA ثم Blood culture","لا يوجد أي ترتيب"],correct:1,why:"الترتيب الشائع: مزروعات الدم، سترات الصوديوم، أنابيب المصل، الهيبارين، EDTA، ثم أنابيب مثبطات التحلل السكري. اتبع دائماً دليل المؤسسة ونوع الأنبوب."},
+{title:"أثناء السحب، امتلأ أنبوب سترات الصوديوم جزئياً فقط. ما التصرف الصحيح؟",opts:["قبوله دائماً","إضافة ماء للوصول إلى العلامة","اتباع سياسة المختبر ورفض/إعادة جمع العينة إذا لم تتحقق نسبة الدم إلى المضاف","نقل الدم من أنبوب آخر"],correct:2,why:"اختلال نسبة الدم إلى سترات الصوديوم قد يؤثر في اختبارات التخثر؛ لا تُعدّل العينة بإضافة سوائل أو نقل الدم بين الأنابيب."}
+];
+let idx=0,correct=0,answered=0,xp=0,done=false;
+const $=id=>document.getElementById(id);
+function render(){
+ if(done)return;
+ const q=questions[idx];$('stepCount').textContent='المهمة '+(idx+1)+' من '+questions.length;
+ $('progressBar').style.width=(idx/questions.length*100)+'%';
+ $('taskArea').innerHTML='<div class="task"><div class="eyebrow" style="color:#138c9e">CHALLENGE '+String(idx+1).padStart(2,'0')+'</div><h3>'+q.title+'</h3><div class="options">'+q.opts.map((o,i)=>'<button class="option" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+o+'</button>').join('')+'</div><div class="feedback" id="feedback"></div><div class="actions"><button class="btn primary" id="next" disabled>'+(idx===questions.length-1?'إنهاء المستوى':'المهمة التالية ←')+'</button></div></div>';
+ document.querySelectorAll('.option').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.i))));
+ $('next').addEventListener('click',next);
+ updateStats();
+}
+function choose(n){
+ const q=questions[idx],good=n===q.correct;answered++;if(good){correct++;xp+=20}else{xp+=5}
+ document.querySelectorAll('.option').forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');else if(i===n)b.classList.add('wrong')});
+ const f=$('feedback');f.className='feedback show '+(good?'good':'bad');f.innerHTML=(good?'✓ إجابة صحيحة! +20 XP':'✕ ليست الإجابة الصحيحة. +5 XP للمحاولة')+'<br>'+q.why;
+ $('next').disabled=false;updateStats();
+}
+function updateStats(){$('xp').textContent=xp;$('score').textContent=correct;$('accuracy').textContent=answered?Math.round(correct/answered*100)+'%':'0%';$('progressBar').style.width=((idx+(answered?1:0))/questions.length*100)+'%'}
+function next(){if(idx<questions.length-1){idx++;render()}else finish()}
+function finish(){done=true;$('taskArea').innerHTML='';$('stepCount').textContent='اكتمل المستوى';$('progressBar').style.width='100%';const score=Math.round(correct/questions.length*100);$('finalScore').textContent=score+'/100';$('resultText').textContent='أجبت بشكل صحيح عن '+correct+' من '+questions.length+' مهام، وجمعت '+xp+' نقطة خبرة.'+ (score>=80?' أداء ممتاز! أصبحت مؤهلاً للانتقال إلى اختبار المستوى التالي عند توفره.':' راجع الشروحات وحاول مرة أخرى للوصول إلى 80% أو أكثر.');$('result').classList.add('show');localStorage.setItem('blx_mq_level0',{score,xp,correct,at:new Date().toISOString()})}
+function restart(){idx=0;correct=0;answered=0;xp=0;done=false;$('result').classList.remove('show');render()}
+const savedName=localStorage.getItem('blx_learner_name');if(savedName)$('missionIntro').textContent='بالتوفيق '+savedName+'! أكمل المهام الخمس لتثبت فهمك لأساسيات سحب الدم.';render();
+</script>
+</body></html>
