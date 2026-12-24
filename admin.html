@@ -5,7 +5,43 @@
 <meta name="theme-color" content="#071a2b"><title>BioLab X | إدارة المالك</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding:22px;background:radial-gradient(circle at 10% 0%,#17445a 0,#0a1c2c 44%,#071522 100%);color:#eaf5fb;font-family:Arial,sans-serif}.wrap{max-width:1420px;margin:auto}.card{padding:24px;border:1px solid #28536a;border-radius:22px;background:linear-gradient(145deg,#12344a,#0d2639);box-shadow:0 16px 42px #0003}h1{color:#5de0d0;margin:0 0 8px;font-size:clamp(25px,3vw,36px)}h2{font-size:20px;color:#d9f8f3}.login{width:min(100%,460px);margin:5vh auto}.hidden{display:none!important}label{display:block;margin:16px 0 7px}input{width:100%;padding:13px;border:1px solid #426b80;border-radius:12px;background:#071a2b;color:white;font-size:16px}button{padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(110deg,#18b99d,#159dc5);color:#032b34;font-weight:bold;font-size:15px;cursor:pointer;margin:8px 4px 0 0}.secondary{background:#1d4960;color:#eaf5fb}#msg{min-height:28px;color:#f6c66b;white-space:pre-wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}.stat{padding:20px;border-radius:18px;background:linear-gradient(145deg,#17445a,#103247);border:1px solid #2b6176;min-height:112px}.num{font-size:32px;font-weight:900;color:#5de0d0;margin-top:9px}section{margin:20px 0;scroll-margin-top:20px}.scroll{overflow:auto;border-radius:14px}table{width:100%;border-collapse:collapse;background:#0b2435;min-width:680px}th,td{padding:13px;text-align:right;border-bottom:1px solid #244456;vertical-align:top}th{color:#63e1d2;background:#14394c;white-space:nowrap}td{font-size:14px}.muted{color:#a9c0ce}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 24px;margin-bottom:18px;background:linear-gradient(120deg,#143e53,#102a3e);border:1px solid #2d6177;border-radius:22px}.nav{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 20px}.nav a{color:#bdeee7;text-decoration:none;background:#12384c;border:1px solid #28576b;padding:10px 14px;border-radius:999px;font-size:14px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.section-head p{margin:4px 0 12px}.progress-track{height:9px;border-radius:20px;background:#244456;overflow:hidden;min-width:110px}.progress-track span{display:block;height:100%;background:linear-gradient(90deg,#18bd9e,#25b6db);border-radius:20px}.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#174e52;color:#a7f4df;font-size:12px}.dashboard-note{padding:13px 16px;border:1px solid #2c6174;border-radius:14px;background:#102f42;color:#c5dce7;margin:12px 0 18px}@media(max-width:650px){body{padding:12px}.card{padding:16px}.top{padding:17px}.nav{gap:6px}.nav a{font-size:12px;padding:9px 11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:14px}.num{font-size:25px}}
-body.day{background:linear-gradient(135deg,#e9f4f8,#f5fbfd);color:#17364a}body.day .card,body.day .top{background:#fff;color:#17364a;border-color:#c9e0e8;box-shadow:0 10px 30px #17364a12}body.day .stat{background:#edf8fa;border-color:#c9e0e8;color:#17364a}body.day .num{color:#087f87}body.day table{background:#fff}body.day th{background:#e5f3f6;color:#087f87}body.day td{color:#24465a;border-color:#d8e8ed}body.day .nav a{background:#fff;color:#175268;border-color:#c9e0e8}body.day .dashboard-note{background:#fff;color:#34586a;border-color:#c9e0e8}body.day .muted{color:#617b89}body.day input{background:#fff;color:#17364a;border-color:#c9e0e8}</style></head>
+body.day{background:linear-gradient(135deg,#e9f4f8,#f5fbfd);color:#17364a}body.day .card,body.day .top{background:#fff;color:#17364a;border-color:#c9e0e8;box-shadow:0 10px 30px #17364a12}body.day .stat{background:#edf8fa;border-color:#c9e0e8;color:#17364a}body.day .num{color:#087f87}body.day table{background:#fff}body.day th{background:#e5f3f6;color:#087f87}body.day td{color:#24465a;border-color:#d8e8ed}body.day .nav a{background:#fff;color:#175268;border-color:#c9e0e8}body.day .dashboard-note{background:#fff;color:#34586a;border-color:#c9e0e8}body.day .muted{color:#617b89}body.day input{background:#fff;color:#17364a;border-color:#c9e0e8}/* BioLab X owner dashboard — premium midnight teal/cyan */
+:root{--teal:#18c6ad;--cyan:#36b9e8}
+body{background:radial-gradient(ellipse at 8% 0%,#15516a 0%,#0b263b 42%,#061522 100%);color:#eefaff}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#8ee8e0 .7px,transparent .7px);background-size:26px 26px}
+.wrap{position:relative}
+.card{background:linear-gradient(145deg,rgba(17,59,79,.98),rgba(8,34,52,.99));border:1px solid #286078;box-shadow:0 18px 48px #020d1880,inset 0 1px #b5f6ef12}
+h1{color:#66ead9;letter-spacing:.2px}h2{color:#dffbf8}
+.top{background:linear-gradient(112deg,#0d3b51,#0d2b43 58%,#123e52);border-color:#34748a;box-shadow:0 16px 40px #020d1866}
+.top>div:first-child:after{content:"MEDICAL LAB ACADEMY  •  OWNER CONTROL CENTER";display:block;margin-top:9px;color:#77b7c8;font-size:10px;letter-spacing:2px;font-weight:700}
+button{background:linear-gradient(115deg,#11b99d,#20a9d6);color:#042b38;box-shadow:0 5px 0 #087c78,0 9px 18px #020d1840;transition:transform .18s,filter .18s}
+button:hover{filter:brightness(1.09);transform:translateY(-2px)}button:active{transform:translateY(1px);box-shadow:0 2px 0 #087c78}
+.secondary{background:linear-gradient(120deg,#1a5269,#16445d);color:#eafaff;box-shadow:0 4px 0 #0a3044}
+.nav a{background:#0c3046;color:#c8f5f0;border:1px solid #286078;transition:.18s}.nav a:hover,.nav a:focus{background:#14506a;border-color:#3cc9c0;color:#fff}
+.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#14475d,#0d3047);border:1px solid #2d7182;box-shadow:0 12px 28px #020d1838}
+.stat:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--teal),var(--cyan),transparent)}
+.num{color:#65ead8;text-shadow:0 0 22px #24cdb533}section.card{border-top:2px solid #237c89}
+table{background:#09273b;border:1px solid #1d4d63}th{background:linear-gradient(90deg,#12465b,#14516a);color:#7af0df}td{color:#e0f1f7}
+tbody tr:nth-child(even){background:#ffffff06}tbody tr:hover{background:#1a627433}
+input{background:#071e31;border:1px solid #347087;color:#f2fcff;outline:none}input:focus{border-color:#39d3c2;box-shadow:0 0 0 3px #39d3c226}
+.pill{background:#124d52;color:#9ff6dc;border:1px solid #267d77}
+.dashboard-note{background:linear-gradient(100deg,#103e50,#102f47);border-color:#2a7080;color:#d4f1f2}
+.progress-track{background:#21485b}.progress-track span{background:linear-gradient(90deg,#17c5a5,#35bce9)}#login{border-top:4px solid #24c8b3}
+body.day{background:radial-gradient(ellipse at 10% 0%,#d7f5f2,#eaf5fa 48%,#f7fbfd 100%);color:#16384c}
+body.day:before{opacity:.08;background-image:radial-gradient(#278a99 .7px,transparent .7px)}
+body.day .card,body.day .top{background:linear-gradient(145deg,#fff,#f1fafb);color:#16384c;border-color:#b9dce4;box-shadow:0 14px 34px #16485a12}
+body.day .top>div:first-child:after{color:#478899}body.day h1{color:#087f7b}body.day h2{color:#17465b}
+body.day .stat{background:linear-gradient(145deg,#f4ffff,#e3f5f6);border-color:#b9dfe1;color:#16384c}
+body.day .num{color:#078d87;text-shadow:none}body.day .nav a{background:#fff;color:#185268;border-color:#c1dfe5}
+body.day .nav a:hover{background:#e3f7f5;border-color:#39bdb1}
+body.day .secondary{background:linear-gradient(120deg,#e0f2f5,#d3ebf2);color:#17465b;box-shadow:0 4px 0 #b6d8df}
+body.day table{background:#fff;border-color:#d0e6eb}body.day th{background:#e0f3f5;color:#087f7b}
+body.day td{color:#24485a}body.day tbody tr:nth-child(even){background:#eaf5f7}body.day tbody tr:hover{background:#dff5f1}
+body.day input{background:#fff;color:#17364a;border-color:#bfdce4}
+body.day .dashboard-note{background:#f1fbfc;color:#34586a;border-color:#c4e2e7}
+body.day .pill{background:#dff7f0;color:#08796f;border-color:#b8e6d9}
+@media(max-width:650px){.top>div:first-child:after{font-size:8px;letter-spacing:1.2px}.stat:before{height:2px}}
+</style></head>
 <body><div class="wrap">
 <main id="login" class="card login">
 <h1>BioLab X</h1><h2>بوابة إدارة المالك</h2><p class="muted">الدخول مخصص لبريد المالك المعتمد فقط.</p>
