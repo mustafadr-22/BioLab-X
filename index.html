@@ -1724,6 +1724,10 @@ const blxMicroscopyCards={
  ['Hookworm ova · بيوض الديدان الخطافية','Eggs_of_Hookworm.jpg','بيوض بيضوية رقيقة القشرة ضمن عينة براز؛ قارن الحجم والشكل ومحتوى البيضة وفق مرجع طفيليات موثوق.','Wikimedia Commons · راجع صفحة الملف','https://commons.wikimedia.org/wiki/File:Eggs_of_Hookworm.jpg'],
  ['Ascaris lumbricoides · بيضة الإسكارس','Egg_of_Ascaris_lumbricoides.jpg','بيضة ذات قشرة سميكة متعددة الطبقات؛ المظهر يتغير حسب كونها مخصبة أو غير مخصبة.','Wikimedia Commons · راجع صفحة الملف','https://commons.wikimedia.org/wiki/File:Egg_of_Ascaris_lumbricoides.jpg']
  ],
+ molecular:[
+ ['PCR gel electrophoresis · هلام نواتج PCR','PCR_gel_electrophoresis.jpg','مثال لهلام رحلان كهربائي بعد PCR؛ قارن الحزم مع DNA ladder والضوابط ولا تستنتج الهوية من وجود حزمة وحدها.','Rkalendar · CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:PCR_gel_electrophoresis.jpg'],
+ ['Agarose gel · هلام الأگاروز','Agarose_gel_electrophoresis_in_UV_light.jpg','مثال لعينات DNA بعد الفصل على هلام الأگاروز؛ راجع اتجاه الهجرة وحجم القطع ومواقع الآبار.','YTEDG72.k · CC BY 4.0','https://commons.wikimedia.org/wiki/File:Agarose_gel_electrophoresis_in_UV_light.jpg']
+ ],
  stool:[
  ['Giardia cyst · كيس الجيارديا','Giardia.jpg','مثال تعليمي لأكياس Giardia من عينة براز؛ لا تعتمد على صورة واحدة دون التعرف المخبري.','H.D. Lindquist / U.S. EPA · Public domain','https://commons.wikimedia.org/wiki/File:Giardia.jpg']
  ]
@@ -1732,7 +1736,7 @@ function renderAnalysisMicroscopy(t){
  const d=t[2]||'',cards=[];
  if(d==='الإدرار والخروج'){cards.push(...blxMicroscopyCards.urine);if(/براز|stool|ova|parasite|طفيليات/i.test(t[0]+' '+t[1]))cards.push(...blxMicroscopyCards.stool);}
  else if(d==='أمراض الدم'||d==='التخثر'||d==='مصرف الدم')cards.push(...blxMicroscopyCards.blood);
- else if(d==='الأنسجة والخلايا')cards.push(...blxMicroscopyCards.histology);\n else if(d==='الأحياء المجهرية')cards.push(...blxMicroscopyCards.micro);\n else if(d==='الطفيليات')cards.push(...blxMicroscopyCards.parasites);
+ else if(d==='الأنسجة والخلايا')cards.push(...blxMicroscopyCards.histology);\n else if(d==='الأحياء المجهرية')cards.push(...blxMicroscopyCards.micro);\n else if(d==='الطفيليات')cards.push(...blxMicroscopyCards.parasites);\n else if(d==='الفحوصات الجزيئية'||d==='الوراثة والجينات')cards.push(...blxMicroscopyCards.molecular);
  if(!cards.length)return '';
  const html=cards.map(x=>'<article class="card" style="padding:10px"><a href="'+x[4]+'" target="_blank" rel="noopener"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(x[1])+'" alt="'+x[0]+'" style="width:100%;height:170px;object-fit:contain;background:#071b29;border-radius:10px"></a><b>'+x[0]+'</b><p style="font-size:13px;line-height:1.8">'+x[2]+'</p><small style="color:var(--muted)">المصدر والترخيص: '+x[3]+' · <a href="'+x[4]+'" target="_blank" rel="noopener">صفحة الصورة</a></small></article>').join('');
  return '<section class="card" style="margin:16px 0"><h3>🔬 الصور المجهرية المرتبطة بهذا التحليل</h3><p class="muted">صور تعليمية من Wikimedia Commons؛ اضغط الصورة لفتح مصدرها والترخيص. الصور لا تستبدل فحص الشريحة الكاملة.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">'+html+'</div>'+(d==='الأنسجة والخلايا'?'<div class="result"><b>تحدي الصور النسيجية</b><p>اختبر قدرتك على قراءة شرائح H&E بعد مراجعة الصور.</p><button class="btn primary" onclick="window.location.href=\'clinical-atlas.html#histology-challenge\'">انتقل إلى تحدي الأنسجة في الأطلس ←</button></div>':'')+'</section>';
