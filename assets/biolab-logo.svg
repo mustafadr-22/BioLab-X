@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-label="BioLab X microscope DNA and laboratory glassware logo">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f8ff"/><stop offset="1" stop-color="#c9edfa"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42c5ee"/><stop offset=".55" stop-color="#078fc9"/><stop offset="1" stop-color="#07549c"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#c8e3f4"/><stop offset="1" stop-color="#527d9f"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#66d9f3" stop-opacity=".48"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#48d6ed"/><stop offset="1" stop-color="#078fc9"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#0c5b8b" flood-opacity=".22"/></filter>
+</defs>
+<rect x="5" y="5" width="710" height="430" rx="48" fill="url(#bg)" stroke="#a6e2f4" stroke-width="5"/>
+<path d="M112 365C30 315 74 237 158 211" fill="none" stroke="url(#blue)" stroke-width="18" stroke-linecap="round"/>
+<path d="M110 365C260 425 480 408 606 324" fill="none" stroke="url(#blue)" stroke-width="18" stroke-linecap="round"/>
+<!-- molecular motif -->
+<g stroke="#4bb8e4" stroke-width="7" fill="none" stroke-linejoin="round" opacity=".9">
+ <path d="M137 104l39-23 39 23v46l-39 23-39-23zM215 104l39-23 39 23v46l-39 23-39-23z"/>
+ <path d="M176 81V48M293 104l28-16M176 173v28"/>
+</g><g fill="#4bb8e4"><circle cx="176" cy="43" r="10"/><circle cx="325" cy="84" r="10"/><circle cx="176" cy="211" r="10"/></g>
+<!-- DNA helix -->
+<g fill="none" stroke="url(#blue)" stroke-width="15" stroke-linecap="round">
+ <path d="M503 39C420 87 422 140 502 190s80 104 0 157"/>
+ <path d="M574 39C491 87 493 140 573 190s80 104 0 157"/>
+</g>
+<g stroke="#159bd0" stroke-width="9" stroke-linecap="round"><path d="M492 66h92M463 103h145M466 143h142M497 184h92M521 226h91M516 267h92M486 306h92"/></g>
+<!-- microscope -->
+<g filter="url(#shadow)" stroke-linejoin="round">
+ <path d="M318 82l38-22 51 28-20 34-51-27z" fill="#063d70"/>
+ <path d="M349 109l48 27-56 100-48-27z" fill="url(#metal)" stroke="#5c8cab" stroke-width="7"/>
+ <path d="M292 198l59 33-20 32-59-33z" fill="#164f7e" stroke="#9cc9e2" stroke-width="7"/>
+ <path d="M274 236l37 21-25 43-37-21z" fill="url(#metal)" stroke="#628eac" stroke-width="7"/>
+ <path d="M258 275l51 28-12 22-51-28z" fill="#0d5689"/>
+ <path d="M343 232c69 11 104 69 89 129l-16 49h-52l14-50c10-34-8-67-45-80z" fill="url(#metal)" stroke="#709bb8" stroke-width="8"/>
+ <path d="M228 366h202c17 0 28 13 28 27v8H206v-8c0-15 8-27 22-27z" fill="#174f7c"/>
+ <path d="M252 349h139v20H252z" fill="#0b568b"/>
+ <path d="M265 321h111v28H265z" fill="#d8f2fb" stroke="#7ca9c4" stroke-width="7"/>
+ <path d="M288 304h68v18h-68z" fill="#124e7b"/>
+ <circle cx="373" cy="196" r="24" fill="#0c5c91" stroke="#c5e7f7" stroke-width="8"/>
+ <circle cx="373" cy="196" r="11" fill="#12a8d8"/>
+</g>
+<!-- flask -->
+<g filter="url(#shadow)" stroke-linejoin="round">
+ <path d="M451 244h43v56l75 107q13 23-14 23H382q-27 0-13-23l82-107z" fill="url(#glass)" stroke="#079ed0" stroke-width="8"/>
+ <path d="M451 244h43" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+ <path d="M414 356h125l26 43q8 16-13 16H382q-17 0-8-16z" fill="#20b9e5" opacity=".68"/>
+ <g fill="#fff" opacity=".9"><circle cx="457" cy="339" r="7"/><circle cx="487" cy="365" r="8"/><circle cx="440" cy="383" r="6"/><circle cx="510" cy="393" r="5"/><circle cx="474" cy="407" r="5"/></g>
+</g>
+<!-- test tube rack -->
+<g filter="url(#shadow)" stroke-linejoin="round">
+ <path d="M557 272h145v15H557zM557 393h145v15H557z" fill="#174f7c"/>
+ <g stroke="#7bbbd5" stroke-width="7" fill="url(#glass)">
+  <path d="M573 288h28v86q0 22-14 22t-14-22z"/>
+  <path d="M619 288h28v86q0 22-14 22t-14-22z"/>
+  <path d="M665 288h28v86q0 22-14 22t-14-22z"/>
+ </g>
+ <path d="M576 348h22v27q0 17-11 17t-11-17z" fill="#ec6c9d"/><path d="M622 333h22v42q0 17-11 17t-11-17z" fill="#28c6e8"/><path d="M668 342h22v33q0 17-11 17t-11-17z" fill="#9d78dc"/>
+ <path d="M571 276h32v-12h-32zM617 276h32v-12h-32zM663 276h32v-12h-32z" fill="#fff" stroke="#7bbbd5" stroke-width="5"/>
+</g>
+</svg>
