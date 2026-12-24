@@ -2211,4 +2211,37 @@ lab3dChangeDept();
 })();
 </script>
 <div id="analysisChooser" class="analysis-chooser hidden" role="dialog" aria-modal="true" aria-labelledby="analysisChooserTitle"><div class="analysis-chooser-backdrop" onclick="closeAnalysisChooser()"></div><div class="analysis-chooser-box"><button class="analysis-chooser-close" onclick="closeAnalysisChooser()" aria-label="إغلاق">×</button><span class="tag">BIOLAB X · TRAINING MODES</span><h2 id="analysisChooserTitle">اختر بيئة المختبر</h2><p id="analysisChooserName">حدد طريقة التدريب لهذا التحليل.</p><button type="button" class="btn primary" id="choose3d">🧬 المختبر ثلاثي الأبعاد <small>محاكاة تفاعلية بمنظور المختبر</small></button><button type="button" class="btn" id="chooseVirtual">🧪 المختبر الافتراضي <small>خطوات العمل وبيانات الحالة والشيت النهائي</small></button></div></div>
+
+<script>
+/* BioLab X isolated 3D launcher: kept outside the main enhancement script. */
+window.startTestSim = function(i){
+  try {
+    const chosen = tests[Number(i)];
+    if (!chosen) { alert('تعذر العثور على التحليل المختار'); return; }
+    const map = {'أمراض الدم':'Hematology','الكيمياء السريرية':'Clinical Chemistry','الهرمونات':'Hormones & Immunoassay','الأحياء المجهرية':'Microbiology','الفحوصات الجزيئية':'Molecular Biology / PCR','الوراثة والجينات':'Genetics','المناعة والمصول':'Immunology','الأنسجة والخلايا':'Histopathology','الإدرار والخروج':'Urinalysis & Stool','مصرف الدم':'Blood Bank','الطفيليات':'Parasitology','السموم':'Toxicology','دلالات الأورام':'Tumor Markers','سوائل الجسم':'Body Fluids','التخثر':'Coagulation','الفحوصات السريعة':'POCT'};
+    const d = map[chosen[2]] || 'Clinical Chemistry';
+    const dept = document.getElementById('lab3d-dept');
+    const test = document.getElementById('lab3d-test');
+    if (dept) dept.value = d;
+    if (test) {
+      let option = Array.from(test.options).find(o => o.value === chosen[0] || o.textContent === chosen[0]);
+      if (!option) { option = document.createElement('option'); option.value = chosen[0]; option.textContent = chosen[0]; test.appendChild(option); }
+      test.value = chosen[0];
+    }
+    lab3dState.dept = d; lab3dState.test = chosen[0];
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
+    const page = document.getElementById('lab3d'); if (page) page.classList.add('show');
+    const crumb = document.getElementById('crumb'); if (crumb) crumb.textContent = 'المختبر ثلاثي الأبعاد';
+    if (typeof lab3dStart === 'function') lab3dStart();
+    const status = document.getElementById('lab3d-status'); if (status) status.textContent = 'محاكاة مخصصة · ' + chosen[0] + ' · ' + chosen[2];
+    const title = document.getElementById('lab3d-task-title'); if (title) title.textContent = 'محاكاة ' + chosen[0] + ' جاهزة';
+    const desc = document.getElementById('lab3d-task-desc'); if (desc) desc.textContent = 'تم ربط التحليل المختار بالمختبر. ابدأ باستقبال المريض ثم أكمل محطات العمل.';
+    window.scrollTo(0,0);
+    setTimeout(() => { if (typeof window.bioLab3DRender === 'function') window.bioLab3DRender(); }, 150);
+  } catch (err) {
+    console.error('BioLab X 3D launcher:', err);
+    alert('تعذر فتح المختبر: ' + (err && err.message ? err.message : 'خطأ غير معروف'));
+  }
+};
+</script>
 </body></html>
