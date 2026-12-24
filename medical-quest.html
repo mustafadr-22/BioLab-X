@@ -27,7 +27,7 @@ header{padding:16px clamp(16px,4vw,48px);display:flex;align-items:center;justify
  <div class="progress"><span id="progressBar"></span></div>
  <div class="stats"><div class="stat"><b id="xp">0</b><small>نقاط XP</small></div><div class="stat"><b id="score">0</b><small>الإجابات الصحيحة</small></div><div class="stat"><b id="accuracy">0%</b><small>الدقة</small></div></div>
  <div id="taskArea" class="mission"></div>
- <div id="result" class="result"><div style="font-size:42px">🏅</div><h2>أكملت المستوى صفر!</h2><strong id="finalScore">0/100</strong><p id="resultText" class="muted"></p><button class="btn primary" onclick="restart()">إعادة المستوى</button></div>
+ <div id="result" class="result"><div style="font-size:42px">🏅</div><h2>أكملت المستوى صفر!</h2><strong id="finalScore">0/100</strong><p id="resultText" class="muted"></p><p id="cloudStatus" class="muted">سيتم إرسال النتيجة إلى لوحة الإدارة.</p><button class="btn primary" onclick="restart()">إعادة المستوى</button></div>
  <div class="note">تنبيه مهني: هذه محاكاة تعليمية. التطبيق العملي لسحب الدم يجب أن يتم وفق سياسة المؤسسة وتحت إشراف مختص مؤهل، مع الالتزام بمكافحة العدوى وسلامة المريض.</div>
 </section>
 <aside class="card"><h2>خريطة الرحلة</h2><p class="muted">اجتز كل مستوى حتى تفتح المرحلة التالية.</p><div class="levels">
@@ -50,7 +50,7 @@ const questions=[
 {title:"ما الترتيب الشائع لسحب الأنابيب في سحب وريدي روتيني؟",opts:["EDTA ثم Serum ثم Citrate","Blood culture ثم Citrate ثم Serum ثم Heparin ثم EDTA ثم Fluoride","Fluoride ثم EDTA ثم Blood culture","لا يوجد أي ترتيب"],correct:1,why:"الترتيب الشائع: مزروعات الدم، سترات الصوديوم، أنابيب المصل، الهيبارين، EDTA، ثم أنابيب مثبطات التحلل السكري. اتبع دائماً دليل المؤسسة ونوع الأنبوب."},
 {title:"أثناء السحب، امتلأ أنبوب سترات الصوديوم جزئياً فقط. ما التصرف الصحيح؟",opts:["قبوله دائماً","إضافة ماء للوصول إلى العلامة","اتباع سياسة المختبر ورفض/إعادة جمع العينة إذا لم تتحقق نسبة الدم إلى المضاف","نقل الدم من أنبوب آخر"],correct:2,why:"اختلال نسبة الدم إلى سترات الصوديوم قد يؤثر في اختبارات التخثر؛ لا تُعدّل العينة بإضافة سوائل أو نقل الدم بين الأنابيب."}
 ];
-let idx=0,correct=0,answered=0,xp=0,done=false;
+let idx=0,correct=0,answered=0,xp=0,done=false,startedAt=Date.now(),userAnswers={};
 const $=id=>document.getElementById(id);
 function render(){
  if(done)return;
@@ -62,15 +62,28 @@ function render(){
  updateStats();
 }
 function choose(n){
- const q=questions[idx],good=n===q.correct;answered++;if(good){correct++;xp+=20}else{xp+=5}
+ const q=questions[idx],good=n===q.correct;userAnswers[idx]=n;answered++;if(good){correct++;xp+=20}else{xp+=5}
  document.querySelectorAll('.option').forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');else if(i===n)b.classList.add('wrong')});
  const f=$('feedback');f.className='feedback show '+(good?'good':'bad');f.innerHTML=(good?'✓ إجابة صحيحة! +20 XP':'✕ ليست الإجابة الصحيحة. +5 XP للمحاولة')+'<br>'+q.why;
  $('next').disabled=false;updateStats();
 }
 function updateStats(){$('xp').textContent=xp;$('score').textContent=correct;$('accuracy').textContent=answered?Math.round(correct/answered*100)+'%':'0%';$('progressBar').style.width=((idx+(answered?1:0))/questions.length*100)+'%'}
 function next(){if(idx<questions.length-1){idx++;render()}else finish()}
-function finish(){done=true;$('taskArea').innerHTML='';$('stepCount').textContent='اكتمل المستوى';$('progressBar').style.width='100%';const score=Math.round(correct/questions.length*100);$('finalScore').textContent=score+'/100';$('resultText').textContent='أجبت بشكل صحيح عن '+correct+' من '+questions.length+' مهام، وجمعت '+xp+' نقطة خبرة.'+ (score>=80?' أداء ممتاز! أصبحت مؤهلاً للانتقال إلى اختبار المستوى التالي عند توفره.':' راجع الشروحات وحاول مرة أخرى للوصول إلى 80% أو أكثر.');$('result').classList.add('show');localStorage.setItem('blx_mq_level0',{score,xp,correct,at:new Date().toISOString()})}
-function restart(){idx=0;correct=0;answered=0;xp=0;done=false;$('result').classList.remove('show');render()}
+async function saveQuestResult(scorePct){
+ const learner=(localStorage.getItem('blx_learner_name')||localStorage.getItem('blx_student')||'').trim();
+ if(learner.length<2){$('cloudStatus').textContent='لم يُرسل السجل: لم يتم العثور على اسم محفوظ. ارجع إلى واجهة المنصة وسجّل اسمك أولاً.';return}
+ let visitor=localStorage.getItem('blx_visitor_key');
+ if(!visitor||visitor.length<16||visitor.length>128){visitor=(crypto.randomUUID?crypto.randomUUID():('blx-'+Date.now()+'-'+Math.random().toString(36).slice(2))).replace(/[^a-zA-Z0-9-]/g,'');while(visitor.length<16)visitor+='x';localStorage.setItem('blx_visitor_key',visitor)}
+ const payload={visitor_key:visitor,learner_name:learner,quiz_id:'Medical Quest - Level 0: Phlebotomy Basics',score:correct,total_questions:questions.length,passed:scorePct>=80,duration_seconds:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),answers:questions.map((q,i)=>({question:q.title,correct_answer:q.opts[q.correct],is_correct:!!userAnswers[i],chosen:userAnswers[i]===undefined?'لم تتم الإجابة':q.opts[userAnswers[i]],explanation:q.why}))};
+ try{
+  const res=await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/quiz_attempts',{method:'POST',headers:{apikey:'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)});
+  if(!res.ok){const detail=await res.text();throw new Error('HTTP '+res.status+' '+detail.slice(0,180))}
+  $('cloudStatus').textContent='✓ تم حفظ نتيجتك في لوحة الإدارة بنجاح.';
+ }catch(e){$('cloudStatus').textContent='تعذر إرسال النتيجة إلى الإدارة ('+e.message+'). بقيت نتيجتك محفوظة على هذا الجهاز.'}
+}
+function finish(){done=true;$('taskArea').innerHTML='';$('stepCount').textContent='اكتمل المستوى';$('progressBar').style.width='100%';const score=Math.round(correct/questions.length*100);$('finalScore').textContent=score+'/100';$('resultText').textContent='أجبت بشكل صحيح عن '+correct+' من '+questions.length+' مهام، وجمعت '+xp+' نقطة خبرة.'+ (score>=80?' أداء ممتاز! أصبحت مؤهلاً للانتقال إلى اختبار المستوى التالي عند توفره.':' راجع الشروحات وحاول مرة أخرى للوصول إلى 80% أو أكثر.');$('result').classList.add('show');localStorage.setItem('blx_mq_level0',JSON.stringify({score,xp,correct,at:new Date().toISOString()}));saveQuestResult(score)}
+
+function restart(){idx=0;correct=0;answered=0;xp=0;done=false;startedAt=Date.now();userAnswers={};$('result').classList.remove('show');render()}
 const savedName=localStorage.getItem('blx_learner_name');if(savedName)$('missionIntro').textContent='بالتوفيق '+savedName+'! أكمل المهام الخمس لتثبت فهمك لأساسيات سحب الدم.';render();
 </script>
 </body></html>
