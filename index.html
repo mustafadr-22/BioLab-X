@@ -1981,6 +1981,19 @@ document.title='BioLab X | أكاديمية المختبرات الطبية – 
 
 // Immersive 3D teaching laboratory: self-contained, no external app or library required.
 const lab3dState={yaw:-13,zoom:1,done:[],active:null,step:0,dept:'Hematology',test:'CBC',case:null,session:0};
+window.bioLab3DLaunch=function(i){
+ const chosen=tests[Number(i)];if(!chosen){alert('تعذر العثور على التحليل المختار');return;}
+ const map={'أمراض الدم':'Hematology','الكيمياء السريرية':'Clinical Chemistry','الهرمونات':'Hormones & Immunoassay','الأحياء المجهرية':'Microbiology','الفحوصات الجزيئية':'Molecular Biology / PCR','الوراثة والجينات':'Genetics','المناعة والمصول':'Immunology','الأنسجة والخلايا':'Histopathology','الإدرار والخروج':'Urinalysis & Stool','مصرف الدم':'Blood Bank','الطفيليات':'Parasitology','السموم':'Toxicology','دلالات الأورام':'Tumor Markers','سوائل الجسم':'Body Fluids','التخثر':'Coagulation','الفحوصات السريعة':'POCT'};
+ const d=map[chosen[2]]||'Clinical Chemistry',dept=document.getElementById('lab3d-dept'),test=document.getElementById('lab3d-test');
+ if(dept){dept.value=d;lab3dState.dept=d;}
+ if(test){let o=Array.from(test.options).find(x=>x.value===chosen[0]||x.textContent===chosen[0]);if(!o){o=document.createElement('option');o.value=chosen[0];o.textContent=chosen[0];test.appendChild(o);}test.value=chosen[0];}
+ lab3dState.test=chosen[0];document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
+ const page=document.getElementById('lab3d');if(page)page.classList.add('show');
+ const crumb=document.getElementById('crumb');if(crumb)crumb.textContent='المختبر ثلاثي الأبعاد';
+ lab3dStart();const status=document.getElementById('lab3d-status');if(status)status.textContent='محاكاة مخصصة · '+chosen[0]+' · '+chosen[2];
+ window.scrollTo(0,0);setTimeout(()=>{if(window.bioLab3DRender)window.bioLab3DRender();},120);
+};
+
 function lab3dWorkflow(){let d=lab3dState.dept,t=lab3dState.test;if(d==='Hematology'&&/\bCBC\b|صورة الدم/i.test(t))return ['reception','samples','analyzer'];if(d==='Molecular Biology / PCR')return ['reception','samples','centrifuge','analyzer'];if(d==='Microbiology')return ['reception','samples','analyzer','microscope'];if(d==='Urinalysis & Stool')return ['reception','samples','analyzer','microscope'];if(d==='Coagulation')return ['reception','samples','centrifuge','analyzer'];if(d==='Blood Bank')return ['reception','samples','analyzer','microscope'];if(d==='Histopathology')return ['reception','samples','centrifuge','microscope'];return ['reception','samples','centrifuge','analyzer'];}
 
 function labVirtualSteps(dept,testName){
@@ -2144,18 +2157,7 @@ function lab3dShowReport(){let old=document.getElementById('lab3d-station-panel'
 // Initialize the 3D catalogue only after all state and WebGL controls exist.
 lab3dChangeDept();
 
-window.bioLab3DLaunch=function(i){
- const chosen=tests[Number(i)];if(!chosen){alert('تعذر العثور على التحليل المختار');return;}
- const map={'أمراض الدم':'Hematology','الكيمياء السريرية':'Clinical Chemistry','الهرمونات':'Hormones & Immunoassay','الأحياء المجهرية':'Microbiology','الفحوصات الجزيئية':'Molecular Biology / PCR','الوراثة والجينات':'Genetics','المناعة والمصول':'Immunology','الأنسجة والخلايا':'Histopathology','الإدرار والخروج':'Urinalysis & Stool','مصرف الدم':'Blood Bank','الطفيليات':'Parasitology','السموم':'Toxicology','دلالات الأورام':'Tumor Markers','سوائل الجسم':'Body Fluids','التخثر':'Coagulation','الفحوصات السريعة':'POCT'};
- const d=map[chosen[2]]||'Clinical Chemistry',dept=document.getElementById('lab3d-dept'),test=document.getElementById('lab3d-test');
- if(dept){dept.value=d;lab3dState.dept=d;}
- if(test){let o=Array.from(test.options).find(x=>x.value===chosen[0]||x.textContent===chosen[0]);if(!o){o=document.createElement('option');o.value=chosen[0];o.textContent=chosen[0];test.appendChild(o);}test.value=chosen[0];}
- lab3dState.test=chosen[0];document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
- const page=document.getElementById('lab3d');if(page)page.classList.add('show');
- const crumb=document.getElementById('crumb');if(crumb)crumb.textContent='المختبر ثلاثي الأبعاد';
- lab3dStart();const status=document.getElementById('lab3d-status');if(status)status.textContent='محاكاة مخصصة · '+chosen[0]+' · '+chosen[2];
- window.scrollTo(0,0);setTimeout(()=>{if(window.bioLab3DRender)window.bioLab3DRender();},120);
-};
+
 </script>
 <script>
 (function(){
