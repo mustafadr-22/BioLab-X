@@ -1772,36 +1772,29 @@ const workflowByDept={
 'الفحوصات السريعة':[['التحقق من المريض','طابق الهوية والطلب ووقت أخذ العينة.'],['جمع العينة','استخدم المسحة/الدم/البول المناسب واتبع تعليمات الكِت.'],['فحص صلاحية الكِت','تحقق من التخزين والصلاحية ودرجة حرارة التشغيل ورقم lot.'],['تنفيذ الاختبار','أضف الحجم المحدد وانتظر الزمن المحدد دون قراءة مبكرة أو متأخرة.'],['قراءة الضوابط','تأكد من ظهور control line أو صلاحية الجهاز؛ النتيجة دون control صالح غير صالحة.'],['التأكيد والتقرير','اربط النتيجة بالحساسية والنوعية والاحتمال السريري واطلب تأكيداً عند الحاجة.']]
 };
 function startTestSim(i){
-  activeTestIndex=i;activeSimTest=tests[i];
-  const deptTo3D={
-    'أمراض الدم':'Hematology','الكيمياء السريرية':'Clinical Chemistry','الهرمونات':'Hormones & Immunoassay',
-    'الأحياء المجهرية':'Microbiology','الفحوصات الجزيئية':'Molecular Biology / PCR','الوراثة والجينات':'Genetics',
-    'المناعة والمصول':'Immunology','الأنسجة والخلايا':'Histopathology','الإدرار والخروج':'Urinalysis & Stool',
-    'مصرف الدم':'Blood Bank','الطفيليات':'Parasitology','السموم':'Toxicology','دلالات الأورام':'Tumor Markers',
-    'سوائل الجسم':'Body Fluids','التخثر':'Coagulation','الفحوصات السريعة':'POCT'
-  };
-  const d=deptTo3D[activeSimTest[2]]||'Clinical Chemistry';
+  const chosen=tests[Number(i)];
+  if(!chosen){toast('تعذر العثور على التحليل المختار');return;}
+  activeTestIndex=Number(i);activeSimTest=chosen;
+  const deptTo3D={'أمراض الدم':'Hematology','الكيمياء السريرية':'Clinical Chemistry','الهرمونات':'Hormones & Immunoassay','الأحياء المجهرية':'Microbiology','الفحوصات الجزيئية':'Molecular Biology / PCR','الوراثة والجينات':'Genetics','المناعة والمصول':'Immunology','الأنسجة والخلايا':'Histopathology','الإدرار والخروج':'Urinalysis & Stool','مصرف الدم':'Blood Bank','الطفيليات':'Parasitology','السموم':'Toxicology','دلالات الأورام':'Tumor Markers','سوائل الجسم':'Body Fluids','التخثر':'Coagulation','الفحوصات السريعة':'POCT'};
+  const d=deptTo3D[chosen[2]]||'Clinical Chemistry';
   const dept=document.getElementById('lab3d-dept'),test=document.getElementById('lab3d-test');
-  if(dept){dept.value=d;lab3dChangeDept();}
-  if(test){
-    const wanted=activeSimTest[0];
-    let opt=[...test.options].find(o=>o.value===wanted||o.textContent===wanted);
-    if(!opt){opt=document.createElement('option');opt.value=wanted;opt.textContent=wanted;test.appendChild(opt);}
-    test.value=wanted;
-  }
-  lab3dState.dept=d;lab3dState.test=activeSimTest[0];
-  if(window.bioLab3DSetDepartment)window.bioLab3DSetDepartment(d);
-  if(window.bioLab3DSetTest)window.bioLab3DSetTest(activeSimTest[0]);
-  go('lab3d');
+  if(dept)dept.value=d;
+  if(test){let opt=[...test.options].find(o=>o.value===chosen[0]||o.textContent===chosen[0]);if(!opt){opt=document.createElement('option');opt.value=chosen[0];opt.textContent=chosen[0];test.appendChild(opt);}test.value=chosen[0];}
+  lab3dState.dept=d;lab3dState.test=chosen[0];
+  window.__blx3dDept=d;window.__blx3dTest=chosen[0];
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
+  const page=document.getElementById('lab3d');if(page)page.classList.add('show');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='lab3d'));
+  const crumb=document.getElementById('crumb');if(crumb)crumb.textContent='المختبر ثلاثي الأبعاد';
   lab3dStart();
-  document.getElementById('lab3d-status').textContent='محاكاة مخصصة · '+activeSimTest[0]+' · '+activeSimTest[2];
-  document.getElementById('lab3d-task-title').textContent='محاكاة '+activeSimTest[0]+' جاهزة';
-  document.getElementById('lab3d-task-desc').textContent='تم ربط هذا التحليل بالمختبر ثلاثي الأبعاد. ابدأ باستقبال المريض، ثم تحرك مع العينة بين محطات العمل حتى التقرير.';
-  const hint=document.getElementById('lab3d-linked-test-hint');
-  if(hint)hint.remove();
+  document.getElementById('lab3d-status').textContent='محاكاة مخصصة · '+chosen[0]+' · '+chosen[2];
+  document.getElementById('lab3d-task-title').textContent='محاكاة '+chosen[0]+' جاهزة';
+  document.getElementById('lab3d-task-desc').textContent='تم ربط التحليل المختار بالمختبر. ابدأ باستقبال المريض ثم أكمل محطات العمل.';
+  const hint=document.getElementById('lab3d-linked-test-hint');if(hint)hint.remove();
   const hud=document.querySelector('#lab3d .lab3d-shell');
-  if(hud){const b=document.createElement('div');b.id='lab3d-linked-test-hint';b.className='result';b.style.marginTop='10px';b.innerHTML='<b>الفحص المختار: '+activeSimTest[0]+' – '+activeSimTest[1]+'</b><br>القسم: '+activeSimTest[2]+' · العينة: '+activeSimTest[4]+'<br>الطريقة: '+activeSimTest[5]+'<br><small>كل الإجراءات هنا تدريبية؛ اتبع SOP وIFU المعتمدين في العمل الحقيقي.</small>';hud.appendChild(b);}
-  setTimeout(()=>{if(window.bioLab3DRender)window.bioLab3DRender();lab3dStation('reception');},220);
+  if(hud){const b=document.createElement('div');b.id='lab3d-linked-test-hint';b.className='result';b.style.marginTop='10px';b.innerHTML='<b>الفحص المختار: '+chosen[0]+' – '+chosen[1]+'</b><br>القسم: '+chosen[2]+' · العينة: '+chosen[4]+'<br>الطريقة: '+chosen[5]+'<br><small>إجراءات تدريبية؛ اتبع SOP وIFU المعتمدين في العمل الحقيقي.</small>';hud.appendChild(b);}
+  window.scrollTo({top:0,behavior:'auto'});
+  requestAnimationFrame(()=>{if(window.bioLab3DRender)window.bioLab3DRender();setTimeout(()=>{if(typeof lab3dStation==='function')lab3dStation('reception');},120);});
 }
 function renderSimStep(){let t=activeSimTest||tests[0],s=activeSimSteps[activeSimStep];document.getElementById('machinescreen').innerHTML=(t[0]+'<br>STEP '+(activeSimStep+1)+' / '+activeSimSteps.length);document.getElementById('steps').innerHTML=activeSimSteps.map((x,i)=>`<span class="${i<activeSimStep?'done':''}">${i+1}. ${x[0]}</span>`).join('');document.getElementById('simcopy').innerHTML=`<h3>${s[0]}</h3><p>${s[1]}</p><p><b>التحليل:</b> ${t[0]} – ${t[1]}</p><p><b>العينة:</b> ${t[4]}</p><p><b>المبدأ/الطريقة:</b> ${t[5]}</p>`;document.getElementById('simcontrols').innerHTML=`<button class="btn ${activeSimStep===activeSimSteps.length-1?'':'primary'}" onclick="simAdvance()">${activeSimStep===activeSimSteps.length-1?'إنهاء وإصدار التقرير':'الخطوة التالية ←'}</button>`}
 function simAdvance(){if(activeSimStep<activeSimSteps.length-1){activeSimStep++;renderSimStep();return}completed++;localStorage.setItem('blx_completed',completed);document.getElementById('simcopy').innerHTML=`<h3>تم إكمال المسار التدريبي</h3><p>أكملت محاكاة ${activeSimTest[0]} ضمن قسم ${activeSimTest[2]}.</p><p>هذه بيانات وإجراءات محاكاة، وليست SOP تنفيذياً أو نتيجة مريض حقيقي. يجب اتباع IFU وSOP المحليين في المختبر.</p><div class="result"><b>ملخص التقرير التدريبي</b><p>الفحص: ${activeSimTest[0]} – ${activeSimTest[1]}</p><p>العينة: ${activeSimTest[4]}</p><p>الطريقة: ${activeSimTest[5]}</p><p>تفسير مبدئي: ${activeSimTest[6]}</p><p>المرحلة النهائية: مراجعة الجودة والنتيجة ثم اعتماد التقرير من الشخص المخول.</p></div>`;document.getElementById('simcontrols').innerHTML='<button class="btn primary" onclick="startTestSim(activeTestIndex)">إعادة المحاكاة</button> <button class="btn" onclick="go(\'library\')">العودة إلى الموسوعة</button>';toast('اكتملت محاكاة '+activeSimTest[0])}
