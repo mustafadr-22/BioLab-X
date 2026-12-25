@@ -20,6 +20,18 @@
 <div class="field"><label for="level">مستوى السيطرة</label><select id="level"><option>Level 1</option><option>Level 2</option><option>Level 3</option></select></div>
 </div><button class="btn primary" id="calc">احسب وقيّم النتيجة</button><div class="stats"><div class="stat"><small>الانحراف عن المتوسط</small><b id="delta">—</b></div><div class="stat"><small>Z-score</small><b id="zscore">—</b></div><div class="stat"><small>CV%</small><b id="cv">—</b></div><div class="stat"><small>حدود ±2SD</small><b id="limits">—</b></div></div><div id="singleStatus" class="status">أدخل القيم ثم اضغط احسب.</div></section>
 <section class="card"><h2>2) مخطط Levey–Jennings</h2><p class="muted">أدخل سلسلة نتائج السيطرة مفصولة بفواصل. ستظهر كل نتيجة نسبةً إلى المتوسط وحدود الانحراف المعياري.</p><div class="field"><label for="series">نتائج السيطرة المتتابعة</label><input id="series" value="100,102,101,99,103,104,102,105,106,104,103,107"></div><button class="btn primary" id="draw">ارسم المخطط وافحص القواعد</button><div id="chartWrap" style="margin-top:14px"></div><div id="seriesStatus" class="status">لم يتم تحليل السلسلة بعد.</div></section>
+<section class="card" id="twoLevelQC"><h2>3) مقارنة السيطرة بمستويين – R₄s</h2>
+<p class="muted">أدخل بيانات Level 1 وLevel 2 من التشغيل نفسه. يجب حساب Z-score لكل مستوى باستخدام متوسطه وانحرافه المعياري الخاصين.</p>
+<div class="grid">
+<div class="rule"><b>Level 1</b><div class="field"><label for="l1mean">Mean</label><input id="l1mean" type="number" step="any" value="100"></div><div class="field"><label for="l1sd">SD</label><input id="l1sd" type="number" min="0.000001" step="any" value="2"></div><div class="field"><label for="l1value">نتيجة التشغيل الحالي</label><input id="l1value" type="number" step="any" value="104"></div></div>
+<div class="rule"><b>Level 2</b><div class="field"><label for="l2mean">Mean</label><input id="l2mean" type="number" step="any" value="200"></div><div class="field"><label for="l2sd">SD</label><input id="l2sd" type="number" min="0.000001" step="any" value="4"></div><div class="field"><label for="l2value">نتيجة التشغيل الحالي</label><input id="l2value" type="number" step="any" value="192"></div></div>
+</div>
+<div class="field" style="margin-top:12px"><label for="runid">رقم التشغيل / Run ID</label><input id="runid" value="RUN-001"></div>
+<button class="btn primary" id="pairCalc">قيّم المستويين وافحص R₄s</button>
+<div class="stats"><div class="stat"><small>Z-score Level 1</small><b id="l1z">—</b></div><div class="stat"><small>Z-score Level 2</small><b id="l2z">—</b></div><div class="stat"><small>الفرق المطلق بين Z</small><b id="zrange">—</b></div><div class="stat"><small>Run ID</small><b id="runlabel" style="font-size:16px">—</b></div></div>
+<div id="pairStatus" class="status">أدخل نتائج المستويين ثم اضغط التقييم.</div>
+<div class="notice" style="margin-top:12px">قاعدة R₄s تتحقق عندما تكون نتيجة أحد المستويين عند +2SD أو أعلى، والآخر عند −2SD أو أقل، ضمن التشغيل نفسه؛ أي فرق Z-score يساوي 4SD أو أكثر باتجاهين متعاكسين. لا يجوز تطبيقها على نقطتين من مستويين أو تشغيلين غير متطابقين.</div>
+</section>
 <section class="card"><h2>3) قواعد Westgard الأساسية</h2><div class="rules">
 <div class="rule"><b>1₂s — تحذير</b><p class="muted">نتيجة واحدة تتجاوز ±2SD. إشارة تحذيرية تستدعي مراجعة بقية القواعد، وليست رفضاً منفرداً تلقائياً ضمن النظام متعدد القواعد.</p></div>
 <div class="rule"><b>1₃s — رفض</b><p class="muted">نتيجة واحدة تتجاوز ±3SD؛ تشير إلى خطأ عشوائي أو منهجي محتمل.</p></div>
@@ -43,5 +55,14 @@ for(let i=1;i<z.length;i++)if(Math.abs(z[i])>=2&&Math.abs(z[i-1])>=2&&Math.sign(
 for(let i=3;i<z.length;i++)if(z.slice(i-3,i+1).every(v=>v>1)||z.slice(i-3,i+1).every(v=>v< -1))flags.push('4₁s حتى النتيجة '+(i+1));
 for(let i=9;i<z.length;i++)if(z.slice(i-9,i+1).every(v=>v>0)||z.slice(i-9,i+1).every(v=>v<0))flags.push('10x حتى النتيجة '+(i+1));
 const reject=flags.some(f=>f.startsWith('1₃s')||f.startsWith('2₂s')||f.startsWith('4₁s')||f.startsWith('10x'));$('seriesStatus').className='status '+(reject?'bad':flags.length?'warn':'ok');$('seriesStatus').textContent=flags.length?'الإشارات المكتشفة: '+flags.join(' • '):'لم تُكتشف مخالفة للقواعد المطبقة في هذه السلسلة.';$('log').innerHTML=a.map((v,i)=>'<tr><td>'+(i+1)+'</td><td>'+v+'</td><td>'+fmt(z[i])+'</td><td>'+(Math.abs(z[i])>=3?'1₃s — رفض':Math.abs(z[i])>=2?'1₂s — تحذير':'ضمن ±2SD')+'</td></tr>').join('')}
+function assessPair(){
+const m1=Number($('l1mean').value),s1=Number($('l1sd').value),v1=Number($('l1value').value),m2=Number($('l2mean').value),s2=Number($('l2sd').value),v2=Number($('l2value').value),run=$('runid').value.trim()||'غير محدد';
+if([m1,s1,v1,m2,s2,v2].some(v=>!Number.isFinite(v))||s1<=0||s2<=0){$('pairStatus').className='status bad';$('pairStatus').textContent='تحقق من إدخال قيم رقمية صحيحة وأن SD أكبر من صفر لكلا المستويين.';return}
+const z1=(v1-m1)/s1,z2=(v2-m2)/s2,d=Math.abs(z1-z2),r4=(z1>=2&&z2<=-2)||(z2>=2&&z1<=-2);
+$('l1z').textContent=fmt(z1);$('l2z').textContent=fmt(z2);$('zrange').textContent=fmt(d)+' SD';$('runlabel').textContent=run;
+$('pairStatus').className='status '+(r4?'bad':(Math.abs(z1)>=2||Math.abs(z2)>=2?'warn':'ok'));
+$('pairStatus').textContent=r4?'تحققت قاعدة R₄s في '+run+': فرق المستويين '+fmt(d)+' SD باتجاهين متعاكسين. ارفض التشغيل وفق خطة QC المعتمدة وابدأ التحقيق.':(Math.abs(z1)>=2||Math.abs(z2)>=2?'لم تتحقق R₄s، لكن توجد إشارة 1₂s في أحد المستويين أو كليهما؛ راجع بقية قواعد Westgard.':'لم تتحقق R₄s أو إشارة 1₂s في هاتين النتيجتين. استمر بتقييم بقية قواعد QC.');
+}
+$('pairCalc').addEventListener('click',assessPair);assessPair();
 $('calc').addEventListener('click',assessSingle);$('draw').addEventListener('click',analyze);assessSingle();analyze();
 </script></body></html>
