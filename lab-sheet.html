@@ -71,4 +71,23 @@ document.getElementById('report').innerHTML='<div class="sheethead"><div><b styl
 document.getElementById('report').scrollIntoView({behavior:'smooth',block:'start'});}
 function resetForm(){document.querySelectorAll('#steps input').forEach(x=>x.checked=false);progress();['patient','mrn','age','sampleNo','result','unit','range','clinicalReason','history','notes','interpretation'].forEach(id=>document.getElementById(id).value='');document.getElementById('report').innerHTML='<div class="muted">تمت إعادة ضبط النموذج. أدخل البيانات لإنشاء شيت جديد.</div>'}
 document.getElementById('collected').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
-</script></body></html>
+</script><script id="blx-cloud-page-visit">
+(function(){
+  const API='https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/page_visits';
+  const KEY='sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh';
+  try{
+    const path=(location.pathname||'/').slice(0,500);
+    const marker='blx_visit_logged:'+path;
+    if(sessionStorage.getItem(marker)==='1')return;
+    let visitor=localStorage.getItem('blx_visitor_key')||'';
+    if(visitor.length<16||visitor.length>128){
+      visitor=(crypto.randomUUID?crypto.randomUUID():('blx-'+Date.now()+'-'+Math.random().toString(36).slice(2))).replace(/[^a-zA-Z0-9-]/g,'');
+      while(visitor.length<16)visitor+='x';
+      localStorage.setItem('blx_visitor_key',visitor);
+    }
+    sessionStorage.setItem(marker,'1');
+    fetch(API,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({visitor_key:visitor,page_path:path,referrer:(document.referrer||'').slice(0,500)||null}),keepalive:true}).catch(function(){});
+  }catch(e){console.warn('BioLab visit tracking unavailable:',e);}
+})();
+</script>
+</body></html>
