@@ -3284,6 +3284,36 @@ window.startTestSim=function(i){
   }catch(e){console.warn('BioLab visit tracking unavailable:',e);}
 })();
 </script>
+<script id="blx-ensure-home-analyses">
+(function(){
+ function ensureHomeAnalyses(){
+  try{
+   const target=document.getElementById('featured');
+   if(!target||typeof tests==='undefined'||!Array.isArray(tests)||!tests.length)return;
+   if(target.children.length>=Math.min(3,tests.length))return;
+   const cards=tests.slice(0,6).map((t,i)=>{
+    const article=document.createElement('article');
+    article.className='card test';
+    article.style.cursor='pointer';
+    article.innerHTML='<span class="tag"></span><h3></h3><p></p><div class="testfoot"><span>ملف علمي + خطوات العمل SOP</span><b>التفاصيل ←</b></div>';
+    article.querySelector('.tag').textContent=t[2]||'';
+    article.querySelector('h3').textContent=(t[0]||'')+' · '+(t[1]||'');
+    article.querySelector('p').textContent=t[3]||'';
+    article.addEventListener('click',()=>{if(typeof showDetail==='function')showDetail(i);});
+    return article;
+   });
+   target.replaceChildren(...cards);
+   console.info('BioLab home analyses restored:',cards.length);
+  }catch(e){console.error('BioLab home analyses recovery failed:',e);}
+ }
+ ensureHomeAnalyses();
+ document.addEventListener('DOMContentLoaded',ensureHomeAnalyses);
+ window.addEventListener('load',ensureHomeAnalyses);
+ window.addEventListener('pageshow',ensureHomeAnalyses);
+ setTimeout(ensureHomeAnalyses,500);
+})();
+</script>
+
 </body></html>
 
 
