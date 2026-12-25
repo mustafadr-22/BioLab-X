@@ -2499,31 +2499,40 @@ function lab3dCbcReference(age,sex){
 function lab3dShowReport(){
  let old=document.getElementById('lab3d-station-panel');old?.remove();
  let vp=document.getElementById('lab3d-viewport'),c=lab3dState.case||lab3dNewCase();
- let isCBC=/\\bCBC\\b|صورة الدم/i.test(lab3dState.test),band=lab3dAgeBand(Number(c.age)||30);
- let refs=lab3dCbcReference(Number(c.age)||30,c.sex),rows;
+ let isCBC=/\bCBC\b|صورة الدم/i.test(lab3dState.test),age=Number(c.age)||30,band=lab3dAgeBand(age);
+ let refs=lab3dCbcReference(age,c.sex),rows=[],abnormal=[];
  if(isCBC){
-  const values=[['WBC','7.2','×10⁹/L',refs.wbc],['RBC','4.65','×10¹²/L',refs.rbc],['Hb','13.8','g/dL',refs.hb],['HCT','41','%',refs.hct],['MCV','88','fL',refs.mcv],['PLT','250','×10⁹/L',refs.plt]];
-  rows=values.map(r=>[...r,'ضمن المثال التدريبي']);
+  const specs=[['WBC','×10⁹/L','wbc',2],['RBC','×10¹²/L','rbc',2],['Hb','g/dL','hb',1],['HCT','%','hct',0],['MCV','fL','mcv',0],['PLT','×10⁹/L','plt',0]];
+  rows=specs.map(([name,unit,key,dp])=>{
+   const parts=refs[key].split(/[–-]/).map(Number),lo=parts[0],hi=parts[1];
+   const value=Number((lo+(hi-lo)*(.38+Math.random()*.24)).toFixed(dp));
+   const status=value<lo?'منخفض':value>hi?'مرتفع':'ضمن المجال';
+   if(status!=='ضمن المجال')abnormal.push(name+' '+status);
+   return [name,String(value),unit,refs[key],status];
+  });
+  const diff=[['Neutrophils','58','%','40–70'],['Lymphocytes','32','%','20–45'],['Monocytes','6','%','2–10'],['Eosinophils','3','%','1–6'],['Basophils','1','%','0–2']];
+  rows.push(...diff.map(r=>[...r,'مثال تدريبي ضمن المجال']));
  }else{
   const meta=tests.find(x=>String(x[0]).toLowerCase()===String(lab3dState.test).toLowerCase());
-  rows=[['الفحص: '+lab3dState.test,'محاكاة نوعية — لا توجد قراءة رقمية موثقة','حسب طريقة الفحص','يُحدد حسب العمر والجنس والطريقة','قيمة تدريبية غير قابلة للاعتماد الطبي']];
-  if(meta&&meta[6])rows.push(['المعلومة التفسيرية',String(meta[6]),'—','تُراجع المراجع الخاصة بالفحص','معلومة تعليمية']);
+  rows=[['الفحص: '+lab3dState.test,'نتيجة افتراضية قيد إعداد المجال الرقمي','حسب الفحص','يُحدد حسب العمر والجنس والطريقة','لا تعتمد كقراءة سريرية']];
+  if(meta&&meta[6])rows.push(['المعلومة التفسيرية',String(meta[6]),'—','تُراجع مراجع الفحص','معلومة تعليمية']);
  }
- const clinical=isCBC
-  ?'الانطباع السريري التدريبي: قيم المثال المعروضة ضمن المجالات المرجعية التقريبية للفئة العمرية والجنس المحددين. لا يثبت ذلك غياب المرض ولا يسمح بتشخيص نهائي؛ تُربط النتائج بالأعراض والفحص السريري واللطاخة عند الحاجة.'
-  :'الانطباع السريري التدريبي: لا يمكن إصدار تشخيص من دون نتيجة رقمية موثقة، ووحدة قياس، ومدى مرجعي مناسب للعمر والجنس، ومراجعة سياق الحالة. سبب الفحص والشكوى يوجهان التقييم ولا يثبتان تشخيصاً.';
+ const clinical=isCBC?(abnormal.length
+  ?'الانطباع التعليمي: توجد مؤشرات خارج المجال المرجعي في هذا المثال: '+abnormal.join('، ')+'. تُراجع المؤشرات مع بقية CBC واللطاخة الدموية والتاريخ المرضي، ولا يُستنتج تشخيص مرض محدد من هذه المحاكاة وحدها.'
+  :'الانطباع التعليمي: مؤشرات CBC المعروضة ضمن المجالات المرجعية التقريبية للعمر ('+age+' سنة) والجنس ('+c.sex+'). لا توجد إشارة مخبرية غير طبيعية ضمن القيم المحاكية الحالية، لكن ذلك لا ينفي وجود مرض ولا يغني عن التقييم السريري.')
+  :'الانطباع التعليمي: لم تُنشأ بعد قيمة رقمية موثقة لهذا الفحص في المحاكاة. يجب إضافة نتيجة ووحدة ومدى مرجعي خاص بالعمر والجنس قبل إظهار تفسير أو تشخيص تدريبي.';
  let p=document.createElement('div');p.className='lab3d-panel';p.id='lab3d-station-panel';
  p.innerHTML=`<button class="close" onclick="this.parentElement.remove()">إغلاق ✕</button>
  <div class="eyebrow">SIMULATED LABORATORY REPORT</div><h3>الشيت النهائي للنتائج · ${lab3dState.test}</h3>
- <div class="result"><b>المريض:</b> ${c.name} · <b>العمر:</b> ${c.age} سنة (${band}) · <b>الجنس:</b> ${c.sex}<br>
+ <div class="result"><b>المريض:</b> ${c.name} · <b>العمر:</b> ${age} سنة (${band}) · <b>الجنس:</b> ${c.sex}<br>
  <b>رقم الملف:</b> ${c.mrn} · <b>رقم العينة:</b> ${c.sampleNo}<br><b>تاريخ الزيارة:</b> ${c.date} · <b>الطبيب:</b> ${c.physician}<br>
  <b>سبب الفحص/الشكوى:</b> ${c.complaint}<br><b>التاريخ المرضي:</b> ${c.history}<br><b>القسم:</b> ${c.dept} · <b>الفحص:</b> ${c.test}</div>
  <h3>نتائج الفحص</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">
- <thead><tr><th>المؤشر</th><th>النتيجة</th><th>الوحدة</th><th>المدى المرجعي للفئة العمرية</th><th>الملاحظة</th></tr></thead>
+ <thead><tr><th>المؤشر</th><th>النتيجة</th><th>الوحدة</th><th>المدى المرجعي</th><th>التقييم</th></tr></thead>
  <tbody>${rows.map(r=>`<tr>${r.map(v=>`<td style="padding:8px;border-bottom:1px solid #5a8790">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
- <div class="result"><b>العمر المرجعي المستخدم:</b> ${band} · ${c.sex}. ${isCBC?'المجالات تقريبية تعليمية وقد تختلف حسب المختبر والطريقة والسكان المرجعيين.':'لا يعرض هذا السيناريو مدى رقمياً غير موثق؛ يجب الرجوع إلى المجال المعتمد من المختبر والشركة المصنعة.'}</div>
+ <div class="result"><b>الفئة المرجعية:</b> ${band} · ${c.sex}. المجالات تقريبية تعليمية، وقد تختلف باختلاف المختبر والطريقة والسكان المرجعيين.</div>
  <h3>الانطباع / التشخيص التعليمي</h3><p>${clinical}</p>
- <p><b>ضبط الجودة:</b> سيناريو محاكاة مكتمل · <b>حالة العينة:</b> مقبولة تدريبياً · <b>المراجعة:</b> ضمن السيناريو.</p>
+ <p><b>ضبط الجودة:</b> محاكاة تعليمية · <b>حالة العينة:</b> مقبولة تدريبياً · <b>المراجعة:</b> ضمن السيناريو.</p>
  <p style="color:#f3cd83"><b>ملاحظة: النتائج للتدريب فقط.</b> جميع بيانات المريض والنتائج افتراضية، ولا تستخدم للتشخيص أو العلاج أو لاتخاذ قرار طبي حقيقي.</p>
  <button class="btn primary" onclick="printOnlyResult(this)">طباعة الشيت النهائي</button><button class="btn" onclick="lab3dStart()">إنشاء حالة تدريبية جديدة</button>`;
  vp.appendChild(p);
@@ -2551,11 +2560,11 @@ function lab3dShowReport(){
   vec3 L1=normalize(vec3(-2.8,3.8,1.4)-worldPos);vec3 L2=normalize(vec3(2.7,3.8,-1.7)-worldPos);
   float d1=max(dot(N,L1),0.0)*.42/(1.0+.10*dot(worldPos-vec3(-2.8,3.8,1.4),worldPos-vec3(-2.8,3.8,1.4)));
   float d2=max(dot(N,L2),0.0)*.42/(1.0+.10*dot(worldPos-vec3(2.7,3.8,-1.7),worldPos-vec3(2.7,3.8,-1.7)));
-  float hemi=.22+.25*max(N.y,0.0);float roughSpec=pow(max(dot(reflect(-L0,N),V),0.0),38.0)*.22;
+  float hemi=.48+.30*max(N.y,0.0);float roughSpec=pow(max(dot(reflect(-L0,N),V),0.0),38.0)*.22;
   float broadSpec=pow(max(dot(reflect(-L1,N),V),0.0),12.0)*.08;
-  vec3 lit=base*(hemi+.48*key+d1+d2)+vec3(roughSpec+broadSpec);
+  vec3 lit=base*(hemi+.68*key+d1*1.35+d2*1.35)+vec3(roughSpec+broadSpec);
   float dist=length(worldPos-vec3(0.0,1.5,5.8));float fog=smoothstep(8.0,17.0,dist);
-  lit=mix(lit,vec3(.055,.105,.13),fog*.34);
+  lit=mix(lit,vec3(.075,.12,.14),fog*.18);lit*=1.16;
   gl_FragColor=vec4(lit,1.0);
  }`;
  function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(sh);return sh;}
