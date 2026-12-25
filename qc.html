@@ -172,7 +172,7 @@
 <h2>9) تقرير أداء الجودة ومؤشرات المختبر</h2>
 <p class="muted">يعرض ملخصاً تدريبياً لسجلات IQC وEQA المحفوظة محلياً على هذا المتصفح. استخدمه لمراجعة الاتجاهات ومناقشة التحسين، لا كبديل عن نظام إدارة الجودة الرسمي.</p>
 <div class="stats">
-<div class="stat"><small>سجلات IQC</small><b id="perfIqcCount">0</b></div>
+<div class="stat"><small>سجلات IQC</small><b id="perfIqcCount">0</b></div><div class="stat"><small>IQC مقبول</small><b id="perfIqcAccepted">0</b></div><div class="stat"><small>IQC تحذير</small><b id="perfIqcWarning">0</b></div><div class="stat"><small>IQC مرفوض</small><b id="perfIqcRejected">0</b></div>
 <div class="stat"><small>جولات EQA</small><b id="perfEqaCount">0</b></div>
 <div class="stat"><small>جولات EQA المقبولة تدريبياً</small><b id="perfEqaPass">0</b></div>
 <div class="stat"><small>جولات تحتاج إجراء</small><b id="perfEqaAction">0</b></div>
@@ -222,11 +222,11 @@ function getEQARecords(){try{return JSON.parse(localStorage.getItem('blx_eqa_tra
 function eqaGrade(z){const a=Math.abs(z);return a<=2?'مقبول تدريبياً':a<=3?'تنبيه / مراجعة':'غير مرضٍ تدريبياً'}
 function calculateEQA(){
  const v=Number($('eqaResult').value),t=Number($('eqaTarget').value),s=Number($('eqaSdpa').value);
- if(![$('eqaResult').value,$('eqaTarget').value,$('eqaSdpa').value].every(x=>x.trim()!=='')||![v,t,s].every(Number.isFinite)||s<=0||t===0){
+ if(![$('eqaResult').value,$('eqaTarget').value,$('eqaSdpa').value].every(x=>x.trim()!=='')||![v,t,s].every(Number.isFinite)||s<=0){
   $('eqaStatus').className='status bad';$('eqaStatus').textContent='أدخل نتيجة المختبر والهدف وSDPA كأرقام صحيحة، مع SDPA أكبر من صفر والهدف غير صفري لحساب الانحياز النسبي.';return null;
  }
  const diff=v-t,z=diff/s,bias=(diff/Math.abs(t))*100,grade=eqaGrade(z);
- $('eqaDiff').textContent=fmt(diff)+' '+$('eqaUnit').value;$('eqaBias').textContent=fmt(bias)+'%';$('eqaZ').textContent=fmt(z);$('eqaGrade').textContent=grade;
+ $('eqaDiff').textContent=fmt(diff)+' '+$('eqaUnit').value;$('eqaBias').textContent=t===0?'غير متاح عند هدف صفري':fmt(bias)+'%';$('eqaZ').textContent=fmt(z);$('eqaGrade').textContent=grade;
  $('eqaStatus').className='status '+(Math.abs(z)<=2?'ok':Math.abs(z)<=3?'warn':'bad');
  $('eqaStatus').textContent='Z-score = (نتيجة المختبر − القيمة المسندة) ÷ SDPA = '+fmt(z)+'. '+grade+'. راجع قواعد البرنامج قبل اعتماد الحكم النهائي.';
  return {date:$('eqaDate').value||new Date().toISOString().slice(0,10),program:$('eqaProgram').value.trim(),test:$('eqaTest').value.trim(),method:$('eqaMethod').value.trim(),result:v,target:t,sdpa:s,unit:$('eqaUnit').value.trim(),diff,z,bias,grade,comment:$('eqaComment').value.trim()};
@@ -242,8 +242,8 @@ function exportEQARecords(){const rs=getEQARecords();if(!rs.length){alert('لا 
 function printEQAReport(){printQCData('تقرير تقييم الجودة الخارجي EQA / PT',getEQARecords(),['date','program','test','result','target','sdpa','z','grade','comment'])}
 function printQCData(title,rs,keys){if(!rs.length){alert('لا توجد بيانات للطباعة');return}const w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>'+escapeQC(title)+'</title><style>body{font-family:Arial;padding:22px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:6px;font-size:11px}h2{font-size:19px}</style><h2>BioLab X – '+escapeQC(title)+'</h2><p>تقرير تدريبي محلي؛ لا يمثل سجلاً اعتمادياً.</p><table><tr>'+keys.map(k=>'<th>'+escapeQC(k)+'</th>').join('')+'</tr>'+rs.map(r=>'<tr>'+keys.map(k=>'<td>'+escapeQC(r[k]??'')+'</td>').join('')+'</tr>').join('')+'</table><script>window.onload=()=>window.print()<\\/script></html>');w.document.close()}
 function refreshQCPerformance(){
- const iqc=getQCRecords(),eqa=getEQARecords(),pass=eqa.filter(r=>Math.abs(Number(r.z))<=2).length,action=eqa.length-pass;
- $('perfIqcCount').textContent=iqc.length;$('perfEqaCount').textContent=eqa.length;$('perfEqaPass').textContent=pass;$('perfEqaAction').textContent=action;
+ const iqc=getQCRecords(),eqa=getEQARecords(),pass=eqa.filter(r=>Math.abs(Number(r.z))<=2).length,action=eqa.length-pass,iqcAccepted=iqc.filter(r=>String(r.decision||'').includes('مقبول')).length,iqcWarning=iqc.filter(r=>String(r.decision||'').includes('تحذير')).length,iqcRejected=iqc.filter(r=>String(r.decision||'').includes('مرفوض')).length;
+ $('perfIqcCount').textContent=iqc.length;$('perfIqcAccepted').textContent=iqcAccepted;$('perfIqcWarning').textContent=iqcWarning;$('perfIqcRejected').textContent=iqcRejected;$('perfEqaCount').textContent=eqa.length;$('perfEqaPass').textContent=pass;$('perfEqaAction').textContent=action;
  $('perfSummary').className='status '+(action?'warn':'ok');$('perfSummary').textContent=eqa.length?'ملخص '+eqa.length+' جولة EQA: '+pass+' ضمن |Z| ≤ 2، و'+action+' تجاوزت هذا النطاق وتحتاج مراجعة وفق قواعد البرنامج. عدد سجلات IQC: '+iqc.length+'.':'لا توجد جولات EQA محفوظة بعد. سجّل نتائج الجولات لتكوين مؤشرات الأداء.';
  const groups={};eqa.forEach(r=>{const k=r.test||'غير محدد';(groups[k]??=[]).push(Math.abs(Number(r.z)||0))});
  const names=Object.keys(groups);$('perfByTest').innerHTML=names.length?names.map(k=>{const a=groups[k],avg=a.reduce((x,y)=>x+y,0)/a.length,max=Math.max(...a),n=a.filter(z=>z>2).length;return '<tr><td>'+escapeQC(k)+'</td><td>'+a.length+'</td><td>'+fmt(avg)+'</td><td>'+fmt(max)+'</td><td>'+n+'</td></tr>'}).join(''):'<tr><td colspan="5" class="muted">لا توجد بيانات كافية.</td></tr>';
