@@ -2192,7 +2192,7 @@ function lab3dShowReport(){let old=document.getElementById('lab3d-station-panel'
  box(3.9,.9,-2.6,.55,.9,.45,[.72,.8,.81]);for(let i=0;i<3;i++)box(3.9,.45+i*.38,-2.12,.42,.035,.035,[.16,.48,.53]);box(-4,.95,-2.5,.6,.95,.42,[.58,.72,.76]);box(-4,1.15,-2.05,.48,.55,.035,[.18,.47,.58]);
  box(0,2.48,-.5,1.5,.035,.18,[.85,.94,.92]);box(.85,.48,.15,.38,.42,.3,[.38,.55,.59]);box(.85,.72,.15,.42,.06,.34,[.72,.83,.83]);
  const dep=window.__blx3dDept||'Hematology', test=window.__blx3dTest||'CBC';
- const isCBC=/\\bCBC\\b|complete blood count|صورة الدم/i.test(test);
+ const isCBC=/\bCBC\b|complete blood count|صورة الدم/i.test(test);
  let machineLabel='جهاز المختبر';
  // Department- and test-specific equipment. No universal CBC analyzer is left on every bench.
  if(dep==='Hematology'&&isCBC){
@@ -2203,7 +2203,7 @@ function lab3dShowReport(){let old=document.getElementById('lab3d-station-panel'
    machineLabel='ESR / Hematology Workstation';
    box(1.9,1.0,-1.3,.58,.30,.42,[.72,.82,.84]);for(let i=0;i<5;i++)box(1.58+i*.16,1.42,-1.25,.045,.42,.045,[.62,.2,.24]);box(2.8,1.0,-.95,.3,.18,.22,[.25,.45,.55]);
  } else if(dep==='Clinical Chemistry'){
-   machineLabel=/electrolyte|sodium|potassium|chloride|na\\+|k\\+/i.test(test)?'Electrolyte / ISE Analyzer':'Clinical Chemistry Analyzer';
+   machineLabel=/electrolyte|sodium|potassium|chloride|na\+|k\+/i.test(test)?'Electrolyte / ISE Analyzer':'Clinical Chemistry Analyzer';
    box(1.82,1.28,-1.34,.72,.48,.52,[.78,.87,.87]);box(1.82,1.55,-.80,.42,.16,.025,[.025,.14,.18]);box(1.82,1.02,-.80,.48,.09,.035,[.16,.34,.37]);
    for(let i=0;i<8;i++){let a=i*Math.PI/4;box(2.65+Math.cos(a)*.23,1.04,-1.32+Math.sin(a)*.23,.055,.16,.055,[.25,.65,.62]);}
    for(let i=0;i<4;i++)box(1.25+i*.13,1.0,-.85,.04,.2,.04,[.72,.58,.25]);
