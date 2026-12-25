@@ -1830,6 +1830,88 @@ function printCertificate(){const c=window.blxCurrentCertificate||{id:'BLX-'+Dat
 })();
 </script>
 
+
+<script id="blx-device-catalog">
+/* BLX_DEVICE_CATALOG_V1 — named analyzer references; exact assay availability is model/assay/market dependent. */
+(function(){
+ const catalog=[
+  {keys:['HbA1c','Glycated Hemoglobin'],dept:'Clinical Chemistry',name:'Tosoh HLC-723 G8',maker:'Tosoh Bioscience',method:'Ion-exchange HPLC',purpose:'HbA1c / glycohemoglobin quantification',modules:['EDTA sample rack','HPLC column + elution buffers','Optical detector','Chromatogram display','Calibrator & QC vials'],source:'https://www.tosohbioscience.com/US-EN-diagnostics/view-all-featured-analyzers/g8'},
+  {keys:['CBC','Complete Blood Count','صورة الدم'],dept:'Hematology',name:'Sysmex XR-1000 / XR-3000 family',maker:'Sysmex',method:'Automated hematology analysis with multi-angle scatter / fluorescence options by configuration',purpose:'CBC, differential and hematology flags',modules:['EDTA tube sampler','Aspiration probe','Reagent bay','WBC/RBC/PLT analysis chamber','Scattergram monitor','Smear review microscope'],source:'https://www.sysmex.com/en-us/lab-solutions/hematology/xn-series/xn-1000'},
+  {keys:['FBS','Fasting Plasma Glucose','Glucose'],dept:'Clinical Chemistry',name:'Roche cobas c 503',maker:'Roche Diagnostics',method:'Photometric clinical chemistry assay (assay-dependent)',purpose:'Glucose and broad routine chemistry menu',modules:['Primary sample rack','Reagent cassette carousel','Reaction cuvettes','Photometric measurement unit','ISE module when configured','QC/calibrator positions'],source:'https://diagnostics.roche.com/global/en/products/instruments/cobas-c-503-ins-3591.html'},
+  {keys:['Creatinine','Urea','BUN','ALT','AST','Bilirubin','Albumin','Cholesterol','Triglyceride','HDL','LDL','Calcium','Phosphate','Uric Acid','CRP'],dept:'Clinical Chemistry',name:'Roche cobas c 503 / Abbott Alinity c',maker:'Roche / Abbott',method:'Photometric or potentiometric chemistry; exact method depends on assay',purpose:'Routine chemistry analytes supported by the installed assay menu',modules:['Serum/plasma sample rack','Reagent packs','Cuvette reaction rotor','Photometer','ISE electrodes if configured','Wash and waste station'],source:'https://www.corelaboratory.abbott/int/en/offerings/brands/alinity/alinity-ci-series.html'},
+  {keys:['TSH','FT4','FT3','Ferritin','Vitamin D','Troponin','Prolactin','LH','FSH','Estradiol','Progesterone','Testosterone','hCG','PSA','CEA','AFP','CA 125'],dept:'Hormones & Immunoassay',name:'Abbott Alinity i / Roche cobas e 801',maker:'Abbott / Roche',method:'Chemiluminescent / electrochemiluminescent immunoassay (platform-dependent)',purpose:'Hormones, cardiac markers, tumor markers and selected proteins where assay menu is available',modules:['Capped serum sample rack','Reagent carousel','Incubation/reaction cuvettes','Chemiluminescence detection chamber','Wash station','Calibrators and two-level QC'],source:'https://www.corelaboratory.abbott/int/en/offerings/brands/alinity/alinity-ci-series.html'},
+  {keys:['PCR','RT-PCR','qPCR','HPV','HBV DNA','HCV RNA','SARS-CoV-2','GeneXpert','Molecular'],dept:'Molecular Biology / PCR',name:'Cepheid GeneXpert System',maker:'Cepheid',method:'Cartridge-based automated nucleic-acid extraction, amplification and detection',purpose:'Specific validated molecular assays on compatible GeneXpert cartridges',modules:['Cartridge loading bay','Closed single-use assay cartridge','Thermal cycling module','Optical fluorescence detection','Touchscreen result console','Clean pre-PCR workspace'],source:'https://www.cepheid.com/en-US/systems/genexpert-family-of-systems/genexpert-system.html'},
+  {keys:['Culture','Urine Culture','Blood Culture','Bacterial Identification','AST','Antibiotic Susceptibility'],dept:'Microbiology',name:'bioMérieux VITEK 2',maker:'bioMérieux',method:'Automated microbial identification and antimicrobial susceptibility testing',purpose:'ID and AST from suitable isolated organisms; culture incubation remains a separate workflow',modules:['Inoculum preparation station','Densitometer','ID/AST cards','Card loading carousel','Incubation/reading chamber','Biosafety cabinet and incubator nearby'],source:'https://www.biomerieux.com/us/en/our-offer/clinical-products/vitek-2.html'},
+  {keys:['MALDI','Microbial Identification'],dept:'Microbiology',name:'BD Bruker MALDI Biotyper CA',maker:'BD / Bruker',method:'MALDI-TOF mass spectrometry',purpose:'Microbial identification from prepared colony material; not a substitute for culture or AST',modules:['Target plate','Matrix reagent station','MALDI ion source','TOF analyzer chamber','Reference spectral library workstation','Calibration/QC target'],source:'https://www.bd.com/en-us/products-and-solutions/products/product-families/bd-bruker-maldi-biotyper-ca-system'},
+  {keys:['PT','INR','aPTT','Fibrinogen','D-Dimer','Anti-Xa','Coagulation'],dept:'Coagulation',name:'Stago STA R Max 3',maker:'Diagnostica Stago',method:'Clotting, chromogenic and immunologic methods',purpose:'Routine and specialty hemostasis testing',modules:['Citrate plasma sample rack','Reagent carousel','Reaction cuvettes','Incubation block','Clot detection module','QC/calibrator storage'],source:'https://www.stago-us.com/products-services/hemostasis-systems/sta-r-max-3/'},
+  {keys:['Urinalysis','Urine Routine','Urine Microscopy'],dept:'Urinalysis & Stool',name:'Sysmex UN-3000 (UF-5000 + strip analyzer + UD-10)',maker:'Sysmex',method:'Urine particle fluorescent flow cytometry + reagent strip chemistry + digital imaging',purpose:'Automated urine particle counts and chemistry; microscopic review for flagged findings',modules:['Urine sample cups','Strip chemistry analyzer','UF-5000 flow-cell module','Digital image capture','Sediment microscopy station','Strip/QC materials'],source:'https://www.sysmex.com/en-us/lab-solutions/urinalysis/un-series/un-3000'},
+  {keys:['ESR','Erythrocyte Sedimentation'],dept:'Hematology',name:'DIESSE VES MATIC 5',maker:'DIESSE',method:'Automated ESR measurement on compatible hematocrit tubes',purpose:'Erythrocyte sedimentation rate',modules:['Dedicated sample rack','Barcode reader','Tube mixing/reading bay','Touchscreen','QC tubes','Closed-tube workflow'],source:'https://www.diesse.it/en/products/ves-matic-5/'},
+  {keys:['Blood Gas','ABG','pH','Lactate'],dept:'POCT',name:'Radiometer ABL90 FLEX',maker:'Radiometer',method:'Cassette-based blood gas and critical-care testing',purpose:'Blood gases and associated acute-care parameters according to installed cassette',modules:['Heparinized blood gas syringe','Sample inlet','Sensor cassette','Automatic quality management','Touchscreen','Printer/network connection'],source:'https://www.radiometer.com/en/products/blood-gas-testing/abl90-flex-blood-gas-analyzer/'},
+  {keys:['Histopathology','Tissue Processing','Biopsy'],dept:'Histopathology',name:'Leica HistoCore PELORIS 3',maker:'Leica Biosystems',method:'Automated tissue processing; embedding, microtomy and staining are separate stations',purpose:'Tissue dehydration, clearing and paraffin infiltration',modules:['Tissue cassette baskets','Dual retort chamber','Reagent bottles','Paraffin station','Embedding center','Rotary microtome and water bath'],source:'https://www.leicabiosystems.com/histology-equipment/tissue-processors/histocore-peloris-3/'}
+ ];
+ const fallback={
+  'Blood Bank':{name:'Ortho Vision / gel-card immunohematology workstation',maker:'Representative blood-bank platform class',method:'Column agglutination / gel-card workflow; exact platform varies',modules:['ABO/Rh typing station','Gel cards','Centrifuge/incubator','Reagent red cells','Crossmatch workstation','Dedicated blood component refrigerator'],source:''},
+  'Immunology':{name:'Abbott Alinity i / Roche cobas e 801',maker:'Abbott / Roche',method:'Automated immunoassay',modules:['Serum rack','Reagent carousel','Incubation and wash','Signal detector','QC/calibrators'],source:'https://www.corelaboratory.abbott/int/en/offerings/brands/alinity/alinity-ci-series.html'},
+  'Parasitology':{name:'Olympus CX-series microscope + centrifuge',maker:'Olympus / laboratory equipment class',method:'Direct microscopy and concentration methods; no single universal analyzer',modules:['Light microscope','Centrifuge','Wet-mount slides','Concentration tubes','Staining rack','Micropipettes'],source:''},
+  'Body Fluids':{name:'Sysmex XN body-fluid mode + microscopy station',maker:'Sysmex / microscopy workflow',method:'Automated cell counting where validated plus manual morphology review',modules:['Body-fluid sample cups','Analyzer cell-count module','Cytocentrifuge','Microscope','Slides and stains','QC material'],source:'https://www.sysmex.com/en-us/lab-solutions/hematology/xn-series/xn-1000'}
+ };
+ function match(test,dept){
+  const t=String(test||'');
+  let item=catalog.find(x=>x.keys.some(k=>t.toLowerCase().includes(k.toLowerCase())));
+  if(item)return item;
+  const d=String(dept||'');
+  const f=fallback[d]||{name:'Specialty bench equipment set — confirm exact assay platform',maker:'Department-specific equipment class',method:'Method and device depend on the exact assay, kit and laboratory SOP',modules:['Sample rack','Validated analyzer or microscope','Reagents/consumables','Calibrators and QC','Waste and safety station'],source:''};
+  return {...f,dept:d,purpose:'Equipment configuration for '+t};
+ }
+ function draw(){
+  const test=document.getElementById('lab3d-test')?.value||window.__blx3dTest||'';
+  const dept=document.getElementById('lab3d-dept')?.value||window.__blx3dDept||'';
+  if(!test)return;
+  const item=match(test,dept);
+  const shell=document.querySelector('#lab3d .lab3d-shell')||document.getElementById('lab3d');
+  if(!shell)return;
+  let panel=document.getElementById('blx-real-device-card');
+  if(!panel){panel=document.createElement('section');panel.id='blx-real-device-card';panel.className='blx-device-card';shell.appendChild(panel);}
+  panel.innerHTML='<div class="blx-device-head"><span>محطة الجهاز المختص</span><small>REFERENCE DEVICE · TRAINING MODEL</small></div><div class="blx-device-body"><div class="blx-device-render"><div class="blx-device-top"></div><div class="blx-device-screen">BIO-LAB X<br><b>'+item.name+'</b><br><small>READY · QC CHECK</small></div><div class="blx-device-slot"></div><div class="blx-device-lights"><i></i><i></i><i></i></div><div class="blx-device-base"></div></div><div class="blx-device-info"><h3>'+item.name+'</h3><p><b>الشركة:</b> '+item.maker+'</p><p><b>التقنية:</b> '+item.method+'</p><p><b>الاستخدام:</b> '+(item.purpose||test)+'</p><p><b>الملحقات الظاهرة في المحطة:</b></p><ul>'+item.modules.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(item.source?'<a target="_blank" rel="noopener" href="'+item.source+'">المواصفات الرسمية من الشركة المصنّعة ↗</a>':'<small>هذا توصيف لفئة أجهزة شائعة، وليس تأكيداً لموديل تجاري واحد.</small>')+'<small class="blx-device-note">المجسم داخل المنصة تمثيل تعليمي مستوحى من فئة الجهاز، وليس نسخة هندسية أصلية أو صورة رسمية. توافق كل فحص يعتمد على قائمة الاختبارات والكواشف المعتمدة وإصدار الجهاز والسوق.</small></div></div>';
+  const screen=document.querySelector('#lab3d .analyzer-screen');
+  if(screen)screen.innerHTML=item.name+'<br><b>QC READY</b>';
+  const label=document.querySelector('#lab3d .analyzer label');
+  if(label)label.textContent=item.name;
+ }
+ const style=document.createElement('style');
+ style.textContent=`
+ #blx-real-device-card{margin-top:14px;border:1px solid #397b8b;border-radius:16px;background:linear-gradient(145deg,#102c3d,#0b1d2c);color:#edf8fc;padding:14px;overflow:hidden}
+ .blx-device-head{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#6de0cd;font-weight:900}
+ .blx-device-head small{font-size:9px;color:#a9c5d0}
+ .blx-device-body{display:grid;grid-template-columns:minmax(115px,.7fr) minmax(0,1.3fr);gap:14px;align-items:center;margin-top:12px}
+ .blx-device-render{position:relative;min-height:170px;border-radius:13px;background:radial-gradient(circle at 50% 22%,#31576a,#122b3d 72%);display:flex;align-items:center;justify-content:center;flex-direction:column;perspective:500px}
+ .blx-device-top{width:74%;height:14px;background:linear-gradient(90deg,#c9d6d9,#f3f7f7,#9db4bc);border-radius:7px 7px 2px 2px;box-shadow:0 4px 8px #0007}
+ .blx-device-screen{width:74%;min-height:70px;background:linear-gradient(145deg,#07151e,#174252);border:4px solid #8199a0;border-radius:6px;color:#74ead8;text-align:center;font-size:9px;padding:10px 4px;box-shadow:inset 0 0 14px #3fc8c355;line-height:1.7;overflow-wrap:anywhere}
+ .blx-device-screen b{font-size:10px;color:#f1fbff}
+ .blx-device-slot{width:48%;height:18px;background:linear-gradient(#7c9299,#283f4a);border-radius:2px 2px 7px 7px}
+ .blx-device-lights{display:flex;gap:9px;margin-top:7px}.blx-device-lights i{width:6px;height:6px;border-radius:50%;background:#41d5a2;box-shadow:0 0 8px #41d5a2}
+ .blx-device-base{width:88%;height:9px;border-radius:3px;background:linear-gradient(#aabdc2,#435e68);box-shadow:0 8px 12px #0007}
+ .blx-device-info h3{color:#71e0ce;margin:0 0 8px;font-size:15px}.blx-device-info p,.blx-device-info li{color:#d2e3e9;font-size:11px;line-height:1.85}
+ .blx-device-info ul{padding-inline-start:19px;margin:5px 0}.blx-device-info a{color:#83dcff;font-size:11px}
+ .blx-device-note{display:block;margin-top:9px;color:#b6cbd4;font-size:10px;line-height:1.8}
+ @media(max-width:560px){.blx-device-body{grid-template-columns:1fr}.blx-device-render{min-height:145px}.blx-device-info h3{font-size:14px}}
+ body.blx-light #blx-real-device-card{background:linear-gradient(145deg,#fff,#eaf6fb);color:#17364f;border-color:#b8dce5}
+ body.blx-light .blx-device-info p,body.blx-light .blx-device-info li{color:#36596f}
+ body.blx-light .blx-device-info h3{color:#087b70}
+ body.blx-light .blx-device-note{color:#58778b}
+ `;
+ document.head.appendChild(style);
+ window.blxUpdateRealDevice=draw;
+ const observer=new MutationObserver(draw);
+ const status=document.getElementById('lab3d-status');if(status)observer.observe(status,{childList:true,subtree:true,characterData:true});
+ const sel=document.getElementById('lab3d-test');if(sel)sel.addEventListener('change',()=>setTimeout(draw,80));
+ const original=window.startTestSim;
+ if(typeof original==='function')window.startTestSim=function(){const r=original.apply(this,arguments);setTimeout(draw,180);return r;};
+ document.addEventListener('click',e=>{if(e.target.closest('#lab3d'))setTimeout(draw,120);});
+ setTimeout(draw,250);
+})();
+</script>
+
 </body></html>');w.document.close()}
 
 /* Prevent browser autofill from exposing an account email in the public contact-name field. */
