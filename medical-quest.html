@@ -38,32 +38,44 @@ header{padding:16px clamp(16px,4vw,48px);display:flex;align-items:center;justify
  <div class="progress"><span id="progressBar"></span></div>
  <div class="stats"><div class="stat"><b id="xp">0</b><small>نقاط XP</small></div><div class="stat"><b id="score">0</b><small>الإجابات الصحيحة</small></div><div class="stat"><b id="accuracy">0%</b><small>الدقة</small></div></div>
  <div id="taskArea" class="mission"></div>
- <div id="result" class="result"><div style="font-size:42px">🏅</div><h2>أكملت المستوى صفر!</h2><strong id="finalScore">0/100</strong><p id="resultText" class="muted"></p><p id="cloudStatus" class="muted">سيتم إرسال النتيجة إلى لوحة الإدارة.</p><button class="btn primary" onclick="restart()">إعادة المستوى</button></div>
+ <div id="result" class="result"><div style="font-size:42px">🏅</div><h2>أكملت المستوى صفر!</h2><strong id="finalScore">0/100</strong><p id="resultText" class="muted"></p><p id="cloudStatus" class="muted">سيتم إرسال النتيجة إلى لوحة الإدارة.</p><button class="btn primary" onclick="restart()">إعادة المستوى بأسئلة مختلفة</button><button id="startLevel1Button" class="btn secondary" onclick="startLevel1()" hidden>🚀 ابدأ المرحلة التالية: التعامل مع العينات</button></div>
  <div id="achievementArea" class="badge-row" aria-live="polite"></div>
  <div id="certificate" class="certificate"><div class="eyebrow">🧬 BIOLAB X ACADEMY · MEDICAL LABORATORY</div><div class="cert-seal">🧬 🧪 🔬</div><h2>شهادة إتمام تعليمية</h2><p>تشهد منصة BioLab X بأن</p><div id="certName" class="cert-name"></div><p>قد أكمل بنجاح المستوى صفر: أساسيات سحب الدم</p><h2 id="certScore"></h2><p id="certDate"></p><small>شهادة إتمام تعليمية غير مهنية وغير معتمدة لمزاولة سحب الدم أو استبدال التدريب العملي والإشراف المختص.</small></div>
+ <section id="level1Mission" class="card" style="margin-top:18px" hidden><span class="stage-chip">المستوى 1</span><h2>التعامل مع العينات</h2><p class="muted">تدريب على قبول العينة ورفضها وحفظها ونقلها قبل التحليل.</p><div id="level1Question"></div><div id="level1Result" class="result"></div></section>
  <div class="actions"><button id="printCertificate" class="btn secondary" type="button" onclick="window.print()" hidden>🖨️ طباعة شهادة الإتمام</button></div>
  <div class="note">تنبيه مهني: هذه محاكاة تعليمية. التطبيق العملي لسحب الدم يجب أن يتم وفق سياسة المؤسسة وتحت إشراف مختص مؤهل، مع الالتزام بمكافحة العدوى وسلامة المريض.</div>
 </section>
 <aside class="card"><h2>خريطة الرحلة</h2><p class="muted">اجتز كل مستوى حتى تفتح المرحلة التالية.</p><div class="levels">
  <div class="level active"><div class="num">0</div><div><b>أساسيات سحب الدم</b><small>5 مهام · البداية</small></div></div>
- <div class="level locked"><div class="num">🔒</div><div><b>التعامل مع العينات</b><small>الاستلام، الرفض، النقل</small></div></div>
+ <div id="quest-level-1" class="level locked" role="button" tabindex="0" onclick="startLevel1()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startLevel1()}"><div class="num">🔒</div><div><b>التعامل مع العينات</b><small>الاستلام، الرفض، النقل</small></div></div>
  <div class="level locked"><div class="num">🔒</div><div><b>أمراض الدم</b><small>CBC واللطاخة والتخثر</small></div></div>
  <div class="level locked"><div class="num">🔒</div><div><b>الكيمياء السريرية</b><small>السكر والكلى والكبد</small></div></div>
  <div class="level locked"><div class="num">🔒</div><div><b>البول والخروج</b><small>الفحص والتحليل المجهري</small></div></div>
  <div class="level locked"><div class="num">🔒</div><div><b>الأحياء المجهرية</b><small>الزرع والحساسية</small></div></div>
  <div class="level locked"><div class="num">🔒</div><div><b>التشخيص الجزيئي</b><small>PCR وDNA</small></div></div>
  <div class="level locked"><div class="num">🔒</div><div><b>التحدي السريري النهائي</b><small>حالات متكاملة</small></div></div>
-</div><div class="note" style="border-color:#16a7c7;background:#effaff;color:#28556a">المستوى التالي يُفتح بعد اجتياز المستوى صفر بنسبة 80% أو أكثر. نتائج المحاولات تُرسل إلى لوحة الإدارة عند توفر الاتصال.</div></aside>
+</div><div class="note" style="border-color:#16a7c7;background:#effaff;color:#28556a">ينفتح المستوى التالي بعد إكمال جميع مهام المستوى صفر. تُمنح شهادة الإتمام عند تحقيق 80% أو أكثر. نتائج المحاولات تُرسل إلى لوحة الإدارة عند توفر الاتصال.</div></aside>
 </div>
 </main>
 <script>
-const questions=[
+const questionBank=[
 {title:"قبل البدء بسحب عينة الدم، ما أول خطوة أساسية؟",opts:["اختيار الأنبوب مباشرة","التأكد من هوية المريض ومطابقة طلب الفحص","وضع العاصبة فوراً","ملء الأنبوب"],correct:1,why:"التحقق من هوية المريض باستخدام معرفين معتمدين ومطابقة الطلب خطوة أساسية لمنع أخطاء تعريف العينة."},
 {title:"أي ممارسة تقلل انتقال العدوى بين المرضى؟",opts:["استخدام القفازات نفسها لكل المرضى","إعادة استخدام الإبرة إذا بدت نظيفة","نظافة اليدين واستخدام أدوات سحب أحادية الاستعمال","ترك الأدوات المستعملة على الطاولة"],correct:2,why:"نظافة اليدين قبل وبعد التعامل مع المريض، واستخدام أدوات أحادية الاستعمال والتخلص الآمن منها، أساس مكافحة العدوى."},
 {title:"بعد تطهير موضع الوخز بمطهر مناسب، ماذا تفعل؟",opts:["تلمس الموضع مجدداً دون تعقيم","تترك المطهر يجف تماماً قبل الوخز","تنفخ على الموضع لتجفيفه","تمسح المطهر بقطعة غير معقمة"],correct:1,why:"يجب ترك المطهر يجف حسب تعليمات المنتج وسياسة المؤسسة؛ لمس الموقع بعد التطهير قد يعيد تلويثه."},
 {title:"ما الترتيب الشائع لسحب الأنابيب في سحب وريدي روتيني؟",opts:["EDTA ثم Serum ثم Citrate","Blood culture ثم Citrate ثم Serum ثم Heparin ثم EDTA ثم Fluoride","Fluoride ثم EDTA ثم Blood culture","لا يوجد أي ترتيب"],correct:1,why:"الترتيب الشائع: مزروعات الدم، سترات الصوديوم، أنابيب المصل، الهيبارين، EDTA، ثم أنابيب مثبطات التحلل السكري. اتبع دائماً دليل المؤسسة ونوع الأنبوب."},
-{title:"أثناء السحب، امتلأ أنبوب سترات الصوديوم جزئياً فقط. ما التصرف الصحيح؟",opts:["قبوله دائماً","إضافة ماء للوصول إلى العلامة","اتباع سياسة المختبر ورفض/إعادة جمع العينة إذا لم تتحقق نسبة الدم إلى المضاف","نقل الدم من أنبوب آخر"],correct:2,why:"اختلال نسبة الدم إلى سترات الصوديوم قد يؤثر في اختبارات التخثر؛ لا تُعدّل العينة بإضافة سوائل أو نقل الدم بين الأنابيب."}
+{title:"أثناء السحب، امتلأ أنبوب سترات الصوديوم جزئياً فقط. ما التصرف الصحيح؟",opts:["قبوله دائماً","إضافة ماء للوصول إلى العلامة","اتباع سياسة المختبر ورفض/إعادة جمع العينة إذا لم تتحقق نسبة الدم إلى المضاف","نقل الدم من أنبوب آخر"],correct:2,why:"اختلال نسبة الدم إلى سترات الصوديوم قد يؤثر في اختبارات التخثر؛ لا تُعدّل العينة بإضافة سوائل أو نقل الدم بين الأنابيب."},
+{title:"ما الوضع الصحيح لذراع المريض أثناء السحب؟",opts:["تكون الذراع مدعومة وممدودة بشكل مريح","تكون متدلية دون دعم","يقبض المريض يده بقوة متكررة","تكون الذراع أعلى الرأس"],correct:0,why:"دعم الذراع ووضعها بشكل مريح يساعد على ثبات الإجراء وسلامة المريض."},
+{title:"ما الإجراء الصحيح بعد سحب الإبرة؟",opts:["ثني الذراع بقوة","الضغط على موضع الوخز بشاش نظيف والتخلص الآمن من الإبرة","إعادة تغطية الإبرة","ترك موضع الوخز دون ضغط"],correct:1,why:"اضغط على موضع الوخز وتخلص من الإبرة مباشرة في حاوية الأدوات الحادة دون إعادة تغطيتها."},
+{title:"لماذا يجب خلط أنبوب EDTA بقلبات لطيفة؟",opts:["لمنع التخثر ومزج الدم بالمضاف دون انحلال","لزيادة عدد الخلايا","لإحداث التخثر","لتغيير لون العينة"],correct:0,why:"القلب اللطيف وفق تعليمات الشركة يخلط الدم بالمضاف، بينما الرج العنيف قد يسبب انحلالاً."},
+{title:"ما التصرف عند حدوث دوخة للمريض أثناء سحب الدم؟",opts:["إكمال السحب مهما حدث","إيقاف الإجراء وتأمين المريض وطلب المساعدة حسب البروتوكول","ترك المريض واقفاً","إعطاؤه العينة ليحملها"],correct:1,why:"سلامة المريض أولاً؛ أوقف الإجراء واتبع بروتوكول التعامل مع الإغماء أو الدوار."},
+{title:"ما أفضل طريقة لنقل عينة موسومة؟",opts:["في كيس/حاوية نقل آمنة معتمدة مع منع التسرب","مكشوفة باليد","في جيب المعطف","دون التحقق من الملصق"],correct:0,why:"يجب استخدام حاوية نقل آمنة تمنع التسرب وتحافظ على شروط العينة."},
+{title:"متى يجب وضع ملصق العينة؟",opts:["بعد جمعها مباشرة وبجانب المريض وفق السياسة","في نهاية المناوبة","قبل معرفة هوية المريض","عند وصولها إلى الجهاز فقط"],correct:0,why:"توسم العينة فور جمعها وبوجود المريض وفق سياسة المؤسسة لمنع التبديل."},
+{title:"ما التصرف عند عدم تطابق اسم العينة مع طلب الفحص؟",opts:["تعديل الاسم بالتخمين","إيقاف المعالجة والتحقق واتباع سياسة رفض العينة","تشغيل الفحص ثم السؤال","تبديل الملصق مع عينة أخرى"],correct:1,why:"لا يجوز التخمين أو إعادة الوسم دون تحقق؛ اتبع سياسة تعريف ورفض العينات."}
 ];
+let questions=[];
+function shuffleQuestQuestions(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pickQuestQuestions(){questions=shuffleQuestQuestions(questionBank).slice(0,5);}
+pickQuestQuestions();
 
 let practiceXP=0,practiceCorrect=0,practiceAnswers=[],simStep=0,tubeStep=0,caseDone=false;
 const simSteps=[
@@ -106,7 +118,7 @@ function updateStats(){$('xp').textContent=xp;$('score').textContent=correct;$('
 async function saveQuestProgress(stage){
  const learner=(localStorage.getItem('blx_learner_name')||localStorage.getItem('blx_student')||'').trim();if(learner.length<2)return;
  let visitor=localStorage.getItem('blx_visitor_key');if(!visitor||visitor.length<16){visitor=(crypto.randomUUID?crypto.randomUUID():('blx-'+Date.now()+'-'+Math.random().toString(36).slice(2))).replace(/[^a-zA-Z0-9-]/g,'');while(visitor.length<16)visitor+='x';localStorage.setItem('blx_visitor_key',visitor)}
- const total=13,doneCount=answered+practiceAnswers.length,earned=correct+practiceCorrect;
+ const total=questions.length+8,doneCount=answered+practiceAnswers.length,earned=correct+practiceCorrect;
  const payload={visitor_key:visitor,learner_name:learner,quiz_id:'Medical Quest - Level 0 · تقدم',score:Math.min(earned,total),total_questions:total,passed:false,duration_seconds:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),answers:[{record_type:'progress',stage,completed:Math.min(doneCount,total),total,percentage:Math.round(Math.min(doneCount,total)/total*100),quiz_answered:answered,practice_answered:practiceAnswers.length,xp:xp+practiceXP,updated_at:new Date().toISOString()}]};
  try{const res=await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/quiz_attempts',{method:'POST',headers:{apikey:'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)});if(!res.ok)throw new Error('HTTP '+res.status);const eventType=/اكتمل|أكملت/.test(stage)?'simulation_completed':'simulation_started';await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/learning_events',{method:'POST',headers:{apikey:'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({visitor_key:visitor,event_type:eventType,item_type:'medical_quest',item_id:String(stage).slice(0,160),metadata:{learner_name:learner,stage,xp:xp+practiceXP,completed:Math.min(doneCount,total),total,percentage:Math.round(Math.min(doneCount,total)/total*100)}})});$('cloudStatus').textContent='✓ تقدمك محفوظ ويظهر في لوحة الإدارة.';}catch(e){console.warn('progress save',e)}
 }
@@ -128,7 +140,7 @@ async function saveQuestResult(scorePct){
 function finish(){
  if(practiceAnswers.length<8){$('practiceFeedback').className='feedback show bad';$('practiceFeedback').textContent='قبل إنهاء المستوى، أكمل محاكاة سحب الدم (4 محطات)، وتحدي الأنابيب (3 أسئلة)، والحالة السريرية (سؤال واحد).';$('practiceArea').hidden=false;$('practiceArea').scrollIntoView({behavior:'smooth',block:'center'});return}
  done=true;$('taskArea').innerHTML='';$('stepCount').textContent='اكتمل المستوى';$('progressBar').style.width='100%';
- const totalCorrect=correct+practiceCorrect,totalCount=13,score=Math.round(totalCorrect/totalCount*100),totalXP=xp+practiceXP,passed=score>=80,learner=(localStorage.getItem('blx_learner_name')||'مشارك BioLab X').trim(),badges=[];
+ const totalCorrect=correct+practiceCorrect,totalCount=questions.length+8,score=Math.round(totalCorrect/totalCount*100),totalXP=xp+practiceXP,passed=score>=80,learner=(localStorage.getItem('blx_learner_name')||'مشارك BioLab X').trim(),badges=[];
  if(totalXP>=100)badges.push({icon:'⭐',name:'جامع النقاط'});
  if(passed)badges.push({icon:'🏅',name:'اجتاز المستوى صفر'});
  if(score===100)badges.push({icon:'💎',name:'إتقان كامل'});
@@ -139,13 +151,33 @@ function finish(){
  $('resultText').textContent='أجبت بشكل صحيح عن '+totalCorrect+' من '+totalCount+' تحدياً، وجمعت '+totalXP+' نقطة خبرة. '+(passed?'ممتاز! اجتزت المستوى صفر وفتح لك المستوى التالي.':'تحتاج إلى 80% لاجتياز المستوى. راجع التفسيرات وأعد المحاولة.');
  $('achievementArea').innerHTML=badges.length?badges.map(b=>'<span class="achievement">'+b.icon+' '+b.name+'</span>').join(''):'<span class="muted">واصل التدريب لتحصل على شارات الإنجاز.</span>';
  $('result').classList.add('show');
- const record={score,xp:totalXP,correct:totalCorrect,passed,badges,at:new Date().toISOString()};
+ const record={score,xp:totalXP,correct:totalCorrect,passed,completed:true,badges,at:new Date().toISOString()};
  localStorage.setItem('blx_mq_level0',JSON.stringify(record));
- if(passed){const level=document.querySelector('.level.locked');if(level){level.classList.remove('locked');level.classList.add('unlocked');level.querySelector('.num').textContent='1';level.querySelector('small').textContent='مفتوح بعد اجتياز المستوى صفر';} $('certificate').classList.add('show');$('certName').textContent=learner;$('certScore').textContent='النتيجة: '+score+'%';$('certDate').textContent='تاريخ الإتمام: '+new Date().toLocaleDateString('ar-IQ');$('printCertificate').hidden=false;localStorage.setItem('blx_mq_level0_passed','true');}
+ // Unlock the next stage once every required activity is completed; certificate still requires 80%.
+ unlockQuestLevel1();localStorage.setItem('blx_mq_level0_passed','true');
+ if(passed){$('certificate').classList.add('show');$('certName').textContent=learner;$('certScore').textContent='النتيجة: '+score+'%';$('certDate').textContent='تاريخ الإتمام: '+new Date().toLocaleDateString('ar-IQ');$('printCertificate').hidden=false;}
  saveQuestResult(score);
 }
 
-function restart(){idx=0;correct=0;answered=0;xp=0;done=false;startedAt=Date.now();userAnswers={};practiceXP=0;practiceCorrect=0;practiceAnswers=[];simStep=0;tubeStep=0;caseDone=false;$('certificate').classList.remove('show');$('printCertificate').hidden=true;$('achievementArea').innerHTML='';$('result').classList.remove('show');render()}
-const savedName=localStorage.getItem('blx_learner_name');if(savedName)$('missionIntro').textContent='بالتوفيق '+savedName+'! أكمل المحاكاة وتحدي الأنابيب والحالة السريرية ثم الاختبار.';render();
+
+const level1Questions=[
+{q:'وصلت عينة EDTA وبها خثرة مرئية. ما الإجراء الصحيح؟',o:['تشغيل CBC فوراً','رفض العينة وطلب إعادة جمعها وفق السياسة','إزالة الخثرة بالملقط','تخفيفها'],a:1,e:'الخثرة تجعل عدّ الخلايا غير موثوق وقد تسبب نتائج خاطئة.'},
+{q:'وصلت عينة مصل غير مفصولة بعد تأخير طويل. ما الذي تراجعه؟',o:['وقت الجمع والفصل وشروط الحفظ وتأثيرها على التحليل','لون غطاء الأنبوب فقط','اسم الشركة المصنعة فقط','لا شيء'],a:0,e:'تأخير فصل المصل/البلازما قد يغير بعض المحللات؛ راجع الاستقرار وSOP.'},
+{q:'ما التصرف عند وجود تسرب من حاوية العينة؟',o:['فتحها على المنضدة','التعامل معها كخطر حيوي واتباع إجراء التسرب ورفضها عند اللزوم','مسحها باليد','إرسالها دون إبلاغ'],a:1,e:'تُعزل العينة ويُتبع بروتوكول السلامة والتطهير والتوثيق.'},
+{q:'ما العامل الأهم عند نقل عينة تحتاج تبريداً؟',o:['اتباع درجة الحرارة والزمن المحددين في SOP/IFU','تركها في الشمس','تجميد كل العينات','نقلها دون تغليف'],a:0,e:'شروط النقل خاصة بنوع العينة والاختبار؛ لا توجد درجة واحدة لكل الفحوص.'},
+{q:'إذا كان ملصق العينة غير مقروء، ماذا تفعل؟',o:['تخمين الاسم','إعادة طباعة الملصق دون تحقق','إيقاف المعالجة والتحقق وفق سياسة تعريف العينات','اعتماد رقم الغرفة'],a:2,e:'لا يُسمح بالتخمين؛ يجب ضمان هوية العينة قبل المعالجة.'},
+{q:'ما فائدة فصل المصل أو البلازما عن الخلايا في الوقت المناسب؟',o:['تقليل التغيرات الناتجة عن التفاعل الخلوي','زيادة انحلال الدم','تغيير فصيلة الدم','منع كل التداخلات'],a:0,e:'الخلايا قد تستهلك أو تطلق مواد وتغير بعض النتائج إذا تأخر الفصل.'},
+{q:'ما الذي يجب توثيقه عند رفض عينة؟',o:['سبب الرفض ووقت الإبلاغ والإجراء المتخذ','لون الطاولة','اسم زميل فقط','لا حاجة للتوثيق'],a:0,e:'التوثيق يضمن التتبع وإعادة الجمع والتواصل الصحيح.'},
+{q:'كيف تتعامل مع عينة لا تحقق الحد الأدنى للحجم؟',o:['تخفيفها بالماء','اتباع متطلبات حجم العينة والاختبار والتواصل لإعادة الجمع عند الحاجة','توزيعها عشوائياً','تجاهل حجمها'],a:1,e:'الحد الأدنى يعتمد على الاختبار والجهاز والأنبوب؛ لا تُخفف العينة دون إجراء معتمد.'}
+];
+let level1Set=[],level1Pos=0,level1Score=0,level1Answers=[];
+function unlockQuestLevel1(){const row=document.getElementById('quest-level-1');if(row){row.classList.remove('locked');row.classList.add('unlocked');row.querySelector('.num').textContent='1';row.querySelector('small').textContent='مفتوح · اضغط لبدء المرحلة';}const btn=document.getElementById('startLevel1Button');if(btn)btn.hidden=false;}
+function applyQuestUnlockState(){try{const l0=JSON.parse(localStorage.getItem('blx_mq_level0')||'{}');if(localStorage.getItem('blx_mq_level0_passed')==='true'||l0.passed||l0.completed)unlockQuestLevel1();const l1=JSON.parse(localStorage.getItem('blx_mq_level1')||'{}');if(l1.passed){const rows=document.querySelectorAll('.level');if(rows[1]){rows[1].classList.remove('locked');rows[1].classList.add('unlocked');rows[1].querySelector('.num').textContent='2';rows[1].querySelector('small').textContent='مفتوح بعد إكمال التعامل مع العينات';}}}catch(e){console.warn('Quest unlock restore',e)}}
+function startLevel1(){if(!(localStorage.getItem('blx_mq_level0_passed')==='true'||JSON.parse(localStorage.getItem('blx_mq_level0')||'{}').passed)){alert('أكمل المستوى صفر بنسبة 80% أولاً.');return}level1Set=shuffleQuestQuestions(level1Questions).slice(0,5);level1Pos=0;level1Score=0;level1Answers=[];const box=document.getElementById('level1Mission');box.hidden=false;document.getElementById('level1Result').classList.remove('show');drawLevel1Question();box.scrollIntoView({behavior:'smooth',block:'start'});}
+function drawLevel1Question(){const host=document.getElementById('level1Question');if(level1Pos>=level1Set.length){finishLevel1();return}const q=level1Set[level1Pos];host.innerHTML='<p class="stepcount">السؤال '+(level1Pos+1)+' من '+level1Set.length+'</p><div class="progress"><span style="width:'+level1Pos/level1Set.length*100+'%"></span></div><h3>'+q.q+'</h3>'+q.o.map((v,i)=>'<button class="practice-choice" data-l1="'+i+'">'+v+'</button>').join('')+'<button id="level1Next" class="btn primary" disabled>التالي ←</button>';host.querySelectorAll('[data-l1]').forEach(b=>b.onclick=()=>{if(host.dataset.answered==='1')return;host.dataset.answered='1';const n=Number(b.dataset.l1);level1Answers.push({q:q.q,chosen:q.o[n],right:q.o[q.a],ok:n===q.a,why:q.e});if(n===q.a)level1Score++;host.querySelectorAll('[data-l1]').forEach(x=>x.disabled=true);document.getElementById('level1Next').disabled=false;});document.getElementById('level1Next').onclick=()=>{host.dataset.answered='0';level1Pos++;drawLevel1Question()};}
+function finishLevel1(){const pct=Math.round(level1Score/level1Set.length*100),host=document.getElementById('level1Result');host.innerHTML='<h3>نتيجة المرحلة الأولى: '+level1Score+'/'+level1Set.length+' ('+pct+'%)</h3><p>'+(pct>=80?'أحسنت! فتحت المرحلة التالية.':'لم تصل إلى 80%؛ راجع المراجعة وأعد المحاولة.')+'</p>'+level1Answers.map((a,i)=>'<div class="result"><b>سؤال '+(i+1)+' · '+(a.ok?'صحيح':'غير صحيح')+'</b><p>'+a.q+'</p><p>إجابتك: '+a.chosen+'</p><p>الصحيح: '+a.right+'</p><p>'+a.why+'</p></div>').join('')+'<button class="btn primary" onclick="startLevel1()">إعادة المرحلة بأسئلة مختلفة ↻</button>';host.classList.add('show');localStorage.setItem('blx_mq_level1',JSON.stringify({score:pct,passed:pct>=80,at:new Date().toISOString()}));if(pct>=80){const rows=document.querySelectorAll('.level');if(rows[1]){rows[1].classList.remove('locked');rows[1].classList.add('unlocked');rows[1].querySelector('.num').textContent='2';rows[1].querySelector('small').textContent='مفتوح بعد إكمال التعامل مع العينات';}}}
+
+function restart(){pickQuestQuestions();idx=0;correct=0;answered=0;xp=0;done=false;startedAt=Date.now();userAnswers={};practiceXP=0;practiceCorrect=0;practiceAnswers=[];simStep=0;tubeStep=0;caseDone=false;$('certificate').classList.remove('show');$('printCertificate').hidden=true;$('achievementArea').innerHTML='';$('result').classList.remove('show');render()}
+const savedName=localStorage.getItem('blx_learner_name');if(savedName)$('missionIntro').textContent='بالتوفيق '+savedName+'! أكمل المحاكاة وتحدي الأنابيب والحالة السريرية ثم الاختبار.';applyQuestUnlockState();render();
 </script>
 </body></html>
