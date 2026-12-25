@@ -108,7 +108,20 @@
 <div class="rule"><b>R₄s — رفض</b><p class="muted">في التشغيل نفسه، فرق نتيجتي مستويي السيطرة يبلغ 4SD أو أكثر باتجاهين متعاكسين.</p></div>
 <div class="rule"><b>4₁s — رفض</b><p class="muted">أربع نتائج متتالية تتجاوز 1SD في الاتجاه نفسه.</p></div>
 <div class="rule"><b>10x — رفض/تحقيق</b><p class="muted">عشر نتائج متتالية تقع على جانب واحد من المتوسط.</p></div></div><div class="notice" style="margin-top:14px">تنبيه منهجي: التطبيق الآلي لقواعد Westgard يعتمد على تصميم نظام السيطرة وعدد مستوياتها وتواتر القياس. قاعدة R₄s تحتاج نتيجتين من مستويين مختلفين ضمن التشغيل نفسه؛ لذلك لا يستنتجها هذا المخطط أحادي السلسلة.</div></section>
-<section class="card"><h2>5) سجل النتائج</h2><div class="scroll"><table><thead><tr><th>التسلسل</th><th>النتيجة</th><th>Z-score</th><th>التقييم</th></tr></thead><tbody id="log"><tr><td colspan="4" class="muted">سيظهر السجل بعد تحليل السلسلة.</td></tr></tbody></table></div></section>
+<section class="card" id="qcPractice">
+<h2>6) حالات تدريبية عملية – ماذا تفعل؟</h2>
+<p class="muted">اختر حالة لتعبئة نتائجها في المحاكاة، ثم اضغط «ارسم المخطط وافحص القواعد». اقرأ تفسير الحالة قبل اتخاذ القرار.</p>
+<div class="rules">
+<div class="rule"><b>الحالة 1: تجاوز مفاجئ</b><p class="muted">Mean = 100، SD = 2، والنتيجة = 106. النتيجة تبعد +3SD؛ هذه إشارة 1₃s تستدعي رفض التشغيل والتحقيق وفق خطة المختبر.</p><button class="btn" type="button" onclick="loadQCPractice('106')">جرّب الحالة 1</button></div>
+<div class="rule"><b>الحالة 2: نتيجتان بالاتجاه نفسه</b><p class="muted">نتيجتان متتاليتان 105 و105؛ كل منهما أعلى من +2SD. يتحقق نمط 2₂s في هذه السلسلة.</p><button class="btn" type="button" onclick="loadQCPractice('105,105')">جرّب الحالة 2</button></div>
+<div class="rule"><b>الحالة 3: انحياز مستمر</b><p class="muted">عشر نتائج متتالية أعلى من المتوسط، لكنها لا تتجاوز +2SD. يظهر نمط 10x ويستدعي التحقيق في تحول منهجي محتمل.</p><button class="btn" type="button" onclick="loadQCPractice('101,101,101,101,101,101,101,101,101,101')">جرّب الحالة 3</button></div>
+<div class="rule"><b>الحالة 4: السيطرة مستقرة</b><p class="muted">نتائج متذبذبة حول المتوسط دون تجاوز حدود التحذير أو تحقق نمط رفض في القواعد المعروضة.</p><button class="btn" type="button" onclick="loadQCPractice('99,101,100,102,98,101,99,100,102,98')">جرّب الحالة 4</button></div>
+</div><div class="notice" style="margin-top:14px"><b>تذكّر:</b> هذه سيناريوهات مبسطة لتعلّم القواعد، وليست توصية بإعدادات تشغيل حقيقية. تفسير الإشارات يعتمد على خطة QC المعتمدة وعدد مستويات السيطرة وتواتر القياس.</div>
+<h3>اختبر فهمك</h3><div class="rule" style="margin-top:10px">
+<p><b>سؤال 1:</b> ظهرت نتيجة واحدة عند +2.2SD. ما التصرف التعليمي الصحيح؟</p><div class="field"><select id="quiz1"><option value="">اختر الإجابة</option><option value="a">رفض التشغيل تلقائياً دون مراجعة أي قاعدة أخرى</option><option value="b">اعتبارها إشارة 1₂s تحذيرية ومراجعة بقية القواعد والخطة</option><option value="c">تغيير المتوسط حتى تصبح النتيجة ضمن الحدود</option></select></div>
+<p><b>سؤال 2:</b> نتيجة Level 1 عند +2.3SD وLevel 2 عند −2.1SD في التشغيل نفسه. أي قاعدة نفحص؟</p><div class="field"><select id="quiz2"><option value="">اختر الإجابة</option><option value="a">10x</option><option value="b">R₄s</option><option value="c">لا توجد قاعدة يمكن فحصها</option></select></div>
+<button class="btn primary" type="button" onclick="gradeQCQuiz()">صحّح إجاباتي</button><div id="qcQuizResult" class="status" aria-live="polite">أجب عن السؤالين ثم اضغط التصحيح.</div></div>
+<h3>قائمة تحقق قبل اعتبار QC مقبولاً</h3><ul><li>تأكدت من هوية مادة السيطرة والمستوى ورقم التشغيلة والصلاحية.</li><li>تم التحضير والتخزين وفق تعليمات الشركة وSOP.</li><li>الجهاز والكواشف والمعايرة والصيانة بحالة مقبولة.</li><li>تمت مراجعة جميع مستويات السيطرة المطلوبة في التشغيل.</li><li>تم تفسير مخطط السيطرة وقواعد الرفض والتحذير حسب الخطة.</li><li>وُثقت النتائج والإشارات والإجراءات التصحيحية عند الحاجة.</li></ul></section><section class="card"><h2>5) سجل النتائج</h2><div class="scroll"><table><thead><tr><th>التسلسل</th><th>النتيجة</th><th>Z-score</th><th>التقييم</th></tr></thead><tbody id="log"><tr><td colspan="4" class="muted">سيظهر السجل بعد تحليل السلسلة.</td></tr></tbody></table></div></section>
 <div class="foot">BioLab X • MUSTAFA M HADI • محتوى تعليمي للتدريب فقط</div>
 </main>
 <script>
@@ -124,6 +137,8 @@ for(let i=1;i<z.length;i++)if(Math.abs(z[i])>=2&&Math.abs(z[i-1])>=2&&Math.sign(
 for(let i=3;i<z.length;i++)if(z.slice(i-3,i+1).every(v=>v>1)||z.slice(i-3,i+1).every(v=>v< -1))flags.push('4₁s حتى النتيجة '+(i+1));
 for(let i=9;i<z.length;i++)if(z.slice(i-9,i+1).every(v=>v>0)||z.slice(i-9,i+1).every(v=>v<0))flags.push('10x حتى النتيجة '+(i+1));
 const reject=flags.some(f=>f.startsWith('1₃s')||f.startsWith('2₂s')||f.startsWith('4₁s')||f.startsWith('10x'));$('seriesStatus').className='status '+(reject?'bad':flags.length?'warn':'ok');$('seriesStatus').textContent=flags.length?'الإشارات المكتشفة: '+flags.join(' • '):'لم تُكتشف مخالفة للقواعد المطبقة في هذه السلسلة.';$('log').innerHTML=a.map((v,i)=>'<tr><td>'+(i+1)+'</td><td>'+v+'</td><td>'+fmt(z[i])+'</td><td>'+(Math.abs(z[i])>=3?'1₃s — رفض':Math.abs(z[i])>=2?'1₂s — تحذير':'ضمن ±2SD')+'</td></tr>').join('')}
+function loadQCPractice(values){$('series').value=values;analyze();$('seriesStatus').scrollIntoView({behavior:'smooth',block:'center'});}
+function gradeQCQuiz(){const a=$('quiz1').value,b=$('quiz2').value,score=(a==='b'?1:0)+(b==='b'?1:0),box=$('qcQuizResult');box.className='status '+(score===2?'ok':'warn');box.textContent='نتيجتك: '+score+'/2. '+(score===2?'ممتاز! فهمت الفرق بين التحذير وقاعدة R₄s.':'راجع: 1₂s تحذير، وR₄s تفحص نتيجتين متعاكستين من مستويين في التشغيل نفسه.');}
 function assessPair(){
 const m1=Number($('l1mean').value),s1=Number($('l1sd').value),v1=Number($('l1value').value),m2=Number($('l2mean').value),s2=Number($('l2sd').value),v2=Number($('l2value').value),run=$('runid').value.trim()||'غير محدد';
 if([m1,s1,v1,m2,s2,v2].some(v=>!Number.isFinite(v))||s1<=0||s2<=0){$('pairStatus').className='status bad';$('pairStatus').textContent='تحقق من إدخال قيم رقمية صحيحة وأن SD أكبر من صفر لكلا المستويين.';return}
