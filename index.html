@@ -2926,9 +2926,8 @@ lab3dChangeDept();
    else if(email||password)throw new Error('أدخل البريد وكلمة المرور معاً، أو اتركهما فارغين للمتابعة كزائر.');
    let visitor=localStorage.getItem('blx_visitor_key');
    if(!visitor||visitor.length<16||visitor.length>128){visitor=(crypto.randomUUID?crypto.randomUUID():('blx-'+Date.now()+'-'+Math.random().toString(36).slice(2))).replace(/[^a-zA-Z0-9-]/g,'');while(visitor.length<16)visitor+='x';localStorage.setItem('blx_visitor_key',visitor);}
-   const response=await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/rpc/register_learner',{method:'POST',headers:{apikey:'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh','Content-Type':'application/json'},body:JSON.stringify({p_visitor_key:visitor,p_learner_name:n})});
-   if(!response.ok)throw new Error('HTTP '+response.status);
-   localStorage.setItem('blx_learner_name',n);localStorage.setItem('blx_student',n);localStorage.setItem('blx_guest_entered','1');
+   localStorage.setItem('blx_learner_name',n);localStorage.setItem('blx_student',n);if(!readSession()?.access_token)localStorage.setItem('blx_guest_entered','1');
+   try{const response=await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/rpc/register_learner',{method:'POST',headers:authHeaders(),body:JSON.stringify({p_visitor_key:visitor,p_learner_name:n})});if(!response.ok)console.warn('Learner registration sync deferred:',response.status);}catch(syncError){console.warn('Learner registration sync deferred:',syncError);}
    paintLearnerHeader(n,readSession()?.user?.email||'',!!readSession()?.access_token);
    const student=document.getElementById('studentname');if(student)student.value=n;const senderName=document.getElementById('msgname');if(senderName)senderName.value=n;
    gate.hidden=true;gate.classList.remove('gate-open');paintLearnerHeader(n,readSession()?.user?.email||'',!!readSession()?.access_token);enterPlatform();
