@@ -2920,7 +2920,7 @@ lab3dChangeDept();
    const who=document.querySelector('.profile .who b');if(who)who.textContent=n;
    const sub=document.querySelector('.profile .who small');if(sub)sub.textContent='مستخدم المنصة';
    const student=document.getElementById('studentname');if(student)student.value=n;
-   gate.hidden=true;gate.classList.remove('gate-open');const who=document.querySelector('.profile .who b');if(who)who.textContent=n;const sub=document.querySelector('.profile .who small');if(sub)sub.textContent=readSession()?'حساب متعلم مسجل':'مستخدم المنصة';enterPlatform();
+   gate.hidden=true;gate.classList.remove('gate-open');if(who)who.textContent=n;sub.textContent=readSession()?'حساب متعلم مسجل':'مستخدم المنصة';enterPlatform();
   }catch(err){gateMsg.textContent='تعذر الحفظ ('+(err.message||'خطأ اتصال')+'). أعد المحاولة.';console.error('Learner registration failed',err);}
   finally{btn.disabled=false;btn.textContent='إنشاء حساب وحفظ التقدم ←';}
  });
