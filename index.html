@@ -2576,11 +2576,11 @@ function lab3dShowReport(){
   vec3 L1=normalize(vec3(-2.8,3.8,1.4)-worldPos);vec3 L2=normalize(vec3(2.7,3.8,-1.7)-worldPos);
   float d1=max(dot(N,L1),0.0)*.42/(1.0+.10*dot(worldPos-vec3(-2.8,3.8,1.4),worldPos-vec3(-2.8,3.8,1.4)));
   float d2=max(dot(N,L2),0.0)*.42/(1.0+.10*dot(worldPos-vec3(2.7,3.8,-1.7),worldPos-vec3(2.7,3.8,-1.7)));
-  float hemi=.48+.30*max(N.y,0.0);float roughSpec=pow(max(dot(reflect(-L0,N),V),0.0),38.0)*.22;
+  float hemi=.82+.32*max(N.y,0.0);float roughSpec=pow(max(dot(reflect(-L0,N),V),0.0),38.0)*.22;
   float broadSpec=pow(max(dot(reflect(-L1,N),V),0.0),12.0)*.08;
-  vec3 lit=base*(hemi+.68*key+d1*1.35+d2*1.35)+vec3(roughSpec+broadSpec);
+  vec3 lit=base*(hemi+.82*key+d1*1.8+d2*1.8)+vec3(roughSpec+broadSpec);
   float dist=length(worldPos-vec3(0.0,1.5,5.8));float fog=smoothstep(8.0,17.0,dist);
-  lit=mix(lit,vec3(.075,.12,.14),fog*.18);lit*=1.16;
+  lit=mix(lit,vec3(.12,.17,.19),fog*.07);lit*=1.42;lit=pow(max(lit,vec3(0.0)),vec3(.88));
   gl_FragColor=vec4(lit,1.0);
  }`;
  function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(sh);return sh;}
