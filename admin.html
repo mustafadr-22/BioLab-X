@@ -106,6 +106,14 @@ body.day .scroll{background:#fff;border-color:#d7e8ec}
  .stat{padding:11px;font-size:12px}
  .top button{font-size:11px}
 }
+
+/* Section navigation: show details only after the matching menu item is selected */
+#dashboard section.card{display:none}
+#dashboard section.card.admin-section-active{display:block;animation:adminSectionIn .22s ease-out}
+#overview.admin-overview-active{display:grid}
+#overview.admin-overview-hidden{display:none}
+@keyframes adminSectionIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.nav a[aria-current="page"]{background:linear-gradient(110deg,#0d806f,#147fa2);border-color:#45d8c7;color:#fff;box-shadow:0 0 0 2px #25c8b122}
 </style></head>
 <body><div class="wrap">
 <main id="login" class="card login">
@@ -195,6 +203,28 @@ function buildReports(rows){
 }
 function exportRows(){downloadCSV('BioLab-X-participant-report.csv',[['الاسم','الاختبار','الدرجة','الدرجة الكلية','النسبة','الاجتياز','التاريخ'],...latestAttempts.map(x=>[x.learner_name,x.quiz_id,x.score,x.total_questions,Math.round(Number(x.score)/Math.max(1,Number(x.total_questions))*100)+'%',x.passed?'نعم':'لا',x.created_at])])}
 $('#exportReport').onclick=exportRows;$('#exportAttempts').onclick=exportRows;
+
+/* Dashboard sections are opened on demand from the navigation bar. */
+function activateAdminSection(id,updateHash=true){
+ const overview=document.getElementById('overview');
+ const sections=[...document.querySelectorAll('#dashboard section.card')];
+ sections.forEach(el=>el.classList.toggle('admin-section-active',el.id===id));
+ const isOverview=id==='overview';
+ overview?.classList.toggle('admin-overview-active',isOverview);
+ overview?.classList.toggle('admin-overview-hidden',!isOverview);
+ document.querySelectorAll('.nav a').forEach(a=>{
+  const active=a.getAttribute('href')==='#'+id;
+  if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+ if(updateHash) history.replaceState(null,'','#'+id);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
+ e.preventDefault();
+ const id=(a.getAttribute('href')||'').slice(1);
+ if(id)activateAdminSection(id);
+}));
+activateAdminSection('overview',false);
 const savedTheme=localStorage.getItem('blx_admin_theme')||'dark';if(savedTheme==='day')document.body.classList.add('day');function updateThemeButton(){$('#themeToggle').textContent=document.body.classList.contains('day')?'🌙 الوضع الليلي':'☀️ الوضع النهاري'}updateThemeButton();$('#themeToggle').onclick=()=>{document.body.classList.toggle('day');localStorage.setItem('blx_admin_theme',document.body.classList.contains('day')?'day':'dark');updateThemeButton()};
 
 $('#refresh').onclick=loadDashboard;$('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
