@@ -2497,43 +2497,59 @@ function lab3dCbcReference(age,sex){
  return {wbc:'4.0–10.0',rbc:female?'3.8–5.2':'4.3–5.7',hb:female?'12.0–16.0':'13.5–17.5',hct:female?'36–46':'41–53',mcv:'80–100',plt:'150–400'};
 }
 function lab3dShowReport(){
- let old=document.getElementById('lab3d-station-panel');old?.remove();
- let vp=document.getElementById('lab3d-viewport'),c=lab3dState.case||lab3dNewCase();
- let isCBC=/\bCBC\b|صورة الدم/i.test(lab3dState.test),age=Number(c.age)||30,band=lab3dAgeBand(age);
- let refs=lab3dCbcReference(age,c.sex),rows=[],abnormal=[];
+ const old=document.getElementById('lab3d-station-panel');old?.remove();
+ const vp=document.getElementById('lab3d-viewport'),c=lab3dState.case||lab3dNewCase();
+ const age=Number(c.age)||30,band=lab3dAgeBand(age),sex=c.sex||'غير محدد';
+ const test=tests.find(x=>String(x[0]).toLowerCase()===String(lab3dState.test).toLowerCase());
+ const isCBC=/\bCBC\b|صورة الدم/i.test(lab3dState.test);
+ const rows=[];let clinical='',reference='',sample='',method='',principle='';
  if(isCBC){
+  const refs=lab3dCbcReference(age,sex);
   const specs=[['WBC','×10⁹/L','wbc',2],['RBC','×10¹²/L','rbc',2],['Hb','g/dL','hb',1],['HCT','%','hct',0],['MCV','fL','mcv',0],['PLT','×10⁹/L','plt',0]];
-  rows=specs.map(([name,unit,key,dp])=>{
-   const parts=refs[key].split(/[–-]/).map(Number),lo=parts[0],hi=parts[1];
-   const value=Number((lo+(hi-lo)*(.38+Math.random()*.24)).toFixed(dp));
-   const status=value<lo?'منخفض':value>hi?'مرتفع':'ضمن المجال';
-   if(status!=='ضمن المجال')abnormal.push(name+' '+status);
-   return [name,String(value),unit,refs[key],status];
-  });
-  const diff=[['Neutrophils','58','%','40–70'],['Lymphocytes','32','%','20–45'],['Monocytes','6','%','2–10'],['Eosinophils','3','%','1–6'],['Basophils','1','%','0–2']];
-  rows.push(...diff.map(r=>[...r,'مثال تدريبي ضمن المجال']));
+  specs.forEach(([name,unit,key,dp])=>{const a=refs[key].split(/[–-]/).map(Number),lo=a[0],hi=a[1],v=Number((lo+(hi-lo)*(.43+Math.random()*.14)).toFixed(dp));rows.push([name,v,unit,refs[key],v<lo?'منخفض':v>hi?'مرتفع':'ضمن المجال']);});
+  [['Neutrophils','58','%','40–70'],['Lymphocytes','32','%','20–45'],['Monocytes','6','%','2–10'],['Eosinophils','3','%','1–6'],['Basophils','1','%','0–2']].forEach(r=>rows.push([...r,'مثال تدريبي']));
+  reference='مجالات CBC تقريبية تعليمية متغيرة حسب العمر والجنس والمختبر والطريقة.';
+  clinical='التفسير التدريبي يعتمد على القيم الظاهرة، والعمر والجنس، والأعراض، وبقية الفحوص. لا تُستنتج حالة مرضية محددة من محاكاة CBC وحدها.';
+  sample='دم كامل EDTA – أنبوب بنفسجي';method='محلل هيماتولوجي آلي مع مراجعة flags واللطاخة عند الحاجة';principle='عدّ الخلايا وقياس الهيموغلوبين ومؤشرات الكريات.';
+ }else if(test){
+  reference=String(test[6]||'المجال المرجعي غير محدد في قاعدة البيانات؛ يعتمد على المختبر والطريقة والعمر والجنس.');
+  sample=String(test[4]||'حسب نوع الفحص');method=String(test[5]||'حسب طريقة التحليل المعتمدة');principle=String(test[3]||'');
+  const m=reference.match(/(-?\d+(?:\.\d+)?)\s*[–-]\s*(-?\d+(?:\.\d+)?)/);
+  if(m){
+   const lo=Number(m[1]),hi=Number(m[2]),dp=Math.max((m[1].split('.')[1]||'').length,(m[2].split('.')[1]||'').length);
+   const val=Number((lo+(hi-lo)*(.43+Math.random()*.14)).toFixed(Math.min(dp,3)));
+   const unitMatch=reference.slice(m.index+m[0].length).match(/^\s*([%a-zA-Zµμ/³⁹⁰-]+)/);
+   const unit=unitMatch?unitMatch[1]:'حسب الفحص';
+   rows.push(['النتيجة المحاكية',val,unit,m[0],val>=lo&&val<=hi?'ضمن المجال المذكور':'تحتاج مراجعة']);
+  }else{
+   const lower=reference.toLowerCase();
+   const negative=/سلبي|negative|not detected|غير مكتشف|عدم نمو|لا نمو/.test(lower);
+   rows.push(['النتيجة المحاكية',negative?'سلبي / غير مكتشف':'ضمن المتوقع تعليمياً','نوعي',reference,'نتيجة افتراضية للتدريب']);
+  }
+  if(test[7])rows.push(['دلالة الارتفاع/الإيجابية',String(test[7]),'—','تفسير عام','تُربط بالسياق السريري']);
+  if(test[8])rows.push(['دلالة الانخفاض/السلبية',String(test[8]),'—','تفسير عام','لا تستبعد المرض وحدها']);
+  clinical='الانطباع التدريبي: تمت محاكاة نتيجة ضمن المتوقع اعتماداً على الوصف المرجعي المسجل لهذا الفحص. لا تمثل هذه النتيجة تشخيصاً، ويجب مراجعة المجال العمري/الجنسي المعتمد محلياً، والطريقة، والأعراض والفحوص المرافقة.';
  }else{
-  const meta=tests.find(x=>String(x[0]).toLowerCase()===String(lab3dState.test).toLowerCase());
-  rows=[['الفحص: '+lab3dState.test,'نتيجة افتراضية قيد إعداد المجال الرقمي','حسب الفحص','يُحدد حسب العمر والجنس والطريقة','لا تعتمد كقراءة سريرية']];
-  if(meta&&meta[6])rows.push(['المعلومة التفسيرية',String(meta[6]),'—','تُراجع مراجع الفحص','معلومة تعليمية']);
+  reference='لم يُعثر على تعريف هذا الفحص في قاعدة التحاليل الحالية.';
+  rows.push(['النتيجة','غير متاحة','—','غير متاح','يجب استكمال بيانات الفحص أولاً']);
+  clinical='لا يمكن تفسير هذا الفحص قبل استكمال بياناته المرجعية.';
  }
- const clinical=isCBC?(abnormal.length
-  ?'الانطباع التعليمي: توجد مؤشرات خارج المجال المرجعي في هذا المثال: '+abnormal.join('، ')+'. تُراجع المؤشرات مع بقية CBC واللطاخة الدموية والتاريخ المرضي، ولا يُستنتج تشخيص مرض محدد من هذه المحاكاة وحدها.'
-  :'الانطباع التعليمي: مؤشرات CBC المعروضة ضمن المجالات المرجعية التقريبية للعمر ('+age+' سنة) والجنس ('+c.sex+'). لا توجد إشارة مخبرية غير طبيعية ضمن القيم المحاكية الحالية، لكن ذلك لا ينفي وجود مرض ولا يغني عن التقييم السريري.')
-  :'الانطباع التعليمي: لم تُنشأ بعد قيمة رقمية موثقة لهذا الفحص في المحاكاة. يجب إضافة نتيجة ووحدة ومدى مرجعي خاص بالعمر والجنس قبل إظهار تفسير أو تشخيص تدريبي.';
- let p=document.createElement('div');p.className='lab3d-panel';p.id='lab3d-station-panel';
+ const abnormal=rows.some(r=>['مرتفع','منخفض','تحتاج مراجعة'].includes(String(r[4])));
+ if(isCBC&&abnormal)clinical='الانطباع التدريبي: يوجد مؤشر واحد أو أكثر يحتاج مراجعة في المثال المحاكى. راجع كل مؤشر مع العمر والجنس والمجالات المرجعية المحلية واللطاخة والسياق السريري؛ لا تستنتج تشخيصاً من هذه المحاكاة.';
+ const esc=v=>String(v??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+ const p=document.createElement('div');p.className='lab3d-panel';p.id='lab3d-station-panel';
  p.innerHTML=`<button class="close" onclick="this.parentElement.remove()">إغلاق ✕</button>
- <div class="eyebrow">SIMULATED LABORATORY REPORT</div><h3>الشيت النهائي للنتائج · ${lab3dState.test}</h3>
- <div class="result"><b>المريض:</b> ${c.name} · <b>العمر:</b> ${age} سنة (${band}) · <b>الجنس:</b> ${c.sex}<br>
- <b>رقم الملف:</b> ${c.mrn} · <b>رقم العينة:</b> ${c.sampleNo}<br><b>تاريخ الزيارة:</b> ${c.date} · <b>الطبيب:</b> ${c.physician}<br>
- <b>سبب الفحص/الشكوى:</b> ${c.complaint}<br><b>التاريخ المرضي:</b> ${c.history}<br><b>القسم:</b> ${c.dept} · <b>الفحص:</b> ${c.test}</div>
+ <div class="eyebrow">SIMULATED LABORATORY REPORT</div><h3>الشيت النهائي للنتائج · ${esc(lab3dState.test)}</h3>
+ <div class="result"><b>المريض:</b> ${esc(c.name)} · <b>العمر:</b> ${age} سنة (${band}) · <b>الجنس:</b> ${esc(sex)}<br>
+ <b>رقم الملف:</b> ${esc(c.mrn)} · <b>رقم العينة:</b> ${esc(c.sampleNo)}<br><b>تاريخ الزيارة:</b> ${esc(c.date)} · <b>الطبيب:</b> ${esc(c.physician)}<br>
+ <b>سبب الفحص:</b> ${esc(c.complaint)}<br><b>التاريخ المرضي:</b> ${esc(c.history)}<br><b>القسم:</b> ${esc(c.dept)} · <b>الفحص:</b> ${esc(c.test)}</div>
  <h3>نتائج الفحص</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">
- <thead><tr><th>المؤشر</th><th>النتيجة</th><th>الوحدة</th><th>المدى المرجعي</th><th>التقييم</th></tr></thead>
- <tbody>${rows.map(r=>`<tr>${r.map(v=>`<td style="padding:8px;border-bottom:1px solid #5a8790">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
- <div class="result"><b>الفئة المرجعية:</b> ${band} · ${c.sex}. المجالات تقريبية تعليمية، وقد تختلف باختلاف المختبر والطريقة والسكان المرجعيين.</div>
- <h3>الانطباع / التشخيص التعليمي</h3><p>${clinical}</p>
- <p><b>ضبط الجودة:</b> محاكاة تعليمية · <b>حالة العينة:</b> مقبولة تدريبياً · <b>المراجعة:</b> ضمن السيناريو.</p>
- <p style="color:#f3cd83"><b>ملاحظة: النتائج للتدريب فقط.</b> جميع بيانات المريض والنتائج افتراضية، ولا تستخدم للتشخيص أو العلاج أو لاتخاذ قرار طبي حقيقي.</p>
+ <thead><tr><th>المؤشر</th><th>النتيجة</th><th>الوحدة</th><th>المدى/المرجع</th><th>التقييم</th></tr></thead>
+ <tbody>${rows.map(r=>`<tr>${r.map(v=>`<td style="padding:8px;border-bottom:1px solid #5a8790">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="result"><b>الفئة العمرية:</b> ${band} · ${esc(sex)}<br><b>العينة:</b> ${esc(sample)}<br><b>مبدأ الفحص:</b> ${esc(principle)}<br><b>طريقة العمل:</b> ${esc(method)}<br><b>المرجع:</b> ${esc(reference)}</div>
+ <h3>الانطباع / التشخيص التعليمي</h3><p>${esc(clinical)}</p>
+ <p><b>ضبط الجودة:</b> محاكاة تعليمية · <b>حالة العينة:</b> مقبولة افتراضياً · <b>المراجعة:</b> ضمن السيناريو.</p>
+ <p style="color:#a18445"><b>ملاحظة: النتائج للتدريب فقط.</b> بيانات المريض والنتائج افتراضية، ولا تستخدم للتشخيص أو العلاج أو لاتخاذ قرار طبي حقيقي. المجالات المرجعية قد تختلف باختلاف العمر والجنس والطريقة والمختبر.</p>
  <button class="btn primary" onclick="printOnlyResult(this)">طباعة الشيت النهائي</button><button class="btn" onclick="lab3dStart()">إنشاء حالة تدريبية جديدة</button>`;
  vp.appendChild(p);
 }
