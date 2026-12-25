@@ -124,6 +124,17 @@ body.day .admin-side .side-note{color:#617f8c!important;border-color:#d6e9ed!imp
  .admin-menu-toggle{font-size:11px;padding:9px 10px!important}
 }
 body.day .admin-menu-toggle{background:#e7f8f6!important;color:#175268!important;border-color:#9edbd3!important}
+
+/* Final mobile nav: normal document flow, collapsed until requested */
+@media(max-width:900px){
+ .admin-shell{display:block!important}
+ .admin-side{position:relative!important;top:auto!important;z-index:2!important;max-height:none!important;overflow:visible!important;margin:0 0 14px!important;border-radius:16px!important;box-shadow:none!important}
+ .admin-side-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+ .admin-menu-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:3!important}
+ .admin-side nav{display:none!important;grid-template-columns:1fr!important}
+ .admin-side.menu-open nav{display:grid!important}
+ .admin-main{grid-column:auto!important;grid-row:auto!important}
+}
 </style></head>
 <body><div class="wrap">
 <main id="login" class="card login">
