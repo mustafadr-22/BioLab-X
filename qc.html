@@ -225,7 +225,7 @@ function calculateEQA(){
  if(![$('eqaResult').value,$('eqaTarget').value,$('eqaSdpa').value].every(x=>x.trim()!=='')||![v,t,s].every(Number.isFinite)||s<=0){
   $('eqaStatus').className='status bad';$('eqaStatus').textContent='أدخل نتيجة المختبر والهدف وSDPA كأرقام صحيحة، مع SDPA أكبر من صفر. يمكن أن تكون القيمة المستهدفة صفراً؛ عندها لا يُحسب الانحياز النسبي.';return null;
  }
- const diff=v-t,z=diff/s,bias=(diff/Math.abs(t))*100,grade=eqaGrade(z);
+ const diff=v-t,z=diff/s,bias=t===0?null:(diff/Math.abs(t))*100,grade=eqaGrade(z);
  $('eqaDiff').textContent=fmt(diff)+' '+$('eqaUnit').value;$('eqaBias').textContent=t===0?'غير متاح عند هدف صفري':fmt(bias)+'%';$('eqaZ').textContent=fmt(z);$('eqaGrade').textContent=grade;
  $('eqaStatus').className='status '+(Math.abs(z)<=2?'ok':Math.abs(z)<=3?'warn':'bad');
  $('eqaStatus').textContent='Z-score = (نتيجة المختبر − القيمة المسندة) ÷ SDPA = '+fmt(z)+'. '+grade+'. راجع قواعد البرنامج قبل اعتماد الحكم النهائي.';
