@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a2b"><title>التحقق من الشهادات | BioLab X</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px;background:radial-gradient(circle at 10% 0%,#17445a 0,#0a1c2c 44%,#071522 100%);color:#eaf5fb;font-family:Arial,sans-serif;display:grid;place-items:center}.card{width:min(100%,620px);padding:28px;border:1px solid #28536a;border-radius:22px;background:linear-gradient(145deg,#12344a,#0d2639);box-shadow:0 16px 42px #0003}h1{color:#5de0d0;margin-top:0}p{line-height:1.9;color:#c2d8e2}label{display:block;margin:14px 0 7px}input{width:100%;padding:13px;border:1px solid #426b80;border-radius:12px;background:#071a2b;color:white;font-size:16px}button{padding:13px 18px;border:0;border-radius:12px;background:linear-gradient(110deg,#18b99d,#159dc5);color:#032b34;font-weight:bold;font-size:15px;cursor:pointer;margin-top:16px;width:100%}#result{margin-top:18px;padding:16px;border-radius:14px;line-height:1.9;white-space:pre-wrap}.valid{background:#123e36;border:1px solid #28a88b}.invalid{background:#492b32;border:1px solid #b65a66}.muted{color:#9eb9c8;font-size:13px}a{color:#67e5d6}
+</style></head>
+<body><main class="card">
+<div style="font-size:13px;letter-spacing:2px;color:#8cded4">BIOLAB X ACADEMY</div>
+<h1>التحقق من الشهادات</h1>
+<p>أدخل رقم الشهادة ورمز التحقق للتأكد من أنها صادرة ومسجلة في قاعدة بيانات BioLab X ولم يتم إلغاؤها.</p>
+<form id="verifyForm">
+<label for="number">رقم الشهادة</label><input id="number" required maxlength="80" autocomplete="off" placeholder="BLX-YYYYMMDD-XXXXXX">
+<label for="code">رمز التحقق</label><input id="code" required maxlength="36" autocomplete="off" placeholder="UUID">
+<button type="submit">تحقق من الشهادة</button>
+</form><div id="result" aria-live="polite" hidden></div>
+<p class="muted">التحقق يثبت وجود سجل الشهادة وحالتها في قاعدة البيانات فقط، ولا يمثل اعتماداً مهنياً أو ترخيصاً رسمياً.</p>
+<p><a href="./">العودة إلى BioLab X</a></p>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const supabase=createClient('https://mpskscimtfjvlvbfasab.supabase.co','sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh');
+const $=s=>document.querySelector(s),params=new URLSearchParams(location.search);
+$('#number').value=params.get('number')||'';$('#code').value=params.get('code')||'';
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function verify(){const number=$('#number').value.trim(),code=$('#code').value.trim(),box=$('#result');box.hidden=false;box.className='';box.textContent='جارٍ التحقق...';
+if(!number||!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(code)){box.className='invalid';box.textContent='تأكد من إدخال رقم الشهادة ورمز تحقق UUID صحيح.';return}
+try{const {data,error}=await supabase.rpc('verify_learning_certificate',{p_certificate_number:number,p_verification_code:code});if(error)throw error;const row=Array.isArray(data)?data[0]:null;if(!row?.is_valid){box.className='invalid';box.textContent='لم يتم العثور على شهادة مطابقة. تحقق من الرقم والرمز أو تواصل مع إدارة BioLab X.';return}
+box.className='valid';box.innerHTML='<b>✓ شهادة صحيحة ومسجلة</b><br>اسم المتعلم: '+esc(row.learner_name)+'<br>الدورة: '+esc(row.course_title)+'<br>الدرجة: '+esc(row.score)+'%<br>تاريخ الإصدار: '+new Date(row.issued_at).toLocaleDateString('ar-IQ');
+}catch(e){box.className='invalid';box.textContent='تعذر إتمام التحقق حالياً. حاول مرة أخرى لاحقاً.';console.error(e)}}
+$('#verifyForm').addEventListener('submit',e=>{e.preventDefault();verify()});if(params.get('number')&&params.get('code'))verify();
+</script></body></html>
