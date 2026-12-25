@@ -3202,44 +3202,35 @@ window.startTestSim=function(i){
 })();
 
 </script>
+<script>
+/* BioLab X catalogue recovery: run inside body after all catalogue definitions. */
+(function(){
+ function recover(){
+  try{
+   if(typeof tests==='undefined'||typeof depts==='undefined') return;
+   const cardMarkup=depts.map((d,i)=>{
+    const n=tests.filter(t=>String(t[2]||'').trim()===String(d[1]||'').trim()).length;
+    return '<button type="button" class="card dept" data-blx-recover-dept="'+i+'" style="width:100%;text-align:right;cursor:pointer"><span class="symbol">'+d[0]+'</span><h3>'+d[1]+'</h3><p>'+d[2]+'</p><span class="count">'+n+' تحليلاً متاحاً ←</span></button>';
+   }).join('');
+   const homeGrid=document.getElementById('deptgrid');
+   const libGrid=document.getElementById('libraryDeptGrid');
+   [homeGrid,libGrid].forEach(g=>{if(g){g.innerHTML=cardMarkup;g.querySelectorAll('[data-blx-recover-dept]').forEach(b=>b.addEventListener('click',()=>{const d=depts[Number(b.dataset.blxRecoverDept)];if(d&&typeof window.filterDept==='function')window.filterDept(d[1]);}));}});
+   const featured=document.getElementById('featured');
+   if(featured && typeof testCard==='function') featured.innerHTML=tests.slice(0,6).map((t,i)=>testCard(t,i)).join('');
+   const all=document.getElementById('alltests');
+   if(all && typeof testCard==='function') all.innerHTML=tests.map((t,i)=>testCard(t,i)).join('');
+   const count=document.getElementById('testcount');if(count)count.textContent=String(tests.length);
+   const virtual=document.getElementById('virtualcount');if(virtual)virtual.textContent=String(tests.length);
+   console.info('BioLab catalogue recovered', {tests:tests.length,homeDepartments:homeGrid?.children.length,libraryDepartments:libGrid?.children.length,featured:featured?.children.length});
+  }catch(e){console.error('BioLab catalogue recovery error',e);}
+ }
+ recover();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',recover,{once:true});
+ window.addEventListener('load',recover,{once:true});
+})();
+</script>
 </body></html>
 
 
-<script>
-/* BioLab X catalogue recovery: render after every enhancement script has loaded. */
-(function(){
-  function renderCatalogueSafely(){
-    try {
-      if (typeof depts !== 'undefined' && typeof tests !== 'undefined') {
-        const markup = depts.map((d,i) => {
-          const n = tests.filter(t => String(t[2]||'').trim() === String(d[1]||'').trim()).length;
-          return '<button type="button" class="card dept" data-recovery-dept="'+i+'" style="width:100%;text-align:right;cursor:pointer"><span class="symbol">'+d[0]+'</span><h3>'+d[1]+'</h3><p>'+d[2]+'</p><span class="count">'+n+' تحليلاً متاحاً ←</span></button>';
-        }).join('');
-        ['deptgrid','libraryDeptGrid'].forEach(id => {
-          const grid=document.getElementById(id);
-          if(grid && !grid.children.length){
-            grid.innerHTML=markup;
-            grid.querySelectorAll('[data-recovery-dept]').forEach(btn=>btn.addEventListener('click',()=>{
-              const d=depts[Number(btn.dataset.recoveryDept)];
-              if(d && typeof window.filterDept==='function') window.filterDept(d[1]);
-            }));
-          }
-        });
-        const featured=document.getElementById('featured');
-        if(featured && !featured.children.length && typeof testCard==='function')
-          featured.innerHTML=tests.slice(0,6).map((t,i)=>testCard(t,i)).join('');
-        const all=document.getElementById('alltests');
-        if(all && !all.children.length && typeof testCard==='function')
-          all.innerHTML=tests.map((t,i)=>testCard(t,i)).join('');
-        const count=document.getElementById('testcount'); if(count) count.textContent=tests.length;
-        const virtual=document.getElementById('virtualcount'); if(virtual) virtual.textContent=tests.length;
-      }
-    } catch(e) { console.error('BioLab catalogue recovery failed:',e); }
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderCatalogueSafely,{once:true});
-  else renderCatalogueSafely();
-  window.addEventListener('load',renderCatalogueSafely,{once:true});
-  setTimeout(renderCatalogueSafely,700);
-})();
-</script>
+
 
