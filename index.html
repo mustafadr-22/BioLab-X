@@ -2458,7 +2458,7 @@ const lab3dRealModels={
  balance:{title:'ميزان تحليلي · 3D',url:'https://vinish-models.pages.dev/science-lab/analytical-balance.glb'},
  fridge:{title:'ثلاجة مختبر · 3D',url:'https://vinish-models.pages.dev/science-lab/lab-fridge.glb'},
  rack:{title:'حامل أنابيب العينات · 3D',url:'https://vinish-models.pages.dev/science-lab/test-tube-rack.glb'},
- shower:{title:'دش وغسالة عيون طارئة · 3D',url:'https://vinish-models.pages.dev/science-lab/eyewash-safety-shower.glb'}
+ shower:{title:'دش وغسالة عيون طارئة · 3D',url:'https://vinish-models.pages.dev/science-lab/eyewash-station.glb'}
 };
 function lab3dSelectRealModel(key){const item=lab3dRealModels[key];if(!item)return;const viewer=document.getElementById('lab3d-real-model');viewer.src=item.url;document.getElementById('lab3d-real-model-title').textContent=item.title;}
 function lab3dOpenRealModels(key){const dialog=document.getElementById('lab3d-real-model-dialog');if(!dialog)return;dialog.classList.add('open');const select=document.getElementById('lab3d-real-model-select');const chosen=key||'microscope';select.value=chosen;lab3dSelectRealModel(chosen);}
