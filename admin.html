@@ -41,6 +41,71 @@ body.day input{background:#fff;color:#17364a;border-color:#bfdce4}
 body.day .dashboard-note{background:#f1fbfc;color:#34586a;border-color:#c4e2e7}
 body.day .pill{background:#dff7f0;color:#08796f;border-color:#b8e6d9}
 @media(max-width:650px){.top>div:first-child:after{font-size:8px;letter-spacing:1.2px}.stat:before{height:2px}}
+
+/* BioLab X Admin — modern responsive dashboard refresh */
+:root{--admin-accent:#25c8b1;--admin-line:rgba(126,205,218,.18)}
+body{padding:clamp(10px,2.2vw,28px);background:#071725;color:#eaf5fb}
+body:before{opacity:.07;background-size:30px 30px}
+.wrap{max-width:1500px}
+#dashboard{display:block}
+#dashboard.hidden{display:none!important}
+.top{position:relative;align-items:center;padding:clamp(18px,2.5vw,30px);gap:18px;border-radius:24px;background:linear-gradient(115deg,#102f46 0%,#0c263b 58%,#123d4d 100%);box-shadow:0 20px 55px #020d1866}
+.top h1{font-size:clamp(25px,3vw,38px);margin:0 0 7px}
+.top .muted{font-size:14px;line-height:1.8}
+.top>div:last-child{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top button,button{margin:0;min-height:42px;padding:10px 15px;border-radius:12px;font-size:13px;box-shadow:none}
+button:hover{transform:translateY(-1px)}
+.secondary{border:1px solid #32647a}
+.dashboard-note{border-radius:14px;padding:13px 16px;line-height:1.8}
+.nav{position:sticky;top:8px;z-index:20;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:9px;margin:14px 0 20px;border:1px solid var(--admin-line);border-radius:16px;background:rgba(5,22,35,.92);backdrop-filter:blur(14px);scrollbar-width:thin}
+.nav a{flex:0 0 auto;white-space:nowrap;padding:10px 14px;border-radius:11px;font-size:13px}
+#overview{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0 24px}
+.stat{min-width:0;min-height:112px;padding:18px;border-radius:17px;background:linear-gradient(145deg,#123d53,#0b2b40);border-color:#2a6076}
+.stat .num{font-size:clamp(25px,2.5vw,34px);margin-top:12px;line-height:1.15}
+.stat small{display:block;line-height:1.6;margin-top:7px}
+section.card{margin:18px 0;padding:clamp(16px,2vw,24px);border-radius:19px;scroll-margin-top:92px}
+section.card h2{margin:0 0 8px;font-size:19px}
+section.card h3{font-size:15px}
+.section-head{margin-bottom:12px}
+.section-head p,.muted{line-height:1.8}
+.scroll{border:1px solid var(--admin-line);background:#071e30}
+table{min-width:720px;font-size:13px}
+th,td{padding:13px 14px;line-height:1.7}
+th{position:sticky;top:0;z-index:1}
+#reports .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pill{white-space:nowrap}
+input{border-radius:12px;min-height:44px}
+#login{max-width:480px;padding:clamp(22px,4vw,36px);border-radius:24px}
+#login button{margin:7px 5px 0 0}
+body.day .nav{background:rgba(245,252,253,.94);border-color:#c8e3e8}
+body.day .scroll{background:#fff;border-color:#d7e8ec}
+@media(max-width:900px){
+ #overview{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ body{padding:10px}
+ .top{display:flex;flex-direction:column;align-items:stretch;padding:18px 16px;border-radius:19px}
+ .top>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+ .top button{width:100%;min-width:0;padding:10px 8px;font-size:12px}
+ .top>div:first-child:after{font-size:8px;letter-spacing:1px}
+ .nav{top:4px;margin:10px -2px 16px;padding:7px;gap:6px;border-radius:13px}
+ .nav a{font-size:12px;padding:9px 11px}
+ #overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 18px}
+ .stat{padding:14px;min-height:100px;border-radius:15px;font-size:13px;line-height:1.6}
+ .stat .num{font-size:26px;margin-top:8px}
+ section.card{margin:13px 0;padding:15px;border-radius:16px}
+ section.card h2{font-size:17px}
+ .section-head{align-items:flex-start}
+ .section-head input{max-width:100%!important;width:100%}
+ #reports .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scroll{margin-top:10px}
+ th,td{padding:11px 12px;font-size:12px}
+}
+@media(max-width:360px){
+ #overview{grid-template-columns:1fr 1fr}
+ .stat{padding:11px;font-size:12px}
+ .top button{font-size:11px}
+}
 </style></head>
 <body><div class="wrap">
 <main id="login" class="card login">
