@@ -2184,29 +2184,60 @@ function lab3dShowReport(){let old=document.getElementById('lab3d-station-panel'
  function draw(){let w=canvas.clientWidth||800,h=canvas.clientHeight||500,dpr=Math.min(devicePixelRatio||1,2);let cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}gl.viewport(0,0,canvas.width,canvas.height);gl.enable(gl.DEPTH_TEST);gl.clearColor(.025,.075,.12,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);proj=persp((Math.PI/3)/zoom,canvas.width/canvas.height,.1,100);let bob=walking?Math.sin(performance.now()*.012)*.035:0;let eye=[player.x,player.y+bob,player.z];let center=[player.x+Math.sin(yaw),player.y-.08,player.z-Math.cos(yaw)];view=look(eye,center,[0,1,0]);
  // floor, rear wall, ceiling beams and windows
  box(0,-.18,0,5,.18,4,[.24,.39,.44]);box(0,2.65,-3.7,5,2.8,.12,[.65,.76,.78]);box(-2.7,2.1,-3.53,1.45,1.0,.035,[.24,.62,.76]);box(-2.7,2.1,-3.48,1.28,.84,.025,[.56,.82,.86]);box(0,2.9,-3.55,1.5,.22,.08,[.07,.27,.35]);
- // benches and storage
- box(-2,0.75,-1.4,1.8,.12,.65,[.68,.78,.79]);box(-2,.36,-1.4,1.65,.38,.55,[.3,.43,.48]);box(2,.75,-1.4,1.8,.12,.65,[.7,.8,.81]);box(2,.36,-1.4,1.65,.38,.55,[.3,.43,.48]);
- // analyzer: base, top, display, sample slot
- box(1.8,1.35,-1.35,.62,.55,.48,[.79,.86,.86]);box(1.8,1.52,-.84,.38,.2,.025,[.035,.16,.21]);box(1.8,1.03,-.83,.35,.09,.04,[.16,.28,.31]);box(1.8,1.6,-1.35,.55,.06,.43,[.9,.94,.92]);
- // centrifuge and tubes
- box(-2,1.13,-1.35,.42,.34,.42,[.65,.75,.77]);box(-2,1.33,-1.35,.34,.08,.34,[.22,.36,.4]);for(let i=0;i<5;i++)box(-3.05+i*.18,1.02,-1.1,.045,.28,.045,[.55,.15,.18]);
- // microscope
- box(-2.85,1.0,-1.55,.3,.07,.28,[.18,.25,.29]);box(-2.75,1.28,-1.55,.09,.3,.09,[.16,.25,.3]);box(-2.58,1.42,-1.55,.23,.07,.08,[.18,.27,.32]);box(-2.42,1.53,-1.55,.06,.13,.06,[.1,.18,.22]);
- // patient bed and simplified patient mannequin
- box(0,.55,1.25,1.25,.12,.65,[.73,.83,.85]);box(0,.92,1.25,.32,.35,.32,[.76,.58,.45]);box(0,.62,1.25,.4,.3,.72,[.18,.48,.62]);box(-.38,.62,1.25,.16,.25,.62,[.78,.62,.5]);box(.38,.62,1.25,.16,.25,.62,[.78,.62,.5]);
- // chair, reagent cabinet and biosafety cabinet
- box(3.9,.9,-2.6,.55,.9,.45,[.72,.8,.81]);for(let i=0;i<3;i++)box(3.9,.45+i*.38,-2.12,.42,.035,.035,[.16,.48,.53]);box(-4,.95,-2.5,.6,.95,.42,[.58,.72,.76]);box(-4,1.15,-2.05,.48,.55,.035,[.18,.47,.58]);
- // overhead lighting and central sample trolley
- box(0,2.48,-.5,1.5,.035,.18,[.85,.94,.92]);box(.85,.48,.15,.38,.42,.3,[.38,.55,.59]);box(.85,.72,.15,.42,.06,.34,[.72,.83,.83]);
- // Department-specific bench instruments change with the selected test.
+ // Benches remain shared; instruments below are selected for the active test.
+ box(-2,0.75,-1.4,1.8,.12,.65,[.68,.78,.79]);box(-2,.36,-1.4,1.65,.38,.55,[.3,.43,.48]);box(2,0.75,-1.4,1.8,.12,.65,[.7,.8,.81]);box(2,.36,-1.4,1.65,.38,.55,[.3,.43,.48]);
  const dep=window.__blx3dDept||'Hematology', test=window.__blx3dTest||'CBC';
- if(dep==='Molecular Biology / PCR'||dep==='Genetics'){box(2.9,1.18,-1.25,.48,.38,.38,[.22,.34,.46]);box(2.9,1.55,-1.25,.35,.08,.28,[.12,.75,.68]);for(let i=0;i<6;i++)box(2.55+i*.12,1.02,-.75,.035,.18,.035,[.78,.68,.28]);}
- else if(dep==='Microbiology'||dep==='Parasitology'){box(2.9,1.1,-1.25,.48,.35,.4,[.35,.52,.57]);box(2.9,1.48,-1.25,.4,.06,.32,[.68,.78,.76]);for(let i=0;i<4;i++)box(2.55+i*.22,1.02,-.7,.08,.16,.08,[.55,.35,.25]);}
- else if(dep==='Histopathology'){box(2.9,1.1,-1.25,.48,.35,.4,[.58,.63,.75]);box(2.9,1.5,-1.25,.42,.08,.32,[.78,.78,.84]);}
- else if(dep==='Blood Bank'){for(let i=0;i<4;i++)box(2.5+i*.22,1.08,-.85,.07,.24,.07,[.72,.18,.26]);box(3.05,1.45,-1.25,.5,.28,.38,[.65,.76,.79]);}
- else if(dep==='Urinalysis & Stool'){box(2.9,1.1,-1.25,.5,.34,.4,[.65,.77,.72]);box(2.9,1.47,-1.25,.4,.08,.3,[.14,.48,.34]);}
- else if(dep==='Hormones & Immunoassay'||dep==='Clinical Chemistry'||dep==='Toxicology'||dep==='Tumor Markers'){box(2.9,1.25,-1.25,.58,.48,.45,[.72,.83,.84]);box(2.9,1.57,-.78,.35,.13,.025,[.06,.2,.26]);}
- else if(dep==='Coagulation'){box(2.9,1.15,-1.25,.5,.35,.4,[.72,.79,.85]);for(let i=0;i<5;i++)box(2.55+i*.16,1.0,-.75,.05,.2,.05,[.22,.55,.76]);}
+ const tube=(x,z,color)=>{box(x,1.02,z,.055,.25,.055,color);box(x,1.16,z,.07,.035,.07,[.82,.88,.89]);};
+ const rack=(x,z,color,n=5)=>{box(x,0.88,z,.72,.07,.22,[.27,.39,.43]);for(let i=0;i<n;i++)tube(x-.28+i*.14,z,color);};
+ // Hematology: CBC cell counter, EDTA rack and smear-review microscope.
+ if(dep==='Hematology'){
+   box(1.8,1.28,-1.35,.78,.52,.58,[.79,.86,.88]);box(1.8,1.57,-1.05,.43,.22,.035,[.025,.16,.22]);box(1.8,1.0,-.99,.42,.09,.05,[.18,.3,.34]);box(1.8,1.64,-1.35,.58,.07,.48,[.91,.95,.95]);rack(-2,-1.05,[.48,.12,.18],5);
+   box(-2.85,1.0,-1.55,.3,.07,.28,[.18,.25,.29]);box(-2.75,1.28,-1.55,.09,.3,.09,[.16,.25,.3]);box(-2.58,1.42,-1.55,.23,.07,.08,[.18,.27,.32]);box(-2.42,1.53,-1.55,.06,.13,.06,[.1,.18,.22]);
+ }
+ // Clinical chemistry: photometric chemistry analyzer, serum rack and cuvettes.
+ else if(dep==='Clinical Chemistry'||dep==='Toxicology'||dep==='Tumor Markers'){
+   box(1.75,1.3,-1.35,.82,.56,.62,[.77,.85,.87]);box(1.75,1.58,-1.02,.46,.2,.035,[.025,.16,.22]);box(1.75,1.02,-.99,.48,.09,.05,[.18,.3,.34]);for(let i=0;i<6;i++)box(1.35+i*.15,1.0,-.72,.07,.19,.07,[.46,.68,.76]);rack(-2,-1.05,[.78,.48,.12],5);
+   if(/HbA1c|glycated|الهيموغلوبين السكري/i.test(test)){box(2.9,1.25,-1.25,.34,.42,.32,[.3,.43,.56]);box(2.9,1.5,-.9,.12,.18,.12,[.74,.82,.88]);}
+ }
+ // Hormones and immunology: automated immunoassay platform and reagent carousel.
+ else if(dep==='Hormones & Immunoassay'||dep==='Immunology'){
+   box(1.8,1.3,-1.35,.88,.58,.62,[.72,.82,.86]);box(1.8,1.6,-1.02,.48,.2,.035,[.025,.16,.22]);box(1.8,1.0,-.98,.5,.1,.05,[.16,.32,.39]);for(let i=0;i<8;i++){let a=i*Math.PI/4;box(2.75+Math.cos(a)*.22,1.02,-1.3+Math.sin(a)*.22,.07,.2,.07,[.2,.62,.67]);}box(-2,.98,-1.2,.55,.12,.42,[.28,.42,.5]);for(let i=0;i<6;i++)box(-2.22+(i%3)*.2,1.1,-1.32+Math.floor(i/3)*.2,.09,.12,.09,[.78,.57,.2]);
+ }
+ // Molecular/PCR: clean workstation, extraction microcentrifuge and thermal cycler.
+ else if(dep==='Molecular Biology / PCR'||dep==='Genetics'){
+   box(-2,1.35,-1.35,1.15,.72,.62,[.62,.77,.82]);box(-2,1.68,-1.02,.92,.08,.04,[.2,.56,.64]);box(-2,1.15,-1.02,.82,.38,.035,[.12,.25,.32]);box(1.8,1.25,-1.35,.72,.48,.58,[.25,.38,.5]);box(1.8,1.52,-1.02,.42,.12,.035,[.04,.16,.22]);for(let i=0;i<8;i++)box(1.4+(i%4)*.22,1.0,-.72+Math.floor(i/4)*.18,.055,.17,.055,[.78,.68,.28]);box(-.1,1.0,-1.15,.18,.38,.18,[.18,.42,.48]);box(-.1,1.22,-1.15,.08,.08,.08,[.12,.72,.66]);
+ }
+ // Microbiology: biosafety cabinet, incubator, culture plates and microscope.
+ else if(dep==='Microbiology'){
+   box(-2,1.3,-1.35,1.18,.7,.62,[.63,.77,.81]);box(-2,1.48,-1.02,.9,.28,.035,[.08,.23,.3]);box(1.8,1.3,-1.35,.72,.62,.58,[.48,.62,.68]);box(1.8,1.55,-1.02,.4,.18,.035,[.04,.17,.21]);for(let i=0;i<4;i++){box(1.35+(i%2)*.35,1.0,-.72+Math.floor(i/2)*.22,.16,.035,.16,[.82,.7,.45]);box(1.35+(i%2)*.35,1.025,-.72+Math.floor(i/2)*.22,.12,.012,.12,[.78,.45,.34]);}box(-2.85,1.0,-1.55,.3,.07,.28,[.18,.25,.29]);box(-2.75,1.28,-1.55,.09,.3,.09,[.16,.25,.3]);box(-2.58,1.42,-1.55,.23,.07,.08,[.18,.27,.32]);box(-2.42,1.53,-1.55,.06,.13,.06,[.1,.18,.22]);
+ }
+ // Urinalysis: strip reader, centrifuge, urine cups and sediment microscope.
+ else if(dep==='Urinalysis & Stool'){
+   box(1.8,1.18,-1.35,.72,.4,.5,[.66,.79,.74]);box(1.8,1.42,-1.02,.42,.14,.035,[.06,.2,.18]);box(1.8,1.0,-.98,.4,.08,.05,[.14,.4,.31]);for(let i=0;i<4;i++){box(1.15+i*.2,1.0,-.72,.11,.2,.11,[.83,.76,.48]);box(1.15+i*.2,1.12,-.72,.12,.035,.12,[.91,.88,.68]);}box(-2,1.12,-1.35,.42,.34,.42,[.65,.75,.77]);box(-2,1.32,-1.35,.34,.08,.34,[.22,.36,.4]);box(-2.85,1.0,-1.55,.3,.07,.28,[.18,.25,.29]);box(-2.75,1.28,-1.55,.09,.3,.09,[.16,.25,.3]);box(-2.58,1.42,-1.55,.23,.07,.08,[.18,.27,.32]);box(-2.42,1.53,-1.55,.06,.13,.06,[.1,.18,.22]);
+ }
+ // Coagulation: optical/mechanical coagulation analyzer and citrate tubes.
+ else if(dep==='Coagulation'){
+   box(1.8,1.28,-1.35,.78,.52,.58,[.72,.79,.85]);box(1.8,1.55,-1.02,.42,.18,.035,[.035,.16,.22]);for(let i=0;i<6;i++)box(1.35+i*.15,1.0,-.72,.055,.22,.055,[.2,.55,.78]);rack(-2,-1.05,[.2,.55,.78],5);
+ }
+ // Blood bank: blood refrigerator, gel-card station and blood bags.
+ else if(dep==='Blood Bank'){
+   box(1.8,1.3,-1.35,.68,.82,.56,[.7,.8,.84]);box(1.8,1.3,-1.02,.48,.62,.035,[.15,.32,.4]);for(let i=0;i<3;i++)box(1.55+i*.22,1.2,-.98,.12,.32,.035,[.72,.18,.26]);box(-2,1.15,-1.35,.5,.36,.45,[.66,.77,.81]);for(let i=0;i<4;i++)box(-2.35+i*.23,1.05,-.82,.07,.25,.06,[.72,.18,.26]);
+ }
+ // Histopathology: tissue processor, embedding station and microtome.
+ else if(dep==='Histopathology'){
+   box(-2,1.25,-1.35,.78,.56,.62,[.6,.67,.78]);box(-2,1.55,-1.02,.42,.16,.035,[.12,.2,.32]);for(let i=0;i<4;i++)box(-2.28+i*.18,1.0,-.72,.1,.2,.1,[.75,.67,.48]);box(1.8,1.15,-1.35,.56,.38,.48,[.72,.78,.84]);box(1.8,1.42,-1.02,.34,.13,.035,[.13,.22,.34]);box(1.8,1.0,-.98,.5,.07,.06,[.36,.45,.54]);box(-.2,1.0,-1.3,.28,.5,.28,[.28,.38,.48]);box(-.2,1.28,-1.3,.38,.06,.38,[.82,.82,.76]);
+ }
+ // Parasitology/body fluids: concentration centrifuge, sample vessels and microscope.
+ else if(dep==='Parasitology'||dep==='Body Fluids'){
+   box(-2,1.12,-1.35,.48,.36,.46,[.65,.75,.77]);box(-2,1.34,-1.35,.36,.08,.36,[.22,.36,.4]);for(let i=0;i<4;i++)box(1.35+i*.22,1.0,-.85,.09,.24,.09,[.7,.62,.38]);box(-2.85,1.0,-1.55,.3,.07,.28,[.18,.25,.29]);box(-2.75,1.28,-1.55,.09,.3,.09,[.16,.25,.3]);box(-2.58,1.42,-1.55,.23,.07,.08,[.18,.27,.32]);box(-2.42,1.53,-1.55,.06,.13,.06,[.1,.18,.22]);
+ }
+ // POCT: compact point-of-care meter and disposable test cartridges.
+ else if(dep==='POCT'){
+   box(1.8,1.05,-1.35,.42,.34,.28,[.22,.42,.54]);box(1.8,1.28,-1.18,.26,.12,.025,[.04,.18,.24]);for(let i=0;i<4;i++)box(1.25+i*.2,1.0,-.75,.07,.18,.07,[.75,.82,.84]);
+ }
+ // Shared biosafety/reagent storage and lighting; no default CBC analyzer is shown here.
+ box(3.9,.9,-2.6,.55,.9,.45,[.72,.8,.81]);for(let i=0;i<3;i++)box(3.9,.45+i*.38,-2.12,.42,.035,.035,[.16,.48,.53]);box(-4,.95,-2.5,.6,.95,.42,[.58,.72,.76]);box(-4,1.15,-2.05,.48,.55,.035,[.18,.47,.58]);
+ box(0,2.48,-.5,1.5,.035,.18,[.85,.94,.92]);box(.85,.48,.15,.38,.42,.3,[.38,.55,.59]);box(.85,.72,.15,.42,.06,.34,[.72,.83,.83]);
 
  }
  const vp=document.getElementById('lab3d-viewport');let drag=false,lastX=0;vp.addEventListener('pointerdown',e=>{if(e.target.closest('button,.lab3d-panel'))return;drag=true;lastX=e.clientX;vp.setPointerCapture(e.pointerId)});vp.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-lastX)*.008;lastX=e.clientX;draw()});vp.addEventListener('pointerup',()=>drag=false);vp.addEventListener('pointercancel',()=>drag=false);
