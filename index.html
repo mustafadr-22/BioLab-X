@@ -2497,7 +2497,27 @@ function lab3dShowReport(){let old=document.getElementById('lab3d-station-panel'
  const canvas=document.getElementById('lab3d-webgl'); if(!canvas)return;
  const gl=canvas.getContext('webgl',{antialias:true,alpha:false}); if(!gl){canvas.style.display='none';const note=document.createElement('div');note.className='result';note.textContent='متصفحك لا يدعم WebGL؛ جرّب Chrome أو فعّل تسريع الرسوميات.';document.getElementById('lab3d-viewport').appendChild(note);return;}
  const vs=`attribute vec3 p; attribute vec3 c; attribute vec3 n; uniform mat4 mvp; uniform mat4 model; varying vec3 color; varying vec3 normal; varying vec3 worldPos; void main(){vec4 wp=model*vec4(p,1.0);gl_Position=mvp*vec4(p,1.0);color=c;normal=normalize(mat3(model)*n);worldPos=wp.xyz;}`;
- const fs=`precision mediump float; varying vec3 color; varying vec3 normal; varying vec3 worldPos; void main(){vec3 N=normalize(normal);vec3 L=normalize(vec3(-0.38,0.82,0.44));vec3 V=normalize(vec3(0.0,1.2,5.0)-worldPos);float diffuse=max(dot(N,L),0.0);float hemi=0.5+0.5*max(N.y,0.0);float spec=pow(max(dot(reflect(-L,N),V),0.0),26.0)*0.18;float fill=0.10+0.18*hemi;vec3 lit=color*(fill+0.72*diffuse)+vec3(spec);gl_FragColor=vec4(lit,1.0);}`;
+ const fs=`precision mediump float;
+ varying vec3 color; varying vec3 normal; varying vec3 worldPos;
+ float hash(vec3 p){p=fract(p*.3183099+vec3(.1,.17,.13));p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+ float noise3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+ void main(){
+  vec3 N=normalize(normal); vec3 V=normalize(vec3(0.0,1.6,5.8)-worldPos);
+  vec3 base=color; float grain=noise3(worldPos*vec3(38.0,95.0,38.0));
+  if(N.y>.82 && worldPos.y<.12){vec2 tile=abs(fract(worldPos.xz*1.33)-.5);float seam=1.0-smoothstep(.006,.022,min(tile.x,tile.y));base*=.91+.09*grain;base=mix(base,base*.55,seam*.7);}
+  else if(abs(N.y)<.25){float wallGrain=noise3(worldPos*vec3(95.0,42.0,95.0));base*=.975+.035*wallGrain;}
+  else {base*=.985+.025*grain;}
+  vec3 L0=normalize(vec3(-.38,.82,.44));float key=max(dot(N,L0),0.0);
+  vec3 L1=normalize(vec3(-2.8,3.8,1.4)-worldPos);vec3 L2=normalize(vec3(2.7,3.8,-1.7)-worldPos);
+  float d1=max(dot(N,L1),0.0)*.42/(1.0+.10*dot(worldPos-vec3(-2.8,3.8,1.4),worldPos-vec3(-2.8,3.8,1.4)));
+  float d2=max(dot(N,L2),0.0)*.42/(1.0+.10*dot(worldPos-vec3(2.7,3.8,-1.7),worldPos-vec3(2.7,3.8,-1.7)));
+  float hemi=.22+.25*max(N.y,0.0);float roughSpec=pow(max(dot(reflect(-L0,N),V),0.0),38.0)*.22;
+  float broadSpec=pow(max(dot(reflect(-L1,N),V),0.0),12.0)*.08;
+  vec3 lit=base*(hemi+.48*key+d1+d2)+vec3(roughSpec+broadSpec);
+  float dist=length(worldPos-vec3(0.0,1.5,5.8));float fog=smoothstep(8.0,17.0,dist);
+  lit=mix(lit,vec3(.055,.105,.13),fog*.34);
+  gl_FragColor=vec4(lit,1.0);
+ }`;
  function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(sh);return sh;}
  let pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,vs));gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
  const verts=[-1,-1,-1, 1,-1,-1, 1,1,-1, -1,1,-1, -1,-1,1, 1,-1,1, 1,1,1, -1,1,1];
