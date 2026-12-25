@@ -76,6 +76,32 @@ body.day .dashboard-intro{background:linear-gradient(105deg,#fff,#edf8fa);border
 body.day .admin-main section.card{background:#fff;border-color:#c9e0e8;border-top-color:#22a99c}
 @media(max-width:1100px){.admin-side{grid-template-columns:1fr;gap:12px}.admin-side nav{gap:6px}#overview{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){body{padding:10px}.admin-side{padding:12px}.admin-side nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.admin-side a{white-space:normal;text-align:center;justify-content:center;padding:10px 7px}#overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#overview .stat{min-height:100px;padding:14px}.admin-main>.top{padding:16px}.admin-main section.card{padding:16px;margin:13px 0}.dashboard-intro{padding:15px}.admin-main th,.admin-main td{padding:11px}}
+
+/* Fixed right-side navigation — RTL owner dashboard */
+.admin-shell{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;gap:18px!important;align-items:start!important;direction:rtl!important}
+.admin-side{position:sticky!important;top:16px!important;align-self:start!important;display:block!important;max-height:calc(100vh - 32px)!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;padding:17px 13px!important;border-radius:18px!important;background:linear-gradient(165deg,#0d3b50,#091f32)!important;border:1px solid #28677c!important}
+.admin-side .brand{margin:0 5px 16px!important;padding:4px 5px 14px!important;border-bottom:1px solid #2a596d!important;font-size:17px!important;white-space:normal!important}
+.admin-side nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important}
+.admin-side a{display:flex!important;justify-content:flex-start!important;width:100%!important;margin:0!important;padding:12px 13px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#d7f5f2!important;font-size:13px!important;white-space:normal!important;text-align:right!important;transition:background .18s,border-color .18s!important}
+.admin-side a:hover,.admin-side a:focus{background:#14516a!important;border-color:#39c6b7!important}
+.admin-side .side-note{display:block!important;margin:16px 5px 3px!important;padding-top:12px!important;border-top:1px solid #2a596d!important;color:#8fb4c4!important}
+.admin-main{min-width:0!important;width:100%!important;grid-column:2!important;grid-row:1!important}
+.admin-side{grid-column:1!important;grid-row:1!important}
+body.day .admin-side{background:linear-gradient(165deg,#fff,#edf8fa)!important;border-color:#c5e1e6!important}
+body.day .admin-side .brand{color:#087f7b!important;border-color:#d6e9ed!important}
+body.day .admin-side a{background:transparent!important;color:#185268!important}
+body.day .admin-side a:hover{background:#e0f6f3!important}
+body.day .admin-side .side-note{color:#617f8c!important;border-color:#d6e9ed!important}
+@media(max-width:900px){
+ .admin-shell{grid-template-columns:1fr!important;gap:12px!important}
+ .admin-side{position:sticky!important;top:0!important;z-index:50!important;max-height:none!important;overflow:visible!important;padding:10px 12px!important;border-radius:0 0 15px 15px!important}
+ .admin-side .brand{margin:0 3px 8px!important;padding:0 3px 8px!important;font-size:15px!important}
+ .admin-side nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ .admin-side a{padding:9px 10px!important;font-size:12px!important}
+ .admin-side .side-note{display:none!important}
+ .admin-main{grid-column:1!important;grid-row:2!important}
+}
+@media(max-width:480px){.admin-side nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.admin-side a{padding:8px 7px!important;font-size:11px!important}}
 </style></head>
 <body><div class="wrap">
 <main id="login" class="card login">
