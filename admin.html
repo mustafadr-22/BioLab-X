@@ -102,6 +102,28 @@ body.day .admin-side .side-note{color:#617f8c!important;border-color:#d6e9ed!imp
  .admin-main{grid-column:1!important;grid-row:2!important}
 }
 @media(max-width:480px){.admin-side nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.admin-side a{padding:8px 7px!important;font-size:11px!important}}
+
+/* Mobile navigation refinement: compact closed-by-default menu */
+.admin-side-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-menu-toggle{display:none!important}
+.admin-side nav{min-width:0}
+@media(max-width:900px){
+ .admin-side{position:sticky!important;top:0!important;z-index:60!important;padding:11px 14px!important;border-radius:0 0 16px 16px!important;box-shadow:0 8px 22px #00152235!important}
+ .admin-side-head{min-height:42px}
+ .admin-side .brand{margin:0!important;padding:0!important;border:0!important;font-size:16px!important}
+ .admin-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;padding:10px 13px!important;border-radius:10px!important;border:1px solid #38b9ad!important;background:#10465a!important;color:#e3fffa!important;font-size:12px!important;white-space:nowrap}
+ .admin-side nav{display:none!important;grid-template-columns:1fr!important;gap:5px!important;padding-top:10px!important;margin-top:10px!important;border-top:1px solid #2a596d!important}
+ .admin-side.menu-open nav{display:grid!important}
+ .admin-side a{padding:11px 13px!important;font-size:13px!important;text-align:right!important;justify-content:flex-start!important}
+ .admin-side .side-note{display:none!important}
+ .admin-main{grid-row:2!important}
+}
+@media(max-width:480px){
+ .admin-side{padding:9px 11px!important}
+ .admin-side .brand{font-size:14px!important}
+ .admin-menu-toggle{font-size:11px;padding:9px 10px!important}
+}
+body.day .admin-menu-toggle{background:#e7f8f6!important;color:#175268!important;border-color:#9edbd3!important}
 </style></head>
 <body><div class="wrap">
 <main id="login" class="card login">
@@ -111,7 +133,7 @@ body.day .admin-side .side-note{color:#617f8c!important;border-color:#d6e9ed!imp
 <button id="signin">تسجيل الدخول</button><button id="signup" class="secondary">إنشاء حساب المالك لأول مرة</button><button id="reset" class="secondary">نسيت كلمة المرور؟</button><div id="msg" role="status"></div>
 <p class="muted">لا ترسل كلمة المرور لأي شخص أو عبر المحادثة.</p><a href="index.html" style="color:#42d2c2">العودة إلى المنصة</a>
 </main>
-<main id="dashboard" class="hidden"><div class="admin-shell"><aside class="admin-side"><div class="brand">🧬 BioLab X ADMIN</div><nav><a href="#overview">▦ نظرة عامة</a><a href="#learningActivity">◷ نشاط التعلم</a><a href="#contentStatus">⚗ المحتوى التعليمي</a><a href="#messagesSection">✉ الرسائل</a><a href="#learners">♙ المستخدمون</a><a href="#learnerProfiles">▤ الملفات الأكاديمية</a><a href="#progress">↗ التقدم والمستويات</a><a href="#results">✓ نتائج الاختبارات</a><a href="#certificatesSection">🏅 الشهادات</a><a href="#reports">▥ التقارير</a></nav><div class="side-note">مركز إدارة المنصة<br>البيانات المعروضة تأتي من سجلات قاعدة البيانات والصلاحيات الحالية.</div></aside><div class="admin-main">
+<main id="dashboard" class="hidden"><div class="admin-shell"><aside class="admin-side"><div class="admin-side-head"><div class="brand">🧬 BioLab X ADMIN</div><button type="button" id="adminMenuToggle" class="admin-menu-toggle" aria-expanded="false" aria-controls="adminMainNav">☰ القائمة الرئيسية</button></div><nav id="adminMainNav"><a href="#overview">▦ نظرة عامة</a><a href="#learningActivity">◷ نشاط التعلم</a><a href="#contentStatus">⚗ المحتوى التعليمي</a><a href="#messagesSection">✉ الرسائل</a><a href="#learners">♙ المستخدمون</a><a href="#learnerProfiles">▤ الملفات الأكاديمية</a><a href="#progress">↗ التقدم والمستويات</a><a href="#results">✓ نتائج الاختبارات</a><a href="#certificatesSection">🏅 الشهادات</a><a href="#reports">▥ التقارير</a></nav><div class="side-note">مركز إدارة المنصة<br>البيانات المعروضة تأتي من سجلات قاعدة البيانات والصلاحيات الحالية.</div></aside><div class="admin-main">
 <div class="top"><div><h1>لوحة إدارة BioLab X</h1><div class="muted">مرحباً دكتور مصطفى 👨‍⚕️ — لوحة إدارة BioLab X</div></div><div><button id="themeToggle" class="secondary" type="button">☀️ الوضع النهاري</button><button id="exportReport" class="secondary" type="button">تصدير التقرير CSV</button><button id="refresh">تحديث البيانات</button><button id="logout" class="secondary">تسجيل الخروج</button></div></div>
 <div id="dashmsg" class="dashboard-note">جارٍ تحميل البيانات...</div>
 <div class="dashboard-intro"><div><strong>مركز السيطرة والإدارة</strong><div class="muted" style="font-size:12px;margin-top:5px">متابعة المستخدمين والتعلم والاختبارات والشهادات والمحتوى من مكان واحد.</div></div><div class="pill">تحديث عند الضغط على تحديث البيانات</div></div><div class="overview-tools"><a href="#learnerProfiles">بحث عن متعلم</a><a href="#messagesSection">مراجعة الرسائل</a><a href="#certificatesSection">سجل الشهادات</a><a href="#reports">تقارير الأداء</a></div>
@@ -198,4 +220,4 @@ const savedTheme=localStorage.getItem('blx_admin_theme')||'dark';if(savedTheme==
 
 $('#refresh').onclick=loadDashboard;$('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
 const {data:{session}}=await supabase.auth.getSession();await showSession(session);
-</script></body></html>
+</script><script id="admin-mobile-menu-script">(function(){const side=document.querySelector('.admin-side');const toggle=document.getElementById('adminMenuToggle');const nav=document.getElementById('adminMainNav');if(!side||!toggle||!nav)return;toggle.addEventListener('click',function(){const open=side.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕ إغلاق القائمة':'☰ القائمة الرئيسية';});nav.addEventListener('click',function(e){if(e.target.closest('a')&&window.matchMedia('(max-width: 900px)').matches){side.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰ القائمة الرئيسية';}});})();</script></body></html>
