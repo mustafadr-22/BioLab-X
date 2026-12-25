@@ -41,101 +41,7 @@ body.day input{background:#fff;color:#17364a;border-color:#bfdce4}
 body.day .dashboard-note{background:#f1fbfc;color:#34586a;border-color:#c4e2e7}
 body.day .pill{background:#dff7f0;color:#08796f;border-color:#b8e6d9}
 @media(max-width:650px){.top>div:first-child:after{font-size:8px;letter-spacing:1.2px}.stat:before{height:2px}}
-.admin-shell{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px;align-items:start}.admin-side{position:sticky;top:14px;padding:16px;border:1px solid #286078;border-radius:20px;background:linear-gradient(160deg,#10384e,#0a2639);max-height:calc(100vh - 28px);overflow:auto}.admin-side .brand{font-weight:900;color:#69eadb;font-size:17px;margin:3px 5px 15px}.admin-side a{display:flex;align-items:center;gap:9px;color:#c8f5f0;text-decoration:none;padding:10px 12px;border-radius:11px;margin:4px 0;border:1px solid transparent;font-size:13px}.admin-side a:hover,.admin-side a:focus{background:#14506a;border-color:#39bfae}.admin-main{min-width:0}.admin-side .side-note{font-size:11px;color:#8fb4c4;line-height:1.7;margin:14px 5px 4px}.dashboard-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:17px 20px;border:1px solid #2c7584;border-radius:18px;background:linear-gradient(110deg,#10475a,#102e45);margin:0 0 16px}.dashboard-intro strong{color:#7be9db}.overview-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.overview-tools a{color:#d9faf5;background:#104055;border:1px solid #2d7182;border-radius:10px;padding:9px 12px;text-decoration:none;font-size:12px}#overview .stat{min-height:104px}#overview .stat small{display:block;margin-top:5px}section.card{scroll-margin-top:18px}@media(max-width:900px){.admin-shell{grid-template-columns:1fr}.admin-side{position:relative;top:auto;max-height:none}.admin-side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.admin-side a{margin:0}.admin-side .side-note{display:none}}@media(max-width:520px){.admin-side nav{grid-template-columns:1fr 1fr}.dashboard-intro{padding:13px}.admin-side a{font-size:12px;padding:9px}}body.day .admin-side{background:#fff;border-color:#c9e0e8}body.day .admin-side a{color:#175268}body.day .admin-side a:hover{background:#e8f7f8}body.day .dashboard-intro{background:#fff;border-color:#c9e0e8}body.day .overview-tools a{background:#edf8fa;color:#175268;border-color:#c9e0e8}
-/* BioLab X Admin redesign v2 — spacious command center */
-body{padding:18px 24px;background:radial-gradient(ellipse at 50% -15%,#164b61 0%,#0a2133 48%,#061522 100%)}
-.wrap{max-width:1680px;width:100%}
-.admin-shell{display:block!important}
-.admin-side{position:relative!important;top:auto!important;max-height:none!important;overflow:visible!important;display:grid;grid-template-columns:220px minmax(0,1fr);align-items:center;gap:18px;margin:0 0 18px;padding:14px 18px;border-radius:18px;background:linear-gradient(105deg,#0c354a,#102b40 65%,#123f50);border:1px solid #28677c;box-shadow:0 12px 34px #020d1860}
-.admin-side .brand{margin:0;color:#71e8db;font-size:18px;white-space:nowrap}
-.admin-side nav{display:flex!important;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap}
-.admin-side a{margin:0!important;padding:9px 12px;border:1px solid #2a5d70;border-radius:10px;background:#0c2b40;color:#d7f5f2;font-size:12px;white-space:nowrap}
-.admin-side a:hover,.admin-side a:focus{background:#176077;border-color:#48d2c1;transform:translateY(-1px)}
-.admin-side .side-note{display:none}
-.admin-main{width:100%;min-width:0}
-.admin-main>.top{padding:22px 26px;border-radius:18px;margin-bottom:14px}
-.dashboard-intro{padding:20px 24px;border-radius:16px;background:linear-gradient(105deg,#103c50,#0c2b41);margin-bottom:14px}
-.overview-tools{margin:0 0 18px}
-.overview-tools a{padding:10px 15px;border-radius:10px}
-#overview{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 20px}
-#overview .stat{min-height:118px;padding:20px 21px;border-radius:15px;font-size:14px}
-#overview .num{font-size:34px;margin-top:12px}
-#overview .stat small{font-size:11px;line-height:1.5}
-.admin-main section.card{padding:24px 26px;margin:18px 0;border-radius:18px;background:linear-gradient(145deg,#10354a,#0a263a);border:1px solid #28586d;border-top:2px solid #20a994;box-shadow:0 12px 30px #020d1840}
-.admin-main section.card h2{font-size:19px;margin:0 0 10px}
-.admin-main section.card .muted{font-size:13px}
-.admin-main .scroll{border:1px solid #244d61}
-.admin-main th,.admin-main td{padding:14px 15px}
-.admin-main table{min-width:760px}
-.admin-main .grid{gap:12px}
-body.day .admin-side{background:linear-gradient(105deg,#fff,#eaf7f9);border-color:#c5e1e6}
-body.day .admin-side .brand{color:#087f7b}
-body.day .admin-side a{background:#f2fafb;color:#185268;border-color:#c8e1e7}
-body.day .admin-side a:hover{background:#e0f6f3}
-body.day .dashboard-intro{background:linear-gradient(105deg,#fff,#edf8fa);border-color:#c5e1e6}
-body.day .admin-main section.card{background:#fff;border-color:#c9e0e8;border-top-color:#22a99c}
-@media(max-width:1100px){.admin-side{grid-template-columns:1fr;gap:12px}.admin-side nav{gap:6px}#overview{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){body{padding:10px}.admin-side{padding:12px}.admin-side nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.admin-side a{white-space:normal;text-align:center;justify-content:center;padding:10px 7px}#overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#overview .stat{min-height:100px;padding:14px}.admin-main>.top{padding:16px}.admin-main section.card{padding:16px;margin:13px 0}.dashboard-intro{padding:15px}.admin-main th,.admin-main td{padding:11px}}
-
-/* Fixed right-side navigation — RTL owner dashboard */
-.admin-shell{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;gap:18px!important;align-items:start!important;direction:rtl!important}
-.admin-side{position:sticky!important;top:16px!important;align-self:start!important;display:block!important;max-height:calc(100vh - 32px)!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;padding:17px 13px!important;border-radius:18px!important;background:linear-gradient(165deg,#0d3b50,#091f32)!important;border:1px solid #28677c!important}
-.admin-side .brand{margin:0 5px 16px!important;padding:4px 5px 14px!important;border-bottom:1px solid #2a596d!important;font-size:17px!important;white-space:normal!important}
-.admin-side nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important}
-.admin-side a{display:flex!important;justify-content:flex-start!important;width:100%!important;margin:0!important;padding:12px 13px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#d7f5f2!important;font-size:13px!important;white-space:normal!important;text-align:right!important;transition:background .18s,border-color .18s!important}
-.admin-side a:hover,.admin-side a:focus{background:#14516a!important;border-color:#39c6b7!important}
-.admin-side .side-note{display:block!important;margin:16px 5px 3px!important;padding-top:12px!important;border-top:1px solid #2a596d!important;color:#8fb4c4!important}
-.admin-main{min-width:0!important;width:100%!important;grid-column:2!important;grid-row:1!important}
-.admin-side{grid-column:1!important;grid-row:1!important}
-body.day .admin-side{background:linear-gradient(165deg,#fff,#edf8fa)!important;border-color:#c5e1e6!important}
-body.day .admin-side .brand{color:#087f7b!important;border-color:#d6e9ed!important}
-body.day .admin-side a{background:transparent!important;color:#185268!important}
-body.day .admin-side a:hover{background:#e0f6f3!important}
-body.day .admin-side .side-note{color:#617f8c!important;border-color:#d6e9ed!important}
-@media(max-width:900px){
- .admin-shell{grid-template-columns:1fr!important;gap:12px!important}
- .admin-side{position:sticky!important;top:0!important;z-index:50!important;max-height:none!important;overflow:visible!important;padding:10px 12px!important;border-radius:0 0 15px 15px!important}
- .admin-side .brand{margin:0 3px 8px!important;padding:0 3px 8px!important;font-size:15px!important}
- .admin-side nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
- .admin-side a{padding:9px 10px!important;font-size:12px!important}
- .admin-side .side-note{display:none!important}
- .admin-main{grid-column:1!important;grid-row:2!important}
-}
-@media(max-width:480px){.admin-side nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.admin-side a{padding:8px 7px!important;font-size:11px!important}}
-
-/* Mobile navigation refinement: compact closed-by-default menu */
-.admin-side-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.admin-menu-toggle{display:none!important}
-.admin-side nav{min-width:0}
-@media(max-width:900px){
- .admin-side{position:sticky!important;top:0!important;z-index:60!important;padding:11px 14px!important;border-radius:0 0 16px 16px!important;box-shadow:0 8px 22px #00152235!important}
- .admin-side-head{min-height:42px}
- .admin-side .brand{margin:0!important;padding:0!important;border:0!important;font-size:16px!important}
- .admin-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;padding:10px 13px!important;border-radius:10px!important;border:1px solid #38b9ad!important;background:#10465a!important;color:#e3fffa!important;font-size:12px!important;white-space:nowrap}
- .admin-side nav{display:none!important;grid-template-columns:1fr!important;gap:5px!important;padding-top:10px!important;margin-top:10px!important;border-top:1px solid #2a596d!important}
- .admin-side.menu-open nav{display:grid!important}
- .admin-side a{padding:11px 13px!important;font-size:13px!important;text-align:right!important;justify-content:flex-start!important}
- .admin-side .side-note{display:none!important}
- .admin-main{grid-row:2!important}
-}
-@media(max-width:480px){
- .admin-side{padding:9px 11px!important}
- .admin-side .brand{font-size:14px!important}
- .admin-menu-toggle{font-size:11px;padding:9px 10px!important}
-}
-body.day .admin-menu-toggle{background:#e7f8f6!important;color:#175268!important;border-color:#9edbd3!important}
-
-/* Final mobile nav: normal document flow, collapsed until requested */
-@media(max-width:900px){
- .admin-shell{display:block!important}
- .admin-side{position:relative!important;top:auto!important;z-index:2!important;max-height:none!important;overflow:visible!important;margin:0 0 14px!important;border-radius:16px!important;box-shadow:none!important}
- .admin-side-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
- .admin-menu-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:3!important}
- .admin-side nav{display:none!important;grid-template-columns:1fr!important}
- .admin-side.menu-open nav{display:grid!important}
- .admin-main{grid-column:auto!important;grid-row:auto!important}
-}
-</style></head>
+.admin-shell{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px;align-items:start}.admin-side{position:sticky;top:14px;padding:16px;border:1px solid #286078;border-radius:20px;background:linear-gradient(160deg,#10384e,#0a2639);max-height:calc(100vh - 28px);overflow:auto}.admin-side .brand{font-weight:900;color:#69eadb;font-size:17px;margin:3px 5px 15px}.admin-side a{display:flex;align-items:center;gap:9px;color:#c8f5f0;text-decoration:none;padding:10px 12px;border-radius:11px;margin:4px 0;border:1px solid transparent;font-size:13px}.admin-side a:hover,.admin-side a:focus{background:#14506a;border-color:#39bfae}.admin-main{min-width:0}.admin-side .side-note{font-size:11px;color:#8fb4c4;line-height:1.7;margin:14px 5px 4px}.dashboard-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:17px 20px;border:1px solid #2c7584;border-radius:18px;background:linear-gradient(110deg,#10475a,#102e45);margin:0 0 16px}.dashboard-intro strong{color:#7be9db}.overview-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.overview-tools a{color:#d9faf5;background:#104055;border:1px solid #2d7182;border-radius:10px;padding:9px 12px;text-decoration:none;font-size:12px}#overview .stat{min-height:104px}#overview .stat small{display:block;margin-top:5px}section.card{scroll-margin-top:18px}@media(max-width:900px){.admin-shell{grid-template-columns:1fr}.admin-side{position:relative;top:auto;max-height:none}.admin-side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.admin-side a{margin:0}.admin-side .side-note{display:none}}@media(max-width:520px){.admin-side nav{grid-template-columns:1fr 1fr}.dashboard-intro{padding:13px}.admin-side a{font-size:12px;padding:9px}}body.day .admin-side{background:#fff;border-color:#c9e0e8}body.day .admin-side a{color:#175268}body.day .admin-side a:hover{background:#e8f7f8}body.day .dashboard-intro{background:#fff;border-color:#c9e0e8}body.day .overview-tools a{background:#edf8fa;color:#175268;border-color:#c9e0e8}</style></head>
 <body><div class="wrap">
 <main id="login" class="card login">
 <h1>BioLab X</h1><h2>بوابة إدارة المالك</h2><p class="muted">الدخول مخصص لبريد المالك المعتمد فقط.</p>
@@ -144,7 +50,7 @@ body.day .admin-menu-toggle{background:#e7f8f6!important;color:#175268!important
 <button id="signin">تسجيل الدخول</button><button id="signup" class="secondary">إنشاء حساب المالك لأول مرة</button><button id="reset" class="secondary">نسيت كلمة المرور؟</button><div id="msg" role="status"></div>
 <p class="muted">لا ترسل كلمة المرور لأي شخص أو عبر المحادثة.</p><a href="index.html" style="color:#42d2c2">العودة إلى المنصة</a>
 </main>
-<main id="dashboard" class="hidden"><div class="admin-shell"><aside class="admin-side"><div class="admin-side-head"><div class="brand">🧬 BioLab X ADMIN</div><button type="button" id="adminMenuToggle" class="admin-menu-toggle" aria-expanded="false" aria-controls="adminMainNav">☰ القائمة الرئيسية</button></div><nav id="adminMainNav"><a href="#overview">▦ نظرة عامة</a><a href="#learningActivity">◷ نشاط التعلم</a><a href="#contentStatus">⚗ المحتوى التعليمي</a><a href="#messagesSection">✉ الرسائل</a><a href="#learners">♙ المستخدمون</a><a href="#learnerProfiles">▤ الملفات الأكاديمية</a><a href="#progress">↗ التقدم والمستويات</a><a href="#results">✓ نتائج الاختبارات</a><a href="#certificatesSection">🏅 الشهادات</a><a href="#reports">▥ التقارير</a></nav><div class="side-note">مركز إدارة المنصة<br>البيانات المعروضة تأتي من سجلات قاعدة البيانات والصلاحيات الحالية.</div></aside><div class="admin-main">
+<main id="dashboard" class="hidden"><div class="admin-shell"><aside class="admin-side"><div class="brand">🧬 BioLab X ADMIN</div><nav><a href="#overview">▦ نظرة عامة</a><a href="#learningActivity">◷ نشاط التعلم</a><a href="#contentStatus">⚗ المحتوى التعليمي</a><a href="#messagesSection">✉ الرسائل</a><a href="#learners">♙ المستخدمون</a><a href="#learnerProfiles">▤ الملفات الأكاديمية</a><a href="#progress">↗ التقدم والمستويات</a><a href="#results">✓ نتائج الاختبارات</a><a href="#certificatesSection">🏅 الشهادات</a><a href="#reports">▥ التقارير</a></nav><div class="side-note">مركز إدارة المنصة<br>البيانات المعروضة تأتي من سجلات قاعدة البيانات والصلاحيات الحالية.</div></aside><div class="admin-main">
 <div class="top"><div><h1>لوحة إدارة BioLab X</h1><div class="muted">مرحباً دكتور مصطفى 👨‍⚕️ — لوحة إدارة BioLab X</div></div><div><button id="themeToggle" class="secondary" type="button">☀️ الوضع النهاري</button><button id="exportReport" class="secondary" type="button">تصدير التقرير CSV</button><button id="refresh">تحديث البيانات</button><button id="logout" class="secondary">تسجيل الخروج</button></div></div>
 <div id="dashmsg" class="dashboard-note">جارٍ تحميل البيانات...</div>
 <div class="dashboard-intro"><div><strong>مركز السيطرة والإدارة</strong><div class="muted" style="font-size:12px;margin-top:5px">متابعة المستخدمين والتعلم والاختبارات والشهادات والمحتوى من مكان واحد.</div></div><div class="pill">تحديث عند الضغط على تحديث البيانات</div></div><div class="overview-tools"><a href="#learnerProfiles">بحث عن متعلم</a><a href="#messagesSection">مراجعة الرسائل</a><a href="#certificatesSection">سجل الشهادات</a><a href="#reports">تقارير الأداء</a></div>
@@ -231,4 +137,4 @@ const savedTheme=localStorage.getItem('blx_admin_theme')||'dark';if(savedTheme==
 
 $('#refresh').onclick=loadDashboard;$('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
 const {data:{session}}=await supabase.auth.getSession();await showSession(session);
-</script><script id="admin-mobile-menu-script">(function(){const side=document.querySelector('.admin-side');const toggle=document.getElementById('adminMenuToggle');const nav=document.getElementById('adminMainNav');if(!side||!toggle||!nav)return;toggle.addEventListener('click',function(){const open=side.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕ إغلاق القائمة':'☰ القائمة الرئيسية';});nav.addEventListener('click',function(e){if(e.target.closest('a')&&window.matchMedia('(max-width: 900px)').matches){side.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰ القائمة الرئيسية';}});})();</script></body></html>
+</script></body></html>
