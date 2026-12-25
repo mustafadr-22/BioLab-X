@@ -2057,7 +2057,7 @@ window.bioLab3DLaunch=function(i){
  const d=map[chosen[2]]||'Clinical Chemistry',dept=document.getElementById('lab3d-dept'),test=document.getElementById('lab3d-test');
  if(dept){dept.value=d;lab3dState.dept=d;}
  if(test){let o=Array.from(test.options).find(x=>x.value===chosen[0]||x.textContent===chosen[0]);if(!o){o=document.createElement('option');o.value=chosen[0];o.textContent=chosen[0];test.appendChild(o);}test.value=chosen[0];}
- lab3dState.test=chosen[0];document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
+ lab3dState.test=chosen[0];window.__blx3dDept=d;window.__blx3dTest=chosen[0];if(window.bioLab3DSetDepartment)window.bioLab3DSetDepartment(d);if(window.bioLab3DSetTest)window.bioLab3DSetTest(chosen[0]);document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
  const page=document.getElementById('lab3d');if(page)page.classList.add('show');
  const crumb=document.getElementById('crumb');if(crumb)crumb.textContent='المختبر ثلاثي الأبعاد';
  lab3dStart();const status=document.getElementById('lab3d-status');if(status)status.textContent='محاكاة مخصصة · '+chosen[0]+' · '+chosen[2];
