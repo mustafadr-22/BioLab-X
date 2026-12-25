@@ -139,6 +139,50 @@
 <h3>السجلات المحفوظة</h3><div class="scroll"><table><thead><tr><th>التاريخ</th><th>الفحص</th><th>المستوى</th><th>Lot</th><th>النتيجة</th><th>القرار</th><th>الإجراء</th></tr></thead><tbody id="qcRecordRows"><tr><td colspan="7" class="muted">لا توجد سجلات محفوظة على هذا المتصفح.</td></tr></tbody></table></div>
 <div class="notice" style="margin-top:12px">تنبيه خصوصية وتشغيل: التخزين محلي لهذا المتصفح ولا يُزامن تلقائياً مع لوحة الإدارة أو أجهزة أخرى، وقد يُحذف عند مسح بيانات المتصفح. لا تدخل أسماء مرضى أو معلومات تعريفية أو بيانات سريرية حقيقية. هذا سجل تدريبي وليس نظام توثيق مختبري معتمداً.</div>
 </section>
+
+<section class="card" id="eqaModule">
+<h2>8) تقييم الجودة الخارجي EQA / PT</h2>
+<p class="muted">سجّل نتيجة عينة التقييم الخارجي وقارنها بالقيمة المسندة أو الهدف المنشور من الجهة المنظمة. أدخل SDPA الذي يحدده البرنامج، وليس SD مادة السيطرة الداخلية.</p>
+<div class="notice">التقييم الخارجي يختبر أداء المختبر مقارنةً بقيمة مسندة أو مجموعة مقارنة وفق قواعد مزود البرنامج. لا تخلط بين SDPA في برنامج EQA وSD الخاص بمادة IQC. حدود القبول وطريقة احتساب الدرجة يحددها البرنامج/المعيار؛ هذه الحاسبة تدريبية ولا تصدر حكماً اعتمادياً.</div>
+<div class="grid" style="margin-top:14px">
+<div class="field"><label for="eqaProgram">اسم البرنامج / الجهة المنظمة</label><input id="eqaProgram" placeholder="اسم مزود EQA/PT"></div>
+<div class="field"><label for="eqaDate">تاريخ الجولة</label><input id="eqaDate" type="date"></div>
+<div class="field"><label for="eqaTest">الفحص / المادة</label><input id="eqaTest" placeholder="مثال: Glucose – Sample A"></div>
+<div class="field"><label for="eqaMethod">الطريقة / الجهاز</label><input id="eqaMethod" placeholder="الطريقة أو الجهاز (اختياري)"></div>
+<div class="field"><label for="eqaResult">نتيجة المختبر</label><input id="eqaResult" type="number" step="any"></div>
+<div class="field"><label for="eqaTarget">القيمة المسندة / الهدف</label><input id="eqaTarget" type="number" step="any"></div>
+<div class="field"><label for="eqaSdpa">SDPA المعلن من البرنامج</label><input id="eqaSdpa" type="number" min="0.000001" step="any"></div>
+<div class="field"><label for="eqaUnit">الوحدة</label><input id="eqaUnit" placeholder="mg/dL"></div>
+</div>
+<button class="btn primary" type="button" onclick="calculateEQA()">احسب تقييم الجولة</button>
+<div class="stats">
+<div class="stat"><small>الفرق عن الهدف</small><b id="eqaDiff">—</b></div>
+<div class="stat"><small>الانحياز النسبي</small><b id="eqaBias">—</b></div>
+<div class="stat"><small>Z-score / SDI</small><b id="eqaZ">—</b></div>
+<div class="stat"><small>التقييم التدريبي</small><b id="eqaGrade" style="font-size:17px">—</b></div>
+</div>
+<div id="eqaStatus" class="status">أدخل بيانات الجولة ثم احسب التقييم.</div>
+<div class="field" style="margin-top:12px"><label for="eqaComment">تعليق / إجراء تحسين</label><input id="eqaComment" placeholder="تحقق من الطريقة، المعايرة، الوحدات، العينة..."></div>
+<button class="btn" type="button" onclick="saveEQARecord()">حفظ نتيجة الجولة</button>
+<h3>سجل جولات EQA/PT</h3>
+<div class="scroll"><table><thead><tr><th>التاريخ</th><th>البرنامج</th><th>الفحص</th><th>نتيجة المختبر</th><th>الهدف</th><th>SDPA</th><th>Z-score</th><th>التقييم</th></tr></thead><tbody id="eqaRows"><tr><td colspan="8" class="muted">لا توجد جولات محفوظة.</td></tr></tbody></table></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" onclick="exportEQARecords()">تصدير سجل EQA CSV</button><button class="btn" type="button" onclick="printEQAReport()">طباعة تقرير EQA</button></div>
+</section>
+<section class="card" id="qcPerformance">
+<h2>9) تقرير أداء الجودة ومؤشرات المختبر</h2>
+<p class="muted">يعرض ملخصاً تدريبياً لسجلات IQC وEQA المحفوظة محلياً على هذا المتصفح. استخدمه لمراجعة الاتجاهات ومناقشة التحسين، لا كبديل عن نظام إدارة الجودة الرسمي.</p>
+<div class="stats">
+<div class="stat"><small>سجلات IQC</small><b id="perfIqcCount">0</b></div>
+<div class="stat"><small>جولات EQA</small><b id="perfEqaCount">0</b></div>
+<div class="stat"><small>جولات EQA المقبولة تدريبياً</small><b id="perfEqaPass">0</b></div>
+<div class="stat"><small>جولات تحتاج إجراء</small><b id="perfEqaAction">0</b></div>
+</div>
+<div id="perfSummary" class="status">أضف سجلات لتكوين ملخص الأداء.</div>
+<h3>ملخص نتائج EQA حسب الفحص</h3>
+<div class="scroll"><table><thead><tr><th>الفحص</th><th>عدد الجولات</th><th>متوسط |Z|</th><th>أعلى |Z|</th><th>جولات تحتاج مراجعة</th></tr></thead><tbody id="perfByTest"><tr><td colspan="5" class="muted">لا توجد بيانات كافية.</td></tr></tbody></table></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" type="button" onclick="refreshQCPerformance()">تحديث تقرير الأداء</button><button class="btn" type="button" onclick="printQCPerformance()">طباعة تقرير الأداء</button></div>
+<div class="notice" style="margin-top:12px">مهم: حدود |Z| المعروضة هنا تصنيف تعليمي شائع (حتى 2، أكبر من 2 وحتى 3، أكبر من 3). القرار النهائي يتبع قواعد مزود EQA، نوع القيمة المسندة، SDPA، عدم اليقين، وعدد النتائج/الجولات ومتطلبات الاعتماد.</div>
+</section>
 <div class="foot">BioLab X • MUSTAFA M HADI • محتوى تعليمي للتدريب فقط</div>
 </main>
 <script>
@@ -173,4 +217,38 @@ $('pairStatus').textContent=r4?'تحققت قاعدة R₄s في '+run+': فرق
 }
 $('pairCalc').addEventListener('click',assessPair);assessPair();
 $('calc').addEventListener('click',assessSingle);$('draw').addEventListener('click',analyze);assessSingle();analyze();renderQCRecords();if($('recordDate'))$('recordDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+
+function getEQARecords(){try{return JSON.parse(localStorage.getItem('blx_eqa_training_records')||'[]')}catch(e){return []}}
+function eqaGrade(z){const a=Math.abs(z);return a<=2?'مقبول تدريبياً':a<=3?'تنبيه / مراجعة':'غير مرضٍ تدريبياً'}
+function calculateEQA(){
+ const v=Number($('eqaResult').value),t=Number($('eqaTarget').value),s=Number($('eqaSdpa').value);
+ if(![$('eqaResult').value,$('eqaTarget').value,$('eqaSdpa').value].every(x=>x.trim()!=='')||![v,t,s].every(Number.isFinite)||s<=0||t===0){
+  $('eqaStatus').className='status bad';$('eqaStatus').textContent='أدخل نتيجة المختبر والهدف وSDPA كأرقام صحيحة، مع SDPA أكبر من صفر والهدف غير صفري لحساب الانحياز النسبي.';return null;
+ }
+ const diff=v-t,z=diff/s,bias=(diff/Math.abs(t))*100,grade=eqaGrade(z);
+ $('eqaDiff').textContent=fmt(diff)+' '+$('eqaUnit').value;$('eqaBias').textContent=fmt(bias)+'%';$('eqaZ').textContent=fmt(z);$('eqaGrade').textContent=grade;
+ $('eqaStatus').className='status '+(Math.abs(z)<=2?'ok':Math.abs(z)<=3?'warn':'bad');
+ $('eqaStatus').textContent='Z-score = (نتيجة المختبر − القيمة المسندة) ÷ SDPA = '+fmt(z)+'. '+grade+'. راجع قواعد البرنامج قبل اعتماد الحكم النهائي.';
+ return {date:$('eqaDate').value||new Date().toISOString().slice(0,10),program:$('eqaProgram').value.trim(),test:$('eqaTest').value.trim(),method:$('eqaMethod').value.trim(),result:v,target:t,sdpa:s,unit:$('eqaUnit').value.trim(),diff,z,bias,grade,comment:$('eqaComment').value.trim()};
+}
+function renderEQARecords(){
+ const rs=getEQARecords(),el=$('eqaRows');if(!el)return;
+ el.innerHTML=rs.length?rs.map(r=>'<tr>'+[r.date,r.program,r.test,r.result,r.target,r.sdpa,fmt(r.z),r.grade].map(x=>'<td>'+escapeQC(x??'—')+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="8" class="muted">لا توجد جولات محفوظة.</td></tr>';
+}
+function saveEQARecord(){const r=calculateEQA();if(!r)return;if(!r.test){$('eqaStatus').className='status warn';$('eqaStatus').textContent='أدخل اسم الفحص قبل حفظ الجولة.';return}
+ try{const rs=getEQARecords();rs.unshift(r);localStorage.setItem('blx_eqa_training_records',JSON.stringify(rs));renderEQARecords();refreshQCPerformance();$('eqaStatus').textContent+=' تم حفظ الجولة محلياً.'}catch(e){$('eqaStatus').className='status bad';$('eqaStatus').textContent='تعذر حفظ الجولة في التخزين المحلي.'}
+}
+function exportEQARecords(){const rs=getEQARecords();if(!rs.length){alert('لا توجد جولات للتصدير');return}const keys=['date','program','test','method','result','target','sdpa','unit','diff','z','bias','grade','comment'];const csv='\uFEFF'+[keys.join(','),...rs.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='BioLabX-EQA-training.csv';a.click();URL.revokeObjectURL(u)}
+function printEQAReport(){printQCData('تقرير تقييم الجودة الخارجي EQA / PT',getEQARecords(),['date','program','test','result','target','sdpa','z','grade','comment'])}
+function printQCData(title,rs,keys){if(!rs.length){alert('لا توجد بيانات للطباعة');return}const w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>'+escapeQC(title)+'</title><style>body{font-family:Arial;padding:22px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:6px;font-size:11px}h2{font-size:19px}</style><h2>BioLab X – '+escapeQC(title)+'</h2><p>تقرير تدريبي محلي؛ لا يمثل سجلاً اعتمادياً.</p><table><tr>'+keys.map(k=>'<th>'+escapeQC(k)+'</th>').join('')+'</tr>'+rs.map(r=>'<tr>'+keys.map(k=>'<td>'+escapeQC(r[k]??'')+'</td>').join('')+'</tr>').join('')+'</table><script>window.onload=()=>window.print()<\\/script></html>');w.document.close()}
+function refreshQCPerformance(){
+ const iqc=getQCRecords(),eqa=getEQARecords(),pass=eqa.filter(r=>Math.abs(Number(r.z))<=2).length,action=eqa.length-pass;
+ $('perfIqcCount').textContent=iqc.length;$('perfEqaCount').textContent=eqa.length;$('perfEqaPass').textContent=pass;$('perfEqaAction').textContent=action;
+ $('perfSummary').className='status '+(action?'warn':'ok');$('perfSummary').textContent=eqa.length?'ملخص '+eqa.length+' جولة EQA: '+pass+' ضمن |Z| ≤ 2، و'+action+' تجاوزت هذا النطاق وتحتاج مراجعة وفق قواعد البرنامج. عدد سجلات IQC: '+iqc.length+'.':'لا توجد جولات EQA محفوظة بعد. سجّل نتائج الجولات لتكوين مؤشرات الأداء.';
+ const groups={};eqa.forEach(r=>{const k=r.test||'غير محدد';(groups[k]??=[]).push(Math.abs(Number(r.z)||0))});
+ const names=Object.keys(groups);$('perfByTest').innerHTML=names.length?names.map(k=>{const a=groups[k],avg=a.reduce((x,y)=>x+y,0)/a.length,max=Math.max(...a),n=a.filter(z=>z>2).length;return '<tr><td>'+escapeQC(k)+'</td><td>'+a.length+'</td><td>'+fmt(avg)+'</td><td>'+fmt(max)+'</td><td>'+n+'</td></tr>'}).join(''):'<tr><td colspan="5" class="muted">لا توجد بيانات كافية.</td></tr>';
+}
+function printQCPerformance(){const rs=getEQARecords();if(!rs.length){alert('أضف جولات EQA أولاً');return}const groups={};rs.forEach(r=>(groups[r.test||'غير محدد']??=[]).push(r));const summary=Object.entries(groups).map(([test,a])=>({test,count:a.length,avgZ:fmt(a.reduce((s,r)=>s+Math.abs(Number(r.z)||0),0)/a.length),maxZ:fmt(Math.max(...a.map(r=>Math.abs(Number(r.z)||0)))),review:a.filter(r=>Math.abs(Number(r.z)||0)>2).length}));printQCData('تقرير مؤشرات أداء EQA حسب الفحص',summary,['test','count','avgZ','maxZ','review'])}
+
+renderEQARecords();refreshQCPerformance();
 </script></body></html>
