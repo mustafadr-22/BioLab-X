@@ -2495,6 +2495,45 @@ function lab3dShowReport(){let old=document.getElementById('lab3d-station-panel'
  function draw(){let w=canvas.clientWidth||800,h=canvas.clientHeight||500,dpr=Math.min(devicePixelRatio||1,2);let cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}gl.viewport(0,0,canvas.width,canvas.height);gl.enable(gl.DEPTH_TEST);gl.clearColor(.025,.075,.12,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);proj=persp((Math.PI/3)/zoom,canvas.width/canvas.height,.1,100);let bob=walking?Math.sin(performance.now()*.012)*.035:0;let eye=[player.x,player.y+bob,player.z];let center=[player.x+Math.sin(yaw),player.y-.08,player.z-Math.cos(yaw)];view=look(eye,center,[0,1,0]);
  // floor, rear wall, ceiling beams and windows
  box(0,-.18,0,5,.18,4,[.24,.39,.44]);box(0,2.65,-3.7,5,2.8,.12,[.65,.76,.78]);box(-2.7,2.1,-3.53,1.45,1.0,.035,[.24,.62,.76]);box(-2.7,2.1,-3.48,1.28,.84,.025,[.56,.82,.86]);box(0,2.9,-3.55,1.5,.22,.08,[.07,.27,.35]);
+ // FULL ROOM ARCHITECTURE: side walls, ceiling, tiled floor, lighting and architectural trim.
+ // Room bounds: x=-5..5, z=-4..4, floor y=0, ceiling y=5.25.
+ box(-4.92,2.62,0,.10,2.62,4.0,[.58,.72,.76]);
+ box(4.92,2.62,0,.10,2.62,4.0,[.58,.72,.76]);
+ box(0,5.18,0,5,.10,4.0,[.72,.81,.82]);
+ // Wall baseboards and upper service raceways.
+ box(-4.78,.12,0,.045,.12,3.85,[.23,.38,.44]);box(4.78,.12,0,.045,.12,3.85,[.23,.38,.44]);
+ box(-4.78,4.85,0,.05,.08,3.8,[.28,.43,.49]);box(4.78,4.85,0,.05,.08,3.8,[.28,.43,.49]);
+ // Large clean-room ceiling panels and recessed LED luminaires.
+ for(let x=-3;x<=3;x+=2)for(let z=-2.5;z<=2.5;z+=2.5){box(x,4.98,z,.72,.025,.42,[.86,.94,.93]);box(x,4.945,z,.58,.012,.30,[.96,.99,.96]);}
+ // Floor tile seams, drainage edge and marked circulation lane.
+ for(let x=-4.5;x<=4.5;x+=.75)box(x,.006,0,.008,.008,3.92,[.16,.29,.34]);
+ for(let z=-3.75;z<=3.75;z+=.75)box(0,.007,z,4.9,.008,.008,[.16,.29,.34]);
+ box(0,.012,3.25,3.6,.012,.06,[.16,.48,.48]);
+ // Side-wall glazed observation window and dark aluminium mullions.
+ box(-4.79,2.85,-1.75,.025,1.0,1.2,[.12,.3,.38]);box(-4.75,2.85,-1.75,.018,.86,1.06,[.28,.64,.73]);
+ box(-4.72,2.85,-1.75,.025,.025,1.08,[.72,.82,.83]);box(-4.72,2.85,-1.75,.025,.86,.025,[.72,.82,.83]);
+ // Right-side laboratory access door with frame, vision panel, handle and kick plate.
+ box(4.78,1.48,1.65,.07,1.42,.82,[.16,.31,.39]);box(4.72,1.48,1.65,.035,1.27,.68,[.48,.62,.66]);
+ box(4.69,1.95,1.65,.02,.34,.53,[.23,.55,.66]);box(4.66,1.95,1.65,.02,.025,.53,[.77,.87,.87]);box(4.66,1.95,1.65,.02,.34,.025,[.77,.87,.87]);
+ cylinder(4.62,1.28,1.92,.035,.12,[.82,.7,.36],12);box(4.61,.65,1.65,.025,.18,.56,[.24,.36,.4]);
+ // Wall-mounted storage cabinets with doors, hinges, handles and lower drawers.
+ for(let i=0;i<4;i++){let x=-1.7+i*1.05;box(x,3.95,-3.52,.46,.55,.13,[.72,.82,.83]);box(x,3.95,-3.43,.41,.48,.035,[.83,.9,.9]);box(x+.31,3.95,-3.39,.018,.12,.025,[.25,.43,.48]);}
+ // Open reagent shelving, bottle rows and labelled storage cubbies.
+ for(let y of [2.85,3.35]){box(3.75,y,-3.28,.72,.035,.22,[.24,.42,.49]);for(let i=0;i<5;i++){let x=3.25+i*.25;cylinder(x,y+.17,-3.28,.055,.27,[.65,.78,.8],14);cylinder(x,y+.32,-3.28,.04,.05,[.18,.43,.5],12);}}
+ // Wall-mounted hand hygiene dispenser, PPE rack and glove boxes.
+ box(-4.72,1.85,.15,.06,.42,.34,[.78,.87,.87]);box(-4.68,1.72,.15,.05,.12,.23,[.18,.62,.63]);
+ box(-4.68,2.35,.75,.05,.3,.42,[.78,.86,.86]);for(let i=0;i<3;i++)box(-4.64,2.3+i*.08,.75,.04,.035,.34,[.17,.47,.59]);
+ // Safety signage panels: biohazard, PPE, hand washing and emergency instructions.
+ box(-4.77,3.55,.55,.035,.42,.55,[.08,.24,.31]);box(-4.73,3.55,.03,.02,.28,.38,[.88,.76,.25]);
+ box(4.77,3.55,-.25,.035,.42,.55,[.08,.24,.31]);box(4.73,3.55,-.25,.02,.28,.38,[.18,.62,.52]);
+ // Emergency eyewash / safety shower assembly on the side wall.
+ cylinder(4.55,2.65,-2.6,.055,.85,[.72,.82,.83],14);cylinder(4.4,3.08,-2.6,.25,.045,[.16,.56,.64],20);cylinder(4.18,3.08,-2.6,.035,.25,[.16,.56,.64],12);
+ // Wall clock, ventilation grille, electrical outlets and network ports.
+ cylinder(0,4.05,-3.48,.27,.035,[.12,.27,.34],32);cylinder(0,4.05,-3.45,.22,.02,[.87,.93,.91],32);
+ box(0,4.05,-3.42,.012,.15,.012,[.08,.18,.22]);box(.06,4.0,-3.42,.09,.012,.012,[.08,.18,.22]);
+ box(2.7,4.55,-3.52,.55,.16,.04,[.28,.4,.45]);for(let i=0;i<8;i++)box(2.28+i*.12,4.55,-3.48,.018,.12,.025,[.75,.84,.84]);
+ for(let x of [-3.8,3.8]){box(x,.55,-3.48,.24,.18,.035,[.2,.35,.42]);box(x,.56,-3.45,.12,.08,.018,[.04,.12,.18]);}
+
  // Benches remain shared; instruments below are selected for the active test.
  box(-2,0.75,-1.4,1.8,.12,.65,[.68,.78,.79]);box(-2,.36,-1.4,1.65,.38,.55,[.3,.43,.48]);box(2,0.75,-1.4,1.8,.12,.65,[.7,.8,.81]);box(2,.36,-1.4,1.65,.38,.55,[.3,.43,.48]);
  const dep=window.__blx3dDept||'Hematology', test=window.__blx3dTest||'CBC';
@@ -2589,8 +2628,94 @@ function lab3dShowReport(){let old=document.getElementById('lab3d-station-panel'
  if(dep==='Molecular Biology / PCR'||dep==='Genetics'){box(1.8,1.55,-1.02,.5,.07,.38,[.18,.3,.4]);for(let r=0;r<3;r++)for(let c=0;c<4;c++)cylinder(1.62+c*.1,1.18,-1.18+r*.1,.018,.1,[.76,.82,.75],8);box(-2,1.78,-1.02,1.02,.035,.04,[.12,.45,.52]);}
  // Chemistry reaction rotor: visible circular cuvette carousel.
  if(dep==='Clinical Chemistry'||dep==='Toxicology'||dep==='Tumor Markers'||dep==='Hormones & Immunoassay'||dep==='Immunology'){cylinder(2.35,1.03,-1.32,.28,.08,[.26,.39,.46],28);cylinder(2.35,1.08,-1.32,.23,.035,[.68,.77,.8],28);for(let i=0;i<12;i++){const a=i*Math.PI/6;cylinder(2.35+Math.cos(a)*.19,1.16,-1.32+Math.sin(a)*.19,.022,.13,[.72,.82,.85],8);}}
+
+ // Department-specific full station dressing and consumables.
+ if(dep==='Hematology'){
+   // Blood film preparation: spreader, slides, staining jars and differential counter.
+   box(-3.1,.96,-1.82,.65,.05,.28,[.27,.38,.42]);for(let i=0;i<5;i++)box(-3.3+i*.12,1.01,-1.82,.08,.018,.22,[.55,.72,.8]);for(let i=0;i<3;i++)cylinder(-2.5+i*.16,1.08,-1.82,.045,.18,[.4,.63,.72],12);
+   // ESR stand and manual differential work area.
+   box(2.85,1.02,-.78,.35,.18,.22,[.45,.56,.62]);for(let i=0;i<4;i++)cylinder(2.73+i*.08,1.18,-.78,.018,.25,[.78,.2,.2],8);
+ }else if(dep==='Clinical Chemistry'||dep==='Toxicology'||dep==='Tumor Markers'){
+   // Chemistry reagent refrigerator, calibrator bottles and wash station.
+   box(3.35,1.28,-2.25,.48,.7,.48,[.68,.79,.82]);box(3.35,1.28,-1.99,.38,.55,.025,[.32,.48,.54]);for(let i=0;i<5;i++)cylinder(3.18+i*.08,1.05,-1.94,.025,.18,[.7,.83,.85],10);
+   for(let i=0;i<6;i++)cylinder(1.25+i*.11,1.08,-.68,.025,.16,[.72,.85,.84],10);
+ }else if(dep==='Hormones & Immunoassay'||dep==='Immunology'){
+   // Immunoassay reagent carousel, wash buffer containers and calibrator rack.
+   cylinder(2.55,1.05,-1.35,.31,.1,[.22,.36,.44],32);for(let i=0;i<16;i++){let a=i*Math.PI/8;cylinder(2.55+Math.cos(a)*.23,1.17,-1.35+Math.sin(a)*.23,.025,.17,[.62,.78,.82],8);}
+   for(let i=0;i<4;i++)cylinder(-2.4+i*.16,1.1,-1.75,.05,.22,[.74,.81,.82],12);
+ }else if(dep==='Molecular Biology / PCR'||dep==='Genetics'){
+   // Unidirectional PCR room: extraction bench, UV hood, thermocycler and clean consumables.
+   box(-3.1,1.42,-1.35,.85,.75,.55,[.65,.78,.81]);box(-3.1,1.78,-1.05,.72,.035,.035,[.18,.68,.72]);box(-3.1,1.18,-1.05,.7,.32,.025,[.12,.24,.32]);
+   box(2.85,1.3,-1.35,.65,.55,.55,[.28,.43,.53]);box(2.85,1.59,-1.05,.42,.18,.025,[.03,.15,.2]);for(let i=0;i<4;i++)cylinder(2.6+i*.16,1.0,-.92,.035,.15,[.8,.86,.84],10);
+   box(-.8,1.03,-1.9,.48,.08,.3,[.28,.43,.5]);for(let r=0;r<4;r++)for(let c=0;c<6;c++)cylinder(-.98+c*.07,1.1,-1.99+r*.07,.012,.08,[.7,.83,.84],8);
+ }else if(dep==='Microbiology'){
+   // Biosafety cabinet with sash, work deck, UV/LED strip and exhaust grille.
+   box(-2.5,1.52,-1.35,1.35,.9,.65,[.65,.78,.81]);box(-2.5,1.58,-1.0,1.08,.46,.025,[.14,.28,.36]);box(-2.5,1.32,-.96,1.12,.045,.12,[.76,.84,.84]);box(-2.5,1.84,-1.0,1.2,.035,.035,[.18,.62,.68]);
+   for(let i=0;i<5;i++)box(-2.9+i*.18,1.06,-.94,.12,.025,.1,[.78,.64,.42]);
+   // Incubator shelves and culture plates with lids.
+   box(2.85,1.35,-1.35,.62,.75,.58,[.48,.62,.69]);box(2.85,1.4,-1.03,.46,.55,.025,[.15,.3,.38]);for(let i=0;i<3;i++)box(2.85,1.08+i*.18,-1.0,.4,.018,.025,[.68,.78,.8]);
+   for(let i=0;i<6;i++){cylinder(1.2+(i%3)*.22,1.02,-.72+Math.floor(i/3)*.2,.08,.025,[.82,.74,.58],18);cylinder(1.2+(i%3)*.22,1.04,-.72+Math.floor(i/3)*.2,.07,.012,[.72,.42,.32],18);}
+ }else if(dep==='Coagulation'){
+   // Coagulation analyzer reaction wells, citrate tube rack and reagent cooler.
+   box(2.85,1.28,-1.35,.72,.56,.55,[.68,.79,.84]);box(2.85,1.58,-1.05,.42,.18,.025,[.04,.17,.24]);for(let i=0;i<8;i++)cylinder(2.45+i*.11,1.0,-.78,.025,.18,[.18,.48,.75],10);
+   box(-2.8,1.0,-1.8,.65,.12,.25,[.2,.38,.52]);
+ }else if(dep==='Blood Bank'){
+   // Blood component refrigerator shelves and labelled gel-card incubator.
+   box(3.0,1.45,-1.35,.72,.95,.58,[.72,.82,.84]);box(3.0,1.45,-1.02,.5,.78,.025,[.22,.4,.48]);for(let i=0;i<4;i++)box(3.0,1.12+i*.2,-.98,.42,.018,.025,[.76,.86,.86]);
+   box(-2.7,1.18,-1.45,.5,.38,.35,[.68,.78,.82]);for(let i=0;i<6;i++)box(-2.92+(i%3)*.2,1.25,-1.22+Math.floor(i/3)*.12,.07,.16,.025,[.76,.85,.86]);
+   for(let i=0;i<4;i++){box(1.3+i*.22,1.25,-.7,.12,.34,.035,[.68,.15,.22]);cylinder(1.36+i*.22,1.48,-.68,.025,.12,[.74,.2,.24],10);}
+ }else if(dep==='Histopathology'){
+   // Tissue processor baskets, paraffin embedding station, microtome and flotation bath.
+   box(-2.9,1.35,-1.35,.72,.65,.58,[.64,.72,.81]);box(-2.9,1.68,-1.05,.42,.16,.025,[.04,.16,.24]);for(let i=0;i<5;i++)cylinder(-3.1+i*.1,1.02,-.9,.035,.18,[.72,.68,.5],10);
+   box(2.8,1.15,-1.35,.58,.35,.48,[.75,.82,.84]);box(2.8,1.38,-1.05,.34,.08,.025,[.13,.25,.34]);box(2.8,.98,-.98,.48,.06,.08,[.28,.43,.48]);
+   box(-.3,1.02,-1.85,.48,.12,.3,[.62,.76,.8]);box(-.3,1.18,-1.85,.35,.1,.2,[.42,.68,.78]);
+ }else if(dep==='Urinalysis & Stool'){
+   // Urine strip worktop, sediment tubes, centrifuge and specimen cup rack.
+   for(let i=0;i<6;i++){cylinder(-2.85+i*.13,1.05,-1.8,.045,.18,[.82,.8,.63],12);cylinder(-2.85+i*.13,1.16,-1.8,.05,.035,[.8,.88,.84],12);}
+   box(2.8,1.15,-1.35,.58,.38,.5,[.68,.8,.78]);box(2.8,1.38,-1.05,.4,.12,.025,[.05,.22,.2]);for(let i=0;i<8;i++)box(2.5+i*.08,1.0,-.75,.035,.12,.025,[[.82,.68,.22],[.36,.62,.36],[.7,.4,.2]][i%3]);
+ }else if(dep==='POCT'){
+   // Blood gas bench, portable meters, cartridge packs and sample syringe holders.
+   for(let i=0;i<3;i++){box(1.6+i*.55,1.05,-1.35,.38,.3,.28,[.22,.4,.52]);box(1.6+i*.55,1.2,-1.19,.25,.08,.025,[.04,.16,.23]);}
+   for(let i=0;i<5;i++)cylinder(-2.6+i*.15,1.02,-1.7,.025,.2,[.72,.83,.85],10);
+ }else if(dep==='Parasitology'||dep==='Body Fluids'){
+   // Concentration tubes, cytocentrifuge and wet-mount microscopy bench.
+   box(2.8,1.12,-1.35,.5,.36,.42,[.62,.75,.8]);cylinder(2.8,1.34,-1.35,.19,.08,[.2,.34,.42],24);
+   for(let i=0;i<5;i++)cylinder(-2.8+i*.14,1.05,-1.8,.03,.22,[.72,.8,.82],10);
+ }
+
  // Urine reagent strip reader and microscopy sediment chamber.
  if(dep==='Urinalysis & Stool'){box(1.8,1.22,-1.02,.5,.06,.08,[.16,.25,.28]);for(let i=0;i<8;i++)box(1.58+i*.06,1.26,-1.02,.035,.035,.012,[[.82,.7,.2],[.35,.62,.35],[.7,.4,.2]][i%3]);cylinder(-2.5,1.2,-1.35,.06,.28,[.68,.8,.85],16);}
+
+
+ // Complete laboratory fit-out: furniture, storage, stools, workstations and service equipment.
+ // Stainless workbench drawers and cabinet fronts.
+ for(let side of [-2,2]){for(let n=0;n<3;n++){let x=side+(n-1)*.52;box(x,.39,-1.05,.44,.25,.035,[.48,.61,.65]);box(x,.39,-1.02,.06,.018,.018,[.16,.28,.33]);box(x,.62,-1.05,.44,.035,.04,[.23,.38,.44]);}}
+ // Under-bench shelves, waste sorting and a small refrigerator.
+ box(-3.35,.34,-1.5,.55,.48,.45,[.65,.76,.79]);box(-3.35,.34,-1.25,.48,.4,.025,[.35,.52,.58]);box(-3.35,.36,-1.22,.025,.2,.02,[.14,.28,.34]);
+ box(3.45,.52,-1.45,.52,.9,.5,[.72,.82,.84]);box(3.45,.52,-1.18,.42,.72,.025,[.53,.68,.72]);box(3.45,.52,-1.15,.018,.72,.018,[.16,.35,.4]);cylinder(3.58,.68,-1.12,.018,.08,[.2,.32,.38],10);
+ // Lab stools with circular seats, height-adjustable stems and five-star bases.
+ for(let x of [-3.1,0,3.1]){cylinder(x,.55,.45,.25,.09,[.16,.36,.44],24);cylinder(x,.29,.45,.045,.45,[.56,.68,.72],14);cylinder(x,.08,.45,.3,.045,[.24,.38,.44],24);for(let k=0;k<5;k++){let a=k*Math.PI*2/5;box(x+Math.cos(a)*.22,.07,.45+Math.sin(a)*.22,.16,.035,.05,[.24,.38,.44]);}}
+ // Computer workstation: monitor frame, screen, stand, keyboard and mouse.
+ box(.15,1.45,-1.12,.58,.42,.075,[.1,.2,.27]);box(.15,1.46,-1.075,.5,.32,.018,[.025,.13,.2]);box(.15,1.19,-1.12,.07,.13,.07,[.48,.58,.62]);box(.15,1.11,-1.1,.42,.025,.16,[.36,.47,.5]);
+ for(let r=0;r<3;r++)for(let c=0;c<9;c++)box(-.02+c*.04,1.14+r*.012,-.88+r*.035,.025,.008,.018,[.75,.82,.82]);
+ sphere(.48,1.15,-.88,.045,[.22,.34,.4]);
+ // Barcode scanner, label printer and specimen accession station.
+ box(-.15,1.0,-.85,.28,.16,.22,[.3,.43,.49]);box(-.15,1.1,-.73,.22,.035,.018,[.1,.2,.26]);box(-.55,1.02,-.85,.22,.2,.18,[.7,.78,.8]);box(-.55,1.14,-.75,.17,.04,.018,[.15,.28,.34]);
+ // Micropipette tip boxes and 96-well microplate.
+ box(.75,.94,-.82,.32,.08,.22,[.74,.81,.82]);for(let r=0;r<4;r++)for(let c=0;c<6;c++)cylinder(.62+c*.05,.99,-.9+r*.045,.012,.06,[.82,.87,.85],8);
+ box(1.1,.94,-.9,.28,.045,.18,[.72,.82,.83]);for(let r=0;r<4;r++)for(let c=0;c<6;c++)sphere(1.0+c*.035,.98,-.96+r*.04,.012,[.28,.65,.7],7,5);
+ // Stainless wash sink, drain, mixer tap and soap dispenser.
+ box(-4.1,.9,-2.4,.72,.12,.48,[.67,.77,.8]);box(-4.1,.97,-2.4,.52,.025,.3,[.16,.34,.4]);cylinder(-4.1,.94,-2.4,.07,.025,[.08,.18,.22],16);
+ cylinder(-4.35,1.16,-2.56,.025,.38,[.72,.82,.84],12);box(-4.22,1.33,-2.56,.28,.025,.025,[.72,.82,.84]);box(-4.55,1.02,-2.15,.16,.25,.12,[.2,.6,.62]);
+ // Sharps bins, biohazard bags and colour-coded clinical waste containers.
+ for(let i=0;i<3;i++){let x=3.1+i*.48;box(x,.42,-.55,.3,.58,.3,[.72,.22,.22]);box(x,.73,-.55,.32,.06,.32,[.18,.25,.29]);box(x,.44,-.38,.2,.32,.018,[.86,.88,.78]);}
+ // Fire extinguisher, emergency kit and spill response trolley.
+ cylinder(4.5,1.1,.15,.12,.55,[.72,.14,.12],18);cylinder(4.5,1.4,.15,.045,.08,[.15,.2,.22],12);box(4.42,1.47,.15,.18,.025,.08,[.16,.24,.28]);
+ box(4.25,.5,2.8,.5,.65,.42,[.65,.76,.78]);box(4.25,.5,2.58,.42,.5,.025,[.25,.45,.52]);for(let x of [4.05,4.45])cylinder(x,.12,2.8,.07,.06,[.12,.22,.28],12);
+ // Centrifuge accessory tray, tube carrier and pipette waste cup.
+ box(-1.4,.91,-1.85,.55,.05,.3,[.27,.4,.46]);for(let i=0;i<6;i++)cylinder(-1.62+i*.09,1.03,-1.85,.025,.2,[.7,.2,.18],10);cylinder(-.95,1.04,-1.82,.12,.25,[.28,.44,.5],16);
+ // A second storage bank with clearly segmented drawers and handles.
+ box(4.25,1.45,-2.7,.42,1.1,.45,[.68,.79,.82]);for(let i=0;i<4;i++){box(4.25,1.05+i*.25,-2.45,.36,.2,.035,[.8,.88,.88]);box(4.25,1.05+i*.25,-2.42,.09,.018,.018,[.2,.36,.42]);}
 
  // Shared biosafety/reagent storage and lighting; no default CBC analyzer is shown here.
  box(3.9,.9,-2.6,.55,.9,.45,[.72,.8,.81]);for(let i=0;i<3;i++)box(3.9,.45+i*.38,-2.12,.42,.035,.035,[.16,.48,.53]);box(-4,.95,-2.5,.6,.95,.42,[.58,.72,.76]);box(-4,1.15,-2.05,.48,.55,.035,[.18,.47,.58]);
