@@ -180,4 +180,23 @@ function finishLevel1(){const pct=Math.round(level1Score/level1Set.length*100),h
 function restart(){pickQuestQuestions();idx=0;correct=0;answered=0;xp=0;done=false;startedAt=Date.now();userAnswers={};practiceXP=0;practiceCorrect=0;practiceAnswers=[];simStep=0;tubeStep=0;caseDone=false;$('certificate').classList.remove('show');$('printCertificate').hidden=true;$('achievementArea').innerHTML='';$('result').classList.remove('show');render()}
 const savedName=localStorage.getItem('blx_learner_name');if(savedName)$('missionIntro').textContent='بالتوفيق '+savedName+'! أكمل المحاكاة وتحدي الأنابيب والحالة السريرية ثم الاختبار.';applyQuestUnlockState();render();
 </script>
+<script id="blx-cloud-page-visit">
+(function(){
+  const API='https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/page_visits';
+  const KEY='sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh';
+  try{
+    const path=(location.pathname||'/').slice(0,500);
+    const marker='blx_visit_logged:'+path;
+    if(sessionStorage.getItem(marker)==='1')return;
+    let visitor=localStorage.getItem('blx_visitor_key')||'';
+    if(visitor.length<16||visitor.length>128){
+      visitor=(crypto.randomUUID?crypto.randomUUID():('blx-'+Date.now()+'-'+Math.random().toString(36).slice(2))).replace(/[^a-zA-Z0-9-]/g,'');
+      while(visitor.length<16)visitor+='x';
+      localStorage.setItem('blx_visitor_key',visitor);
+    }
+    sessionStorage.setItem(marker,'1');
+    fetch(API,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({visitor_key:visitor,page_path:path,referrer:(document.referrer||'').slice(0,500)||null}),keepalive:true}).catch(function(){});
+  }catch(e){console.warn('BioLab visit tracking unavailable:',e);}
+})();
+</script>
 </body></html>
