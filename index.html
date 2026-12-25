@@ -2091,7 +2091,7 @@ function renderAnalysisMicroscopy(t){
  const isUrine=/بول|urine|urinalysis|urinary/.test(name);
  if(isStool){cards.push(...blxMicroscopyCards.stool,...blxMicroscopyCards.parasites.filter(x=>/Hookworm|Ascaris/.test(x[0])));}
  else if(isUrine||d==='الإدرار والخروج'){cards.push(...blxMicroscopyCards.urine);}
- else if(d==='أمراض الدم'){cards.push(...blxMicroscopyCards.blood,...blxMicroscopyCards.serumPlasma);}
+ else if(d==='أمراض الدم'||d==='Hematology'||d==='Hematology & Coagulation'){cards.push(...blxMicroscopyCards.blood);}
  else if(d==='الكيمياء السريرية'||d==='المناعة والمصول'){cards.push(...blxMicroscopyCards.serumPlasma);}
  else if(d==='الأنسجة والخلايا'){cards.push(...blxMicroscopyCards.histology);}
  else if(d==='الأحياء المجهرية'){cards.push(...blxMicroscopyCards.micro);}
