@@ -2418,47 +2418,36 @@ async function issueAutomaticCertificate(cert){
  if(typeof window.blxTrackLearningEvent==='function')window.blxTrackLearningEvent('certificate_viewed','certificate',cert.certificate_number,{score:Number(cert.score),automatic:true});
 }
 function makeCertificate(title,pct,target){let id='BLX-'+Date.now().toString(36).toUpperCase();let certs=JSON.parse(localStorage.getItem('blx_certificates')||'[]');certs.push({id,name:(localStorage.getItem('blx_student')||'المتدرب').trim(),course:title,score:Number(pct),date:new Date().toISOString(),dateLabel:new Date().toLocaleString('ar-IQ')});localStorage.setItem('blx_certificates',JSON.stringify(certs));document.getElementById(target).innerHTML=`<div class="card" id="certificate-print" style="text-align:center;border:3px double var(--gold);padding:26px"><div style="font-size:35px">🏅</div><div class="eyebrow">BIOLAB X ACADEMY</div><h2 style="color:var(--gold)">شهادة إتمام تعليمية</h2><p>تشهد الأكاديمية بأن المتدرب/ة</p><h2 style="color:var(--teal)">${(localStorage.getItem('blx_student')||'المتدرب').replace(/[<>]/g,'')}</h2><p>قد أتم بنجاح: <b>${title}</b></p><h2>${pct}%</h2><p>رقم الشهادة: ${id}</p><p><b>MUSTAFA M HADI</b> · @info_medic7</p><small>شهادة تعليمية صادرة عن نموذج BioLab X، وليست ترخيصاً أو اعتماداً مهنياً.</small><div class="exam-tools" style="justify-content:center"><button class="btn primary" onclick="printLearningCertificate('${title.replace(/'/g,'')}','${pct}','${id}')">تنزيل الشهادة PDF</button></div></div>`;}
-function printLearningCertificate(title,pct,id){
+async function printLearningCertificate(title,pct,id){
  const root=document.getElementById('certificate');
- const source=root?.querySelector('.blx-cert')||root?.querySelector('.card')||root;
+ const source=root?.querySelector('.blx-cert');
  if(!source){alert('لم يتم العثور على الشهادة');return;}
- let win=null;
+ const loadScript=src=>new Promise((resolve,reject)=>{const existing=[...document.scripts].find(x=>x.src===src);if(existing){if(existing.dataset.loaded==='1')return resolve();existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}const el=document.createElement('script');el.src=src;el.onload=()=>{el.dataset.loaded='1';resolve();};el.onerror=reject;document.head.appendChild(el);});
+ let stage;
  try{
-  win=window.open('','_blank');
+  if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+  if(!(window.jspdf&&window.jspdf.jsPDF))await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
   const clone=source.cloneNode(true);
-  clone.querySelectorAll('.blx-cert-actions,.exam-tools,button,a').forEach(el=>el.remove());
-  const styles=[...root.querySelectorAll('style')].map(el=>el.textContent.replace(/@media\\s+print\\s*\\{[\\s\\S]*?\\}\\s*/g,'')).join('\n');
-  const printCss=[
-   '@page{size:297mm 210mm;margin:0}',
-   'body *{visibility:visible!important}',
-   '*{box-sizing:border-box!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}',
-   'html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;background:#fff!important}',
-   'body{font-family:Arial,Tahoma,sans-serif!important}',
-   '.print-sheet{width:297mm;height:210mm;min-height:210mm;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0;padding:7mm}',
-   '.print-sheet>.blx-cert{width:283mm!important;height:196mm!important;min-height:196mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;padding:7mm 9mm!important;border:7px double #c7a54d!important;border-radius:0!important;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #d8bd6b!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;overflow:hidden!important;background-color:#f8fcfc!important}',
-   '.blx-cert-top{font-size:30pt!important;line-height:1.05!important}',
-   '.blx-cert-title{font-size:27pt!important;margin:2mm 0 0!important}',
-   '.blx-cert-en{font-size:15pt!important}',
-   '.blx-cert-name{font-size:29pt!important;padding:3mm 8mm!important;width:76%!important;white-space:normal!important;line-height:1.15!important;color:#fff!important}',
-   '.blx-cert-score{font-size:31pt!important;padding:2mm 12mm!important;color:#f8df92!important}',
-   '.blx-cert-score small{color:#fff!important}',
-   '.blx-cert-details{font-size:10pt!important;margin:2mm 3mm!important}',
-   '.blx-cert-details b{font-size:11pt!important}',
-   '.blx-cert-bottom{font-size:9pt!important;margin-top:1mm!important}',
-   '.blx-cert-seal{width:28mm!important;height:28mm!important}',
-   '.blx-cert-sign .signature{font-size:19pt!important}',
-   '.blx-cert-actions{display:none!important}',
-   '@media screen{body{background:#e8eeee!important;padding:10px!important}.print-sheet{width:min(100%,1100px);height:auto;min-height:0;aspect-ratio:297/210;padding:2%;margin:auto}.print-sheet>.blx-cert{width:100%!important;height:100%!important;min-height:0!important}}'
-  ].join('\n');
-  if(!win){
-   const style=document.createElement('style');style.id='blx-print-layout';
-   style.textContent='@media print{'+printCss.replace(/@page\{[^}]*\}/,'')+'#certificate .blx-cert{width:100%!important;height:190mm!important;min-height:0!important;aspect-ratio:auto!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important}#certificate .blx-cert-actions{display:none!important}body *{visibility:hidden!important}#certificate,#certificate .blx-cert,#certificate .blx-cert *{visibility:visible!important}#certificate{position:absolute!important;inset:0!important;width:100%!important;height:190mm!important;padding:0!important;margin:0!important;background:white!important}}@page{size:297mm 210mm;margin:0}';
-   document.head.appendChild(style);window.print();setTimeout(()=>style.remove(),2500);return;
-  }
-  win.document.open();
-  win.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+String(id||'BioLab X Certificate').replace(/[<>&"]/g,'')+'</title><style>'+styles+'\n'+printCss+'</style></head><body><main class="print-sheet">'+clone.outerHTML+'</main><script>window.onload=function(){setTimeout(function(){window.focus();window.print();},500)};<\/script></body></html>');
-  win.document.close();
- }catch(err){console.error('Certificate print failed',err);if(win&&!win.closed)win.close();alert('تعذر تجهيز الشهادة للطباعة. حاول مرة ثانية.');}
+  clone.querySelectorAll('.blx-cert-actions,button,a').forEach(el=>el.remove());
+  stage=document.createElement('div');
+  stage.style.cssText='position:fixed;left:-12000px;top:0;width:1122px;height:794px;z-index:-1;overflow:hidden;background:#f8fcfc;';
+  const style=document.createElement('style');
+  style.textContent=[...root.querySelectorAll('style')].map(x=>x.textContent.replace(/@media\s+print\s*\{[\s\S]*?\}\s*/g,'')).join('\n')+
+   '\n*{box-sizing:border-box!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}'+
+   '.blx-cert{width:1122px!important;height:794px!important;min-height:794px!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;padding:38px 54px!important;border:9px double #c7a54d!important;border-radius:0!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;overflow:hidden!important;background-color:#f8fcfc!important}'+
+   '.blx-cert-top{font-size:46px!important;line-height:1.05!important}.blx-cert-title{font-size:42px!important;margin:10px 0!important}.blx-cert-en{font-size:23px!important}.blx-cert-name{font-size:46px!important;padding:14px 28px!important;width:76%!important;color:#fff!important}.blx-cert-score{font-size:48px!important;padding:10px 30px!important;color:#f8df92!important}.blx-cert-score small{color:#fff!important}.blx-cert-details{font-size:16px!important;margin:10px 22px!important}.blx-cert-details b{font-size:17px!important}.blx-cert-bottom{font-size:15px!important;margin-top:5px!important}.blx-cert-seal{width:105px!important;height:105px!important}.blx-cert-sign .signature{font-size:31px!important}';
+  stage.append(style,clone);document.body.appendChild(stage);
+  await new Promise(r=>setTimeout(r,350));
+  const canvas=await window.html2canvas(clone,{backgroundColor:'#f8fcfc',scale:3,useCORS:true,logging:false,width:1122,height:794,windowWidth:1122,windowHeight:794});
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+  pdf.addImage(canvas.toDataURL('image/jpeg',0.98),'JPEG',0,0,297,210,undefined,'FAST');
+  const safe=String(id||'BioLab-X-Certificate').replace(/[^a-z0-9_-]/gi,'_');
+  pdf.save(safe+'.pdf');
+ }catch(err){
+  console.error('Certificate PDF generation failed',err);
+  alert('تعذر إنشاء PDF. تأكد من اتصال الإنترنت ثم أعد المحاولة.');
+ }finally{if(stage)stage.remove();}
 }
 
 // Clinical case assessment: randomized 10-question set, explanations, and certificate.
