@@ -2425,6 +2425,21 @@ async function finishGeneralExam(){
   catch(err){console.error('Automatic certificate issue failed:',err);const panel=document.getElementById('certificate');if(panel)panel.innerHTML='<div class="result">اجتزت الاختبار بنجاح، لكن تعذر إصدار الشهادة إلكترونياً الآن. نتيجتك محفوظة محلياً؛ يرجى إعادة المحاولة لاحقاً أو التواصل مع الإدارة.</div>';}
  }else{saveQuizAttemptToCloud(pct).catch(e=>{const n=document.getElementById('examNotice');if(n)n.textContent+=' · تعذر حفظ النتيجة سحابياً.';console.warn('Quiz attempt save failed',e);});}
 }
+function fitBioLabCertificateName(scope){
+ const el=scope?.querySelector('.blx-cert-name');if(!el)return;
+ const width=el.getBoundingClientRect().width||el.clientWidth||300;
+ const text=el.textContent||'';
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ let size=width<400?34:58;
+ if(ctx&&text){ctx.font='900 100px Arial';const measured=ctx.measureText(text).width||1;size=Math.min(size,Math.floor((width-18)*100/measured));}
+ size=Math.max(15,size);
+ el.style.setProperty('font-size',size+'px','important');
+ el.style.setProperty('white-space','nowrap','important');
+ el.style.setProperty('overflow','hidden','important');
+ el.style.setProperty('overflow-wrap','normal','important');
+ el.style.setProperty('word-break','normal','important');
+ el.style.setProperty('line-height','1','important');
+}
 async function renderLegacyCertificate(c,panel){
  const esc=v=>String(v??'').replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
  const date=new Date(c.date||Date.now());
@@ -2441,6 +2456,7 @@ async function renderLegacyCertificate(c,panel){
  .blx-cert-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto}
  </style><div class="blx-cert"><div class="blx-cert-field blx-cert-name">${esc(c.name)}</div><div class="blx-cert-field blx-cert-score">${Number(c.score||0)}%</div><div class="blx-cert-field blx-cert-id">${esc(c.id)}</div><div class="blx-cert-field blx-cert-date">${date.toLocaleDateString('en-GB')}</div><a class="blx-cert-qr-link" href="${esc(verifyUrl)}" target="_blank" rel="noopener"><img alt="QR للتحقق" src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=${encodeURIComponent(verifyUrl)}"></a></div>
  <div class="blx-cert-actions"><button type="button" class="btn primary" id="blx-download-certificate" data-certificate-title="${esc(c.course)}" data-certificate-score="${Number(c.score||0)}" data-certificate-id="${esc(c.id)}">⬇ تنزيل الشهادة PDF</button><a class="btn" href="${esc(verifyUrl)}" target="_blank" rel="noopener">التحقق</a></div>`;
+ fitBioLabCertificateName(panel);
  const button=panel.querySelector('#blx-download-certificate');
  button?.addEventListener('click',()=>printLearningCertificate(c.course,c.score,c.id));
 }
@@ -2456,14 +2472,14 @@ async function issueAutomaticCertificate(cert){
  if(panel)panel.innerHTML=`<style>
  .blx-cert{position:relative;width:100%;max-width:1122px;aspect-ratio:3/2;margin:0 auto;overflow:hidden;background:#f7fbfc url("/BioLab-X/assets/certificate-template.jpg") center/100% 100% no-repeat;box-shadow:0 12px 34px #092b3c22;color:#061c2d;font-family:Arial,Tahoma,sans-serif}
  .blx-cert-field{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
- .blx-cert-name{left:18.2%;top:39.1%;width:63.6%;height:10.8%;font-size:clamp(42px,7vw,76px);color:#f8ffff;text-shadow:0 2px 3px #002c31}
+ .blx-cert-name{left:18.2%;top:39.1%;width:63.6%;height:10.8%;font-size:clamp(20px,3.2vw,38px);white-space:nowrap;overflow:hidden;overflow-wrap:normal;word-break:normal;color:#f8ffff;text-shadow:0 2px 3px #002c31}
  .blx-cert-score{left:35.8%;top:61.2%;width:18.2%;height:10.1%;font-size:clamp(18px,3vw,34px);color:#fff8d7}
  .blx-cert-id{left:10.1%;top:74.5%;width:23.5%;height:5.2%;font-size:clamp(9px,1.35vw,16px);color:#183448}
  .blx-cert-date{left:66.1%;top:74.5%;width:19%;height:5.2%;font-size:clamp(9px,1.35vw,16px);color:#183448}
  .blx-cert-qr-link{position:absolute;left:87%;top:75%;width:9.5%;height:13%;display:flex;align-items:center;justify-content:center;background:#fff}
  .blx-cert-qr-link img{display:block;width:100%;height:100%;object-fit:contain}
  .blx-cert-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto}
- @media(max-width:600px){.blx-cert{width:100%;aspect-ratio:3/2}.blx-cert-name{font-size:clamp(40px,7vw,58px)}.blx-cert-score{font-size:clamp(13px,3vw,20px)}.blx-cert-id,.blx-cert-date{font-size:clamp(7px,1.5vw,10px)}}
+ @media(max-width:600px){.blx-cert{width:100%;aspect-ratio:3/2}.blx-cert-name{font-size:clamp(18px,4.2vw,30px);white-space:nowrap;overflow:hidden;overflow-wrap:normal;word-break:normal}.blx-cert-score{font-size:clamp(13px,3vw,20px)}.blx-cert-id,.blx-cert-date{font-size:clamp(7px,1.5vw,10px)}}
  @media print{.blx-cert{width:100%!important;aspect-ratio:3/2!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.blx-cert-actions{display:none!important}@page{size:297mm 198mm;margin:0}}
  </style>
  <div class="blx-cert" role="img" aria-label="شهادة إتمام تدريب BioLab X">
@@ -2483,6 +2499,7 @@ async function issueAutomaticCertificate(cert){
   </div>
   <div id="blx-pdf-status" role="status" aria-live="polite" style="min-height:24px;margin-top:12px;font-size:13px;color:#31545a"></div>
  </section>`;
+ fitBioLabCertificateName(panel);
  const downloadButton=panel?.querySelector('#blx-download-certificate');
  if(downloadButton)downloadButton.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();printLearningCertificate(this.dataset.certificateTitle,this.dataset.certificateScore,this.dataset.certificateId);});
  const printButton=panel?.querySelector('#blx-print-certificate');
@@ -2542,13 +2559,13 @@ async function printLearningCertificate(title,pct,id){
    '\n*{box-sizing:border-box!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}'+
    '\n.blx-cert{display:block!important;position:relative!important;width:1122px!important;height:748px!important;min-height:748px!important;max-width:none!important;aspect-ratio:3/2!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background-size:100% 100%!important;background-position:center!important}'+
    '\n.blx-cert-field{position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:900!important;line-height:1.15!important}'+
-   '\n.blx-cert-name{left:18.2%!important;top:39.1%!important;width:63.6%!important;height:10.8%!important;font-size:76px!important;color:#fff!important}'+
+   '\n.blx-cert-name{left:18.2%!important;top:39.1%!important;width:63.6%!important;height:10.8%!important;font-size:58px!important;white-space:nowrap!important;overflow:hidden!important;overflow-wrap:normal!important;word-break:normal!important;color:#fff!important}'+
    '\n.blx-cert-score{left:35.8%!important;top:61.2%!important;width:18.2%!important;height:10.1%!important;font-size:34px!important;color:#fff8d7!important}'+
    '\n.blx-cert-id{left:10.1%!important;top:74.5%!important;width:23.5%!important;height:5.2%!important;font-size:16px!important}'+
    '\n.blx-cert-date{left:66.1%!important;top:74.5%!important;width:19%!important;height:5.2%!important;font-size:16px!important}'+
    '\n.blx-cert-qr-link{left:87%!important;top:75%!important;width:9.5%!important;height:13%!important;display:flex!important;background:#fff!important}'+
    '\n.blx-cert-qr-link img{width:100%!important;height:100%!important;object-fit:contain!important}';
-  stage.append(style,clone);document.body.appendChild(stage);
+  stage.append(style,clone);document.body.appendChild(stage);fitBioLabCertificateName(clone);
   const qr=clone.querySelector('.blx-cert-qr-link img');
   await waitImage(qr);
   const bg=new Image();bg.src='/BioLab-X/assets/certificate-template.jpg';await waitImage(bg);
