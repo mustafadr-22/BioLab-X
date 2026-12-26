@@ -111,3 +111,11 @@ Scientific content update: reviewed test-specific profiles are being expanded in
 - تم فحص صياغة JavaScript المضمنة في صفحات المنصة الخمس: الصفحة الرئيسية، الإدارة، الأطلس المجهري، ورقة المختبر، وMedical Quest.
 - تم التحقق من وجود صفحات الروابط الداخلية المستخدمة في التنقل.
 - هذه مراجعة ساكنة للكود والبيانات؛ لا تُعد اختبارًا حيًا لكل تفاعل أو تحققًا بصريًا من كل صورة خارجية.
+
+
+## BioLab World – 26-12-2026
+- Added `world.html`, a standalone, mobile-friendly gamified laboratory hub linked from the main navigation and home hero.
+- Includes five introductory educational missions (sample reception, microscopy, CBC, PCR, and QC), a daily challenge, XP, six learner ranks, and achievement badges.
+- Learner progress is stored locally in the same browser using the isolated key `blx_world_profile_v1`; it does not overwrite the existing assessment, certificate, or learner-profile data.
+- The 3D-style room is a lightweight CSS perspective scene and is a first gameplay layer, not a full WebGL game engine. The existing advanced 3D laboratory remains available from the main platform.
+- All scenarios use synthetic educational data. The game is free and has no required account, paid API, or external runtime library.
