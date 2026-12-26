@@ -2431,9 +2431,12 @@ async function issueAutomaticCertificate(cert){
   <div class="blx-cert-field blx-cert-date">${issued.toLocaleDateString('en-GB')}</div>
   <a class="blx-cert-qr-link" href="${verifyUrl}" target="_blank" rel="noopener" aria-label="التحقق من الشهادة"><img id="blx-cert-qr" alt="QR للتحقق من الشهادة"></a>
  </div>
- <div class="blx-cert-actions"><button type="button" class="btn primary" data-certificate-title="${esc(cert.course_title)}" data-certificate-score="${Number(cert.score)}" data-certificate-id="${esc(cert.certificate_number)}">تنزيل الشهادة PDF</button><a class="btn" href="${verifyUrl}" target="_blank" rel="noopener">التحقق من الشهادة</a></div>`;
- const downloadButton=panel?.querySelector('[data-certificate-id]');
- if(downloadButton)downloadButton.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();window.printLearningCertificate?.(this.dataset.certificateTitle,this.dataset.certificateScore,this.dataset.certificateId);});
+ <div class="blx-cert-actions" style="display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:20!important;gap:12px!important;margin:18px auto!important;padding:12px!important;background:#eaf5f3!important;border:1px solid #b8d9cf!important;border-radius:14px!important">
+  <button type="button" class="btn primary" id="blx-download-certificate" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;min-height:48px!important;padding:12px 22px!important;font-size:16px!important" data-certificate-title="${esc(cert.course_title)}" data-certificate-score="${Number(cert.score)}" data-certificate-id="${esc(cert.certificate_number)}">⬇ تنزيل الشهادة PDF</button>
+  <a class="btn" href="${verifyUrl}" target="_blank" rel="noopener" style="display:inline-flex!important;align-items:center;min-height:48px!important">التحقق من الشهادة</a>
+ </div>`;
+ const downloadButton=panel?.querySelector('#blx-download-certificate');
+ if(downloadButton)downloadButton.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();printLearningCertificate(this.dataset.certificateTitle,this.dataset.certificateScore,this.dataset.certificateId);});
  const loadScript=src=>new Promise((resolve,reject)=>{if(window.QRCode?.toDataURL)return resolve();const el=document.createElement('script');el.src=src;el.onload=()=>window.QRCode?.toDataURL?resolve():reject(new Error('QR library unavailable'));el.onerror=reject;document.head.appendChild(el);});
  try{
   try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js');}
@@ -2487,6 +2490,7 @@ async function printLearningCertificate(title,pct,id){
   alert('تعذر إنشاء PDF. تأكد من اتصال الإنترنت ثم أعد المحاولة.');
  }finally{if(stage)stage.remove();}
 }
+window.printLearningCertificate=printLearningCertificate;
 
 
 // Clinical case assessment: randomized 10-question set, explanations, and certificate.
