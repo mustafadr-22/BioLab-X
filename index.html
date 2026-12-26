@@ -2392,7 +2392,7 @@ async function issueAutomaticCertificate(attemptId,title,pct){
  });
  if(!response.ok)throw new Error('تعذر إصدار الشهادة ('+response.status+'): '+(await response.text()).slice(0,240));
  const data=await response.json(),cert=Array.isArray(data)?data[0]:data;if(!cert?.certificate_number||!cert?.verification_code)throw new Error('استجابة الشهادة غير مكتملة');
- const verifyUrl=location.origin+location.pathname.replace(/\\/$/,'')+'/verify.html?number='+encodeURIComponent(cert.certificate_number)+'&code='+encodeURIComponent(cert.verification_code);
+ const verifyUrl=location.origin+location.pathname.replace(/\/$/,'')+'/verify.html?number='+encodeURIComponent(cert.certificate_number)+'&code='+encodeURIComponent(cert.verification_code);
  const local=JSON.parse(localStorage.getItem('blx_certificates')||'[]');
  if(!local.some(x=>x.id===cert.certificate_number))local.push({id:cert.certificate_number,name:cert.learner_name,course:cert.course_title,score:Number(cert.score),date:cert.issued_at,dateLabel:new Date(cert.issued_at).toLocaleString('ar-IQ'),verificationCode:cert.verification_code,verifyUrl});
  localStorage.setItem('blx_certificates',JSON.stringify(local));
