@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BioLab X World — Standalone Lab Test</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#15353a;color:white;font-family:Arial,system-ui;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#head{position:fixed;top:10px;right:10px;left:10px;display:flex;justify-content:space-between;pointer-events:none}
+.p{background:#061b22df;padding:9px 12px;border-radius:12px;border:1px solid #ffffff44;font-size:13px}
+#msg{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:#061b22df;padding:9px 12px;border-radius:12px;font-size:13px;white-space:nowrap}
+#joy{position:fixed;left:18px;bottom:25px;width:116px;height:116px;border-radius:50%;background:#ffffff28;border:2px solid #ffffff88;touch-action:none}
+#knob{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#55d6b0;border:2px solid white}
+#look{position:fixed;right:0;bottom:0;width:58vw;height:60vh;touch-action:none}
+#buttons{position:fixed;right:14px;bottom:25px;display:flex;flex-direction:column;gap:9px}
+button{background:#087e69;color:white;border:1px solid #ffffff66;border-radius:13px;padding:13px 15px;font-size:14px;font-weight:bold}
+button:disabled{opacity:.4}
+#load{position:fixed;inset:0;background:#15353a;display:grid;place-items:center;text-align:center;padding:24px}
+#err{color:#ffcaca;max-width:300px}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div id="head"><div class="p"><b>🧬 BioLab X World</b></div><div class="p" id="state">تحميل المشهد</div></div>
+<div id="msg">حرّك العصا للمشي واسحب يمين الشاشة للنظر</div>
+<div id="look"></div><div id="joy"><div id="knob"></div></div>
+<div id="buttons"><button id="enter" disabled>دخول المختبر</button><button id="exit" disabled>خروج</button></div>
+<div id="load"><div><div style="font-size:38px">🧪</div><b>تحميل مختبر BioLab X</b><p>يحتاج اتصال إنترنت لتحميل محرك 3D</p><div id="err"></div></div></div>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+(()=>{const $=x=>document.getElementById(x),canvas=$('c');let engine,scene,camera,mx=0,my=0,near=false,inside=false,pid=null,lx=0,ly=0;
+function fail(t){$('load').innerHTML='<div><h3>تعذر تشغيل المشهد</h3><p>'+t+'</p><p>تأكد من الإنترنت وافتح الرابط في Chrome.</p></div>';$('state').textContent='خطأ'}
+if(!window.BABYLON){fail('لم يتم تحميل محرك 3D');return}
+try{
+engine=new BABYLON.Engine(canvas,true,{antialias:true,adaptToDeviceRatio:true});scene=new BABYLON.Scene(engine);scene.clearColor=new BABYLON.Color4(.12,.24,.26,1);
+let light=new BABYLON.HemisphericLight('light',new BABYLON.Vector3(0,1,0),scene);light.intensity=1.2;
+const M=(n,c)=>{let m=new BABYLON.StandardMaterial(n,scene);m.diffuseColor=BABYLON.Color3.FromHexString(c);return m}, green=M('ground','#47765c'),wall=M('wall','#e5e4d7'),blue=M('roof','#167c83'),dark=M('bench','#69513d'),white=M('device','#f4f5f0'),screen=M('screen','#16a5b0');
+const B=(n,x,y,z,w,h,d,m)=>{let o=BABYLON.MeshBuilder.CreateBox(n,{width:w,height:h,depth:d},scene);o.position.set(x,y,z);o.material=m;return o};
+let g=BABYLON.MeshBuilder.CreateGround('ground',{width:80,height:80},scene);g.material=green;
+B('rear',0,3,-12,22,6,.5,wall);B('left',-11,3,-6,.5,6,12,wall);B('right',11,3,-6,.5,6,12,wall);B('frontL',-7,3,0,8,6,.5,wall);B('frontR',7,3,0,8,6,.5,wall);B('lintel',0,5.5,0,6,1,.5,blue);B('roof',0,6.2,-6,23,.4,13,blue);B('sign',0,7.2,-12.4,12,1.5,.3,dark);
+for(let x of [-6,0,6]){B('table',x,1,-8,4,.35,2,dark);B('analyzer',x,2.1,-8,2,1.8,1.5,white);B('display',x,2.2,-7.22,1.2,.7,.05,screen)}
+camera=new BABYLON.FreeCamera('player',new BABYLON.Vector3(0,2,18),scene);camera.setTarget(new BABYLON.Vector3(0,2,-8));scene.activeCamera=camera;
+scene.onBeforeRenderObservable.add(()=>{let dt=Math.min(engine.getDeltaTime()/16.67,2),f=camera.getDirection(BABYLON.Axis.Z),r=camera.getDirection(BABYLON.Axis.X);f.y=0;r.y=0;f.normalize();r.normalize();camera.position.addInPlace(f.scale(my*.15*dt)).addInPlace(r.scale(mx*.15*dt));near=!inside&&Math.hypot(camera.position.x,camera.position.z-2)<9;$('enter').disabled=!near;$('exit').disabled=!inside;$('msg').textContent=inside?'داخل المختبر — اضغط خروج':near?'اقتربت من المختبر — اضغط دخول':'حرّك العصا للمشي واسحب يمين الشاشة للنظر'});
+$('enter').onclick=()=>{if(near){inside=true;camera.position.set(0,2,1);camera.setTarget(new BABYLON.Vector3(0,2,-8))}};$('exit').onclick=()=>{inside=false;camera.position.set(0,2,18);camera.setTarget(new BABYLON.Vector3(0,2,-8))};
+engine.runRenderLoop(()=>scene.render());window.addEventListener('resize',()=>engine.resize());$('load').style.display='none';$('state').textContent='المشهد يعمل';
+}catch(e){fail(e.message)}
+const joy=$('joy'),knob=$('knob');function move(e){let b=joy.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,n=Math.hypot(x,y),k=n>35?35/n:1;x*=k;y*=k;mx=x/35;my=-y/35;knob.style.transform='translate('+x+'px,'+y+'px)'}function reset(){mx=my=0;knob.style.transform='translate(0,0)'}
+joy.onpointerdown=e=>{joy.setPointerCapture(e.pointerId);move(e)};joy.onpointermove=e=>{if(e.buttons)move(e)};joy.onpointerup=reset;joy.onpointercancel=reset;
+const look=$('look');look.onpointerdown=e=>{look.setPointerCapture(e.pointerId);pid=e.pointerId;lx=e.clientX;ly=e.clientY};look.onpointermove=e=>{if(pid!==e.pointerId||!camera)return;camera.rotation.y+=(e.clientX-lx)*.006;camera.rotation.x=Math.max(-.4,Math.min(.4,camera.rotation.x+(e.clientY-ly)*.003));lx=e.clientX;ly=e.clientY};look.onpointerup=look.onpointercancel=()=>pid=null;
+})();
+</script></body></html>
