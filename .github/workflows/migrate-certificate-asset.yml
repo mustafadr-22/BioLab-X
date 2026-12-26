@@ -1,0 +1,27 @@
+name: Migrate certificate artwork into GitHub
+on:
+  push:
+    paths:
+      - ".github/workflows/migrate-certificate-asset.yml"
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the existing certificate artwork
+        run: |
+          mkdir -p assets
+          curl --fail --location --silent --show-error \
+            "https://biolab-guide.floot.app/_cdn/static/8dfbaca8-3ec9-41ba-b989-2bda4f1faff4-biolab-certificate-template.jpg" \
+            --output assets/certificate-template.jpg
+          file assets/certificate-template.jpg
+          test "$(file --brief --mime-type assets/certificate-template.jpg)" = "image/jpeg"
+      - name: Commit artwork to this repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/certificate-template.jpg
+          git commit -m "Move certificate artwork into BioLab X repository" || exit 0
+          git push
