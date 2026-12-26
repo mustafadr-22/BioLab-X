@@ -2432,7 +2432,7 @@ async function renderLegacyCertificate(c,panel){
  panel.innerHTML=`<style>
  .blx-cert{position:relative;width:100%;max-width:1122px;aspect-ratio:3/2;margin:0 auto;overflow:hidden;background:#f7fbfc url("/BioLab-X/assets/certificate-template.jpg") center/100% 100% no-repeat}
  .blx-cert-field{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
- .blx-cert-name{left:18.2%;top:39.1%;width:63.6%;height:10.8%;font-size:clamp(20px,5.2vw,56px);color:#fff;text-shadow:0 2px 3px #002c31}
+ .blx-cert-name{left:18.2%;top:39.1%;width:63.6%;height:10.8%;font-size:clamp(42px,7vw,76px);color:#fff;text-shadow:0 2px 3px #002c31}
  .blx-cert-score{left:35.8%;top:61.2%;width:18.2%;height:10.1%;font-size:clamp(18px,3vw,34px);color:#fff8d7}
  .blx-cert-id{left:10.1%;top:74.5%;width:23.5%;height:5.2%;font-size:clamp(9px,1.35vw,16px);color:#183448}
  .blx-cert-date{left:66.1%;top:74.5%;width:19%;height:5.2%;font-size:clamp(9px,1.35vw,16px);color:#183448}
@@ -2456,14 +2456,14 @@ async function issueAutomaticCertificate(cert){
  if(panel)panel.innerHTML=`<style>
  .blx-cert{position:relative;width:100%;max-width:1122px;aspect-ratio:3/2;margin:0 auto;overflow:hidden;background:#f7fbfc url("/BioLab-X/assets/certificate-template.jpg") center/100% 100% no-repeat;box-shadow:0 12px 34px #092b3c22;color:#061c2d;font-family:Arial,Tahoma,sans-serif}
  .blx-cert-field{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
- .blx-cert-name{left:18.2%;top:39.1%;width:63.6%;height:10.8%;font-size:clamp(20px,5.2vw,56px);color:#f8ffff;text-shadow:0 2px 3px #002c31}
+ .blx-cert-name{left:18.2%;top:39.1%;width:63.6%;height:10.8%;font-size:clamp(42px,7vw,76px);color:#f8ffff;text-shadow:0 2px 3px #002c31}
  .blx-cert-score{left:35.8%;top:61.2%;width:18.2%;height:10.1%;font-size:clamp(18px,3vw,34px);color:#fff8d7}
  .blx-cert-id{left:10.1%;top:74.5%;width:23.5%;height:5.2%;font-size:clamp(9px,1.35vw,16px);color:#183448}
  .blx-cert-date{left:66.1%;top:74.5%;width:19%;height:5.2%;font-size:clamp(9px,1.35vw,16px);color:#183448}
  .blx-cert-qr-link{position:absolute;left:87%;top:75%;width:9.5%;height:13%;display:flex;align-items:center;justify-content:center;background:#fff}
  .blx-cert-qr-link img{display:block;width:100%;height:100%;object-fit:contain}
  .blx-cert-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto}
- @media(max-width:600px){.blx-cert{width:100%;aspect-ratio:3/2}.blx-cert-name{font-size:clamp(16px,4.8vw,28px)}.blx-cert-score{font-size:clamp(13px,3vw,20px)}.blx-cert-id,.blx-cert-date{font-size:clamp(7px,1.5vw,10px)}}
+ @media(max-width:600px){.blx-cert{width:100%;aspect-ratio:3/2}.blx-cert-name{font-size:clamp(40px,7vw,58px)}.blx-cert-score{font-size:clamp(13px,3vw,20px)}.blx-cert-id,.blx-cert-date{font-size:clamp(7px,1.5vw,10px)}}
  @media print{.blx-cert{width:100%!important;aspect-ratio:3/2!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.blx-cert-actions{display:none!important}@page{size:297mm 198mm;margin:0}}
  </style>
  <div class="blx-cert" role="img" aria-label="شهادة إتمام تدريب BioLab X">
@@ -2544,7 +2544,7 @@ async function printLearningCertificate(title,pct,id){
    '\n*{box-sizing:border-box!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}'+
    '\n.blx-cert{display:block!important;position:relative!important;width:1122px!important;height:748px!important;min-height:748px!important;max-width:none!important;aspect-ratio:3/2!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background-size:100% 100%!important;background-position:center!important}'+
    '\n.blx-cert-field{position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:900!important;line-height:1.15!important}'+
-   '\n.blx-cert-name{left:18.2%!important;top:39.1%!important;width:63.6%!important;height:10.8%!important;font-size:52px!important;color:#fff!important}'+
+   '\n.blx-cert-name{left:18.2%!important;top:39.1%!important;width:63.6%!important;height:10.8%!important;font-size:76px!important;color:#fff!important}'+
    '\n.blx-cert-score{left:35.8%!important;top:61.2%!important;width:18.2%!important;height:10.1%!important;font-size:34px!important;color:#fff8d7!important}'+
    '\n.blx-cert-id{left:10.1%!important;top:74.5%!important;width:23.5%!important;height:5.2%!important;font-size:16px!important}'+
    '\n.blx-cert-date{left:66.1%!important;top:74.5%!important;width:19%!important;height:5.2%!important;font-size:16px!important}'+
@@ -2572,7 +2572,7 @@ async function printLearningCertificate(title,pct,id){
   if(printTab&&!printTab.closed){
    const printStyle=[...root.querySelectorAll('style')].map(x=>x.textContent).join('\n')+
     '\n@page{size:297mm 198mm;margin:0}html,body{margin:0!important;padding:0!important;width:297mm;height:198mm;background:#fff!important}'+
-    '.blx-cert{width:297mm!important;height:198mm!important;max-width:none!important;aspect-ratio:3/2!important;margin:0!important;box-shadow:none!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}';
+    '.blx-cert{width:297mm!important;height:198mm!important;max-width:none!important;aspect-ratio:3/2!important;margin:0!important;box-shadow:none!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.blx-cert-name{font-size:76px!important;line-height:1!important;white-space:nowrap!important;letter-spacing:.2px!important}';
    printTab.document.open();
    printTab.document.write('<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe+'</title><style>'+printStyle+'</style></head><body>'+clone.outerHTML+'<script>window.onload=function(){setTimeout(function(){window.focus();window.print()},700)}<\/script></body></html>');
    printTab.document.close();
