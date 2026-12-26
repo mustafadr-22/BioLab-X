@@ -2427,9 +2427,10 @@ function printLearningCertificate(title,pct,id){
   win=window.open('','_blank');
   const clone=source.cloneNode(true);
   clone.querySelectorAll('.blx-cert-actions,.exam-tools,button,a').forEach(el=>el.remove());
-  const styles=[...root.querySelectorAll('style')].map(el=>el.textContent).join('\n');
+  const styles=[...root.querySelectorAll('style')].map(el=>el.textContent.replace(/@media\\s+print\\s*\\{[\\s\\S]*?\\}\\s*/g,'')).join('\n');
   const printCss=[
    '@page{size:A4 landscape;margin:7mm}',
+   'body *{visibility:visible!important}',
    '*{box-sizing:border-box!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}',
    'html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;background:#fff!important}',
    'body{font-family:Arial,Tahoma,sans-serif!important}',
