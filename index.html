@@ -2440,10 +2440,17 @@ async function issueAutomaticCertificate(cert){
  const loadScript=src=>new Promise((resolve,reject)=>{if(window.QRCode?.toDataURL)return resolve();const el=document.createElement('script');el.src=src;el.onload=()=>window.QRCode?.toDataURL?resolve():reject(new Error('QR library unavailable'));el.onerror=reject;document.head.appendChild(el);});
  try{
   try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js');}
-  catch(firstError){await loadScript('https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js');}
+  catch(firstError){
+   try{await loadScript('https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js');}
+   catch(secondError){await loadScript('https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js');}
+  }
   const qr=panel?.querySelector('#blx-cert-qr');
   if(qr){qr.src=await window.QRCode.toDataURL(verifyUrl,{width:320,margin:2,errorCorrectionLevel:'H',color:{dark:'#071a2b',light:'#ffffff'}});qr.alt='امسح الرمز للتحقق من الشهادة';}
- }catch(err){console.error('Certificate QR generation failed',err);const qr=panel?.querySelector('.blx-cert-qr-link');if(qr)qr.innerHTML='<span style="font-size:10px;color:#071a2b;text-align:center;padding:4px">تعذر إنشاء الرمز<br>استخدم رابط التحقق</span>';}
+ }catch(err){
+  console.error('Certificate QR generation failed',err);
+  const qr=panel?.querySelector('#blx-cert-qr');
+  if(qr){qr.crossOrigin='anonymous';qr.src='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data='+encodeURIComponent(verifyUrl);qr.alt='امسح الرمز للتحقق من الشهادة';}
+ }
  if(typeof window.blxTrackLearningEvent==='function')window.blxTrackLearningEvent('certificate_viewed','certificate',cert.certificate_number,{score:Number(cert.score),automatic:true});
 }
 function makeCertificate(title,pct,target){let id='BLX-'+Date.now().toString(36).toUpperCase();let certs=JSON.parse(localStorage.getItem('blx_certificates')||'[]');certs.push({id,name:(localStorage.getItem('blx_student')||'المتدرب').trim(),course:title,score:Number(pct),date:new Date().toISOString(),dateLabel:new Date().toLocaleString('ar-IQ')});localStorage.setItem('blx_certificates',JSON.stringify(certs));document.getElementById(target).innerHTML=`<div class="card" id="certificate-print" style="text-align:center;border:3px double var(--gold);padding:26px"><div style="font-size:35px">🏅</div><div class="eyebrow">BIOLAB X ACADEMY</div><h2 style="color:var(--gold)">شهادة إتمام تعليمية</h2><p>تشهد الأكاديمية بأن المتدرب/ة</p><h2 style="color:var(--teal)">${(localStorage.getItem('blx_student')||'المتدرب').replace(/[<>]/g,'')}</h2><p>قد أتم بنجاح: <b>${title}</b></p><h2>${pct}%</h2><p>رقم الشهادة: ${id}</p><p><b>MUSTAFA M HADI</b> · @info_medic7</p><small>شهادة تعليمية صادرة عن نموذج BioLab X، وليست ترخيصاً أو اعتماداً مهنياً.</small><div class="exam-tools" style="justify-content:center"><button class="btn primary" onclick="printLearningCertificate('${title.replace(/'/g,'')}','${pct}','${id}')">تنزيل الشهادة PDF</button></div></div>`;}
