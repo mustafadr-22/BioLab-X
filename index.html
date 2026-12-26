@@ -2522,67 +2522,64 @@ async function issueAutomaticCertificate(cert){
 }
 function makeCertificate(title,pct,target){let id='BLX-'+Date.now().toString(36).toUpperCase();let certs=JSON.parse(localStorage.getItem('blx_certificates')||'[]');certs.push({id,name:(localStorage.getItem('blx_student')||'المتدرب').trim(),course:title,score:Number(pct),date:new Date().toISOString(),dateLabel:new Date().toLocaleString('ar-IQ')});localStorage.setItem('blx_certificates',JSON.stringify(certs));document.getElementById(target).innerHTML=`<div class="card" id="certificate-print" style="text-align:center;border:3px double var(--gold);padding:26px"><div style="font-size:35px">🏅</div><div class="eyebrow">BIOLAB X ACADEMY</div><h2 style="color:var(--gold)">شهادة إتمام تعليمية</h2><p>تشهد الأكاديمية بأن المتدرب/ة</p><h2 style="color:var(--teal)">${(localStorage.getItem('blx_student')||'المتدرب').replace(/[<>]/g,'')}</h2><p>قد أتم بنجاح: <b>${title}</b></p><h2>${pct}%</h2><p>رقم الشهادة: ${id}</p><p><b>MUSTAFA M HADI</b> · @info_medic7</p><small>شهادة تعليمية صادرة عن نموذج BioLab X، وليست ترخيصاً أو اعتماداً مهنياً.</small><div class="exam-tools" style="justify-content:center"><button class="btn primary" onclick="printLearningCertificate('${title.replace(/'/g,'')}','${pct}','${id}')">تنزيل الشهادة PDF</button></div></div>`;}
 async function printLearningCertificate(title,pct,id){
- const root=document.getElementById('certificate');
- const source=root?.querySelector('.blx-cert');
- const status=root?.querySelector('#blx-pdf-status');
- const button=root?.querySelector('#blx-download-certificate');
- if(!source){if(status)status.textContent='الشهادة غير ظاهرة. افتح عرض الشهادة أولاً.';return;}
- const say=(message)=>{if(status)status.textContent=message;};
- const safe=String(id||'BioLab-X-Certificate').replace(/[^a-z0-9_-]/gi,'_');
- let stage=null;
- if(button){button.disabled=true;button.textContent='⏳ جارٍ تجهيز PDF...';}
- say('جارٍ تجهيز الشهادة بالحجم الأصلي، يرجى الانتظار...');
+ const panel=document.getElementById('certificate');
+ const source=panel?.querySelector('.blx-cert');
+ const status=panel?.querySelector('#blx-pdf-status');
+ const button=panel?.querySelector('#blx-download-certificate');
+ const say=m=>{if(status)status.textContent=m;};
+ if(!source){say('الشهادة غير ظاهرة. افتح عرض الشهادة أولاً.');return;}
+ const escName=source.querySelector('.blx-cert-name')?.textContent?.trim()||'';
+ const score=Number(source.querySelector('.blx-cert-score')?.textContent?.replace(/[^\d.]/g,''))||Number(pct)||0;
+ const certId=source.querySelector('.blx-cert-id')?.textContent?.trim()||String(id||'');
+ const dateText=source.querySelector('.blx-cert-date')?.textContent?.trim()||new Date().toLocaleDateString('en-GB');
+ const qrLink=source.querySelector('.blx-cert-qr-link');
+ const verifyUrl=qrLink?.href||location.origin+location.pathname.replace(/\/$/,'')+'/verify.html?number='+encodeURIComponent(certId);
+ const safe=String(certId||'BioLab-X-Certificate').replace(/[^a-z0-9_-]/gi,'_');
+ if(button){button.disabled=true;button.textContent='⏳ جارٍ إنشاء PDF...';}
+ say('جارٍ إنشاء الشهادة بدقة ثابتة، يرجى الانتظار...');
  const loadScript=(src,ready)=>new Promise((resolve,reject)=>{
   if(ready())return resolve();
-  const script=document.createElement('script');
-  script.src=src;script.onload=()=>ready()?resolve():reject(new Error('لم تكتمل تهيئة مكتبة PDF'));
-  script.onerror=()=>reject(new Error('تعذر تحميل مكتبة PDF'));
-  document.head.appendChild(script);
-  setTimeout(()=>reject(new Error('انتهت مهلة تحميل مكتبة PDF')),12000);
+  const el=document.createElement('script');el.src=src;
+  el.onload=()=>ready()?resolve():reject(new Error('تعذر تهيئة المكتبة'));
+  el.onerror=()=>reject(new Error('تعذر تحميل مكتبة إنشاء PDF'));
+  document.head.appendChild(el);
+  setTimeout(()=>reject(new Error('انتهت مهلة تحميل المكتبة')),15000);
  });
- const waitImage=async(img)=>{
-  if(!img)return;
-  if(img.complete&&img.naturalWidth>0)return;
-  if(img.decode){try{await img.decode();return;}catch(e){}}
-  await new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});setTimeout(resolve,5000);});
- };
- const clone=source.cloneNode(true);
- clone.querySelectorAll('.blx-cert-actions,button').forEach(el=>el.remove());
- clone.querySelectorAll('a:not(.blx-cert-qr-link)').forEach(el=>el.remove());
  try{
-  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',()=>!!window.html2canvas);
   await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>!!window.jspdf?.jsPDF);
-  stage=document.createElement('div');
-  stage.style.cssText='position:fixed;left:-14000px;top:0;width:1122px;height:748px;z-index:-1;overflow:hidden;background:#fff';
-  const style=document.createElement('style');
-  style.textContent=[...root.querySelectorAll('style')].map(x=>x.textContent).join('\n')+
-   '\n*{box-sizing:border-box!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}'+
-   '\n.blx-cert{display:block!important;position:relative!important;width:1122px!important;height:748px!important;min-height:748px!important;max-width:none!important;aspect-ratio:3/2!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background-size:100% 100%!important;background-position:center!important}'+
-   '\n.blx-cert-field{position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:900!important;line-height:1.15!important}'+
-   '\n.blx-cert-name{left:18.2%!important;top:39.1%!important;width:63.6%!important;height:10.8%!important;font-size:58px!important;white-space:nowrap!important;overflow:hidden!important;overflow-wrap:normal!important;word-break:normal!important;color:#fff!important}'+
-   '\n.blx-cert-score{left:35.8%!important;top:61.2%!important;width:18.2%!important;height:10.1%!important;font-size:34px!important;color:#fff8d7!important}'+
-   '\n.blx-cert-id{left:10.1%!important;top:74.5%!important;width:23.5%!important;height:5.2%!important;font-size:16px!important}'+
-   '\n.blx-cert-date{left:66.1%!important;top:74.5%!important;width:19%!important;height:5.2%!important;font-size:16px!important}'+
-   '\n.blx-cert-qr-link{left:87%!important;top:75%!important;width:9.5%!important;height:13%!important;display:flex!important;background:#fff!important}'+
-   '\n.blx-cert-qr-link img{width:100%!important;height:100%!important;object-fit:contain!important}';
-  stage.append(style,clone);document.body.appendChild(stage);fitBioLabCertificateName(clone);
-  const qr=clone.querySelector('.blx-cert-qr-link img');
-  await waitImage(qr);
-  const bg=new Image();bg.src='/BioLab-X/assets/certificate-template.jpg';await waitImage(bg);
-  if(document.fonts?.ready)await document.fonts.ready;
-  await new Promise(resolve=>setTimeout(resolve,250));
-  const canvas=await window.html2canvas(clone,{backgroundColor:'#fff',scale:3,useCORS:true,allowTaint:false,logging:false,width:1122,height:748,windowWidth:1122,windowHeight:748,scrollX:0,scrollY:0});
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js',()=>!!window.QRCode?.toDataURL);
+  const W=1536,H=1024;
+  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const template=new Image();template.src='/BioLab-X/assets/certificate-template.jpg';
+  await new Promise((resolve,reject)=>{if(template.complete&&template.naturalWidth)return resolve();template.onload=resolve;template.onerror=()=>reject(new Error('تعذر تحميل قالب الشهادة من مستودع GitHub'));setTimeout(()=>reject(new Error('انتهت مهلة تحميل قالب الشهادة')),10000);});
+  ctx.drawImage(template,0,0,W,H);
+  // Name is fitted to the green nameplate; it never wraps or spills into other certificate fields.
+  const nameBox={x:285,y:392,w:965,h:112};
+  let fontSize=76;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffffff';
+  do{ctx.font='900 '+fontSize+'px Arial, sans-serif';if(ctx.measureText(escName).width<=nameBox.w-48)break;fontSize-=1;}while(fontSize>30);
+  ctx.shadowColor='rgba(0,25,28,.45)';ctx.shadowBlur=3;ctx.shadowOffsetY=2;
+  ctx.fillText(escName,nameBox.x+nameBox.w/2,nameBox.y+nameBox.h/2,nameBox.w-32);
+  ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  // Score, certificate ID and issue date are drawn onto the exact artwork positions.
+  ctx.fillStyle='#fff8d7';ctx.font='900 58px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(String(score)+'%',690,680,230);
+  ctx.fillStyle='#183448';ctx.font='700 25px Arial,sans-serif';
+  ctx.fillText(certId,330,795,365);
+  ctx.fillText(dateText,1160,795,300);
+  const qrData=await window.QRCode.toDataURL(verifyUrl,{width:320,margin:1,errorCorrectionLevel:'H',color:{dark:'#071a2b',light:'#ffffff'}});
+  const qr=new Image();qr.src=qrData;
+  await new Promise((resolve,reject)=>{qr.onload=resolve;qr.onerror=()=>reject(new Error('تعذر إنشاء رمز QR'));});
+  ctx.fillStyle='#fff';ctx.fillRect(1335,760,145,145);ctx.drawImage(qr,1342,767,131,131);
   const {jsPDF}=window.jspdf;
   const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:[297,198],compress:true});
   pdf.addImage(canvas.toDataURL('image/jpeg',0.98),'JPEG',0,0,297,198,undefined,'FAST');
   pdf.save(safe+'.pdf');
-  say('تم إنشاء ملف PDF. تحقق من مجلد التنزيلات في هاتفك.');
+  say('تم إنشاء PDF بتصميم ثابت. تحقق من مجلد التنزيلات.');
  }catch(err){
-  console.error('Certificate PDF generation failed',err);
-  if(stage)stage.remove();stage=null;
-  say('تعذر إنشاء ملف PDF مباشرة: '+String(err?.message||'خطأ غير معروف')+'. لم نفتح نافذة بيضاء. جرّب زر «طباعة / حفظ PDF» أو أعد المحاولة بعد التأكد من الاتصال بالإنترنت.');
+  console.error('BioLab certificate PDF error',err);
+  say('تعذر إنشاء PDF: '+String(err?.message||'خطأ غير معروف')+'. تحقق من اتصال الإنترنت ثم أعد المحاولة.');
  }finally{
-  if(stage)stage.remove();
   if(button){button.disabled=false;button.textContent='⬇ تنزيل الشهادة PDF';}
  }
 }
