@@ -2411,7 +2411,7 @@ async function issueAutomaticCertificate(cert){
  if(!local.some(x=>x.id===cert.certificate_number))local.push({id:cert.certificate_number,name:cert.learner_name,course:cert.course_title,score:Number(cert.score),date:cert.issued_at,dateLabel:issued.toLocaleDateString('en-GB'),verificationCode:cert.verification_code,verifyUrl});
  localStorage.setItem('blx_certificates',JSON.stringify(local));
  const panel=document.getElementById('certificate');
- if(panel)panel.innerHTML='<style>
+ if(panel)panel.innerHTML=`<style>
  .blx-cert{position:relative;width:100%;max-width:1122px;aspect-ratio:3/2;margin:0 auto;overflow:hidden;background:#f7fbfc url("https://biolab-guide.floot.app/_cdn/static/8dfbaca8-3ec9-41ba-b989-2bda4f1faff4-biolab-certificate-template.jpg") center/100% 100% no-repeat;box-shadow:0 12px 34px #092b3c22;color:#061c2d;font-family:Arial,Tahoma,sans-serif}
  .blx-cert-field{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
  .blx-cert-name{left:18.2%;top:39.1%;width:63.6%;height:10.8%;font-size:clamp(17px,3.2vw,38px);color:#f8ffff;text-shadow:0 2px 3px #002c31}
@@ -2422,8 +2422,15 @@ async function issueAutomaticCertificate(cert){
  .blx-cert-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto}
  @media(max-width:600px){.blx-cert{width:100%;aspect-ratio:3/2}.blx-cert-name{font-size:clamp(12px,3.2vw,20px)}.blx-cert-score{font-size:clamp(13px,3vw,20px)}.blx-cert-id,.blx-cert-date{font-size:clamp(7px,1.5vw,10px)}}
  @media print{.blx-cert{width:100%!important;aspect-ratio:3/2!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.blx-cert-actions{display:none!important}@page{size:landscape;margin:0}}
- </style>'+
- '<div class="blx-cert" role="img" aria-label="شهادة إتمام تدريب BioLab X"><div class="blx-cert-field blx-cert-name">'+esc(cert.learner_name)+'</div><div class="blx-cert-field blx-cert-score">'+Number(cert.score)+'%</div><div class="blx-cert-field blx-cert-id">'+esc(cert.certificate_number)+'</div><div class="blx-cert-field blx-cert-date">'+issued.toLocaleDateString("en-GB")+'</div><a class="blx-cert-qr-link" href="'+verifyUrl+'" target="_blank" rel="noopener" aria-label="التحقق من الشهادة"></a></div><div class="blx-cert-actions"><button type="button" class="btn primary" data-certificate-title="'+esc(cert.course_title)+'" data-certificate-score="'+Number(cert.score)+'" data-certificate-id="'+esc(cert.certificate_number)+'">تنزيل الشهادة PDF</button><a class="btn" href="'+verifyUrl+'" target="_blank" rel="noopener">التحقق من الشهادة</a></div>';
+ </style>
+ <div class="blx-cert" role="img" aria-label="شهادة إتمام تدريب BioLab X">
+  <div class="blx-cert-field blx-cert-name">${esc(cert.learner_name)}</div>
+  <div class="blx-cert-field blx-cert-score">${Number(cert.score)}%</div>
+  <div class="blx-cert-field blx-cert-id">${esc(cert.certificate_number)}</div>
+  <div class="blx-cert-field blx-cert-date">${issued.toLocaleDateString('en-GB')}</div>
+  <a class="blx-cert-qr-link" href="${verifyUrl}" target="_blank" rel="noopener" aria-label="التحقق من الشهادة"></a>
+ </div>
+ <div class="blx-cert-actions"><button type="button" class="btn primary" data-certificate-title="${esc(cert.course_title)}" data-certificate-score="${Number(cert.score)}" data-certificate-id="${esc(cert.certificate_number)}">تنزيل الشهادة PDF</button><a class="btn" href="${verifyUrl}" target="_blank" rel="noopener">التحقق من الشهادة</a></div>`;
  const downloadButton=panel?.querySelector('[data-certificate-id]');
  if(downloadButton)downloadButton.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();window.printLearningCertificate?.(this.dataset.certificateTitle,this.dataset.certificateScore,this.dataset.certificateId);});
  if(typeof window.blxTrackLearningEvent==='function')window.blxTrackLearningEvent('certificate_viewed','certificate',cert.certificate_number,{score:Number(cert.score),automatic:true});
