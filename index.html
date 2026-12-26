@@ -2429,13 +2429,13 @@ function printLearningCertificate(title,pct,id){
   clone.querySelectorAll('.blx-cert-actions,.exam-tools,button,a').forEach(el=>el.remove());
   const styles=[...root.querySelectorAll('style')].map(el=>el.textContent.replace(/@media\\s+print\\s*\\{[\\s\\S]*?\\}\\s*/g,'')).join('\n');
   const printCss=[
-   '@page{size:A4 landscape;margin:7mm}',
+   '@page{size:297mm 210mm;margin:0}',
    'body *{visibility:visible!important}',
    '*{box-sizing:border-box!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}',
    'html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;background:#fff!important}',
    'body{font-family:Arial,Tahoma,sans-serif!important}',
-   '.print-sheet{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}',
-   '.print-sheet>.blx-cert{width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;padding:7mm 9mm!important;border:7px double #c7a54d!important;border-radius:0!important;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #d8bd6b!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;overflow:hidden!important;background-color:#f8fcfc!important}',
+   '.print-sheet{width:297mm;height:210mm;min-height:210mm;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0;padding:7mm}',
+   '.print-sheet>.blx-cert{width:283mm!important;height:196mm!important;min-height:196mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;padding:7mm 9mm!important;border:7px double #c7a54d!important;border-radius:0!important;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #d8bd6b!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;overflow:hidden!important;background-color:#f8fcfc!important}',
    '.blx-cert-top{font-size:30pt!important;line-height:1.05!important}',
    '.blx-cert-title{font-size:27pt!important;margin:2mm 0 0!important}',
    '.blx-cert-en{font-size:15pt!important}',
@@ -2448,11 +2448,11 @@ function printLearningCertificate(title,pct,id){
    '.blx-cert-seal{width:28mm!important;height:28mm!important}',
    '.blx-cert-sign .signature{font-size:19pt!important}',
    '.blx-cert-actions{display:none!important}',
-   '@media screen{body{background:#e8eeee!important;padding:10px!important}.print-sheet{min-height:90vh}}'
+   '@media screen{body{background:#e8eeee!important;padding:10px!important}.print-sheet{width:min(100%,1100px);height:auto;min-height:0;aspect-ratio:297/210;padding:2%;margin:auto}.print-sheet>.blx-cert{width:100%!important;height:100%!important;min-height:0!important}}'
   ].join('\n');
   if(!win){
    const style=document.createElement('style');style.id='blx-print-layout';
-   style.textContent='@media print{'+printCss.replace(/@page\{[^}]*\}/,'')+'#certificate .blx-cert{width:100%!important;height:190mm!important;min-height:0!important;aspect-ratio:auto!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important}#certificate .blx-cert-actions{display:none!important}body *{visibility:hidden!important}#certificate,#certificate .blx-cert,#certificate .blx-cert *{visibility:visible!important}#certificate{position:absolute!important;inset:0!important;width:100%!important;height:190mm!important;padding:0!important;margin:0!important;background:white!important}}@page{size:A4 landscape;margin:7mm}';
+   style.textContent='@media print{'+printCss.replace(/@page\{[^}]*\}/,'')+'#certificate .blx-cert{width:100%!important;height:190mm!important;min-height:0!important;aspect-ratio:auto!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important}#certificate .blx-cert-actions{display:none!important}body *{visibility:hidden!important}#certificate,#certificate .blx-cert,#certificate .blx-cert *{visibility:visible!important}#certificate{position:absolute!important;inset:0!important;width:100%!important;height:190mm!important;padding:0!important;margin:0!important;background:white!important}}@page{size:297mm 210mm;margin:0}';
    document.head.appendChild(style);window.print();setTimeout(()=>style.remove(),2500);return;
   }
   win.document.open();
