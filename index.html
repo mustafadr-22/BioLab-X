@@ -2190,7 +2190,7 @@ async function renderProgress(){
  const totalMilestones=uniqueOpened.length+Number(completed)+passedCount;
  document.getElementById('opened').textContent=uniqueOpened.length;
  document.getElementById('completed').textContent=completed;
- document.getElementById('passed').textContent=passedCount;
+ document.getElementById('passed').textContent=String(Math.max(passedCount,certs.filter(c=>Number(c.score||0)>=80).length));
  document.getElementById('percent').textContent=Math.min(100,Math.round(totalMilestones/20*100))+'%';
  const certBox=document.getElementById('myCertificates');
  if(certBox)certBox.innerHTML=certs.length?certs.slice().reverse().map(c=>'<div class="result" style="margin:10px 0;border-inline-start:4px solid var(--gold)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>🏅 '+safe(c.course||c.name||'شهادة تعليمية')+'</b><b style="color:var(--teal)">'+Number(c.score||0)+'%</b></div><p style="margin:7px 0;font-size:11px">المتعلم: '+safe(c.name||'—')+' · التاريخ: '+safe(c.dateLabel||c.date||'—')+'</p><p style="font-size:11px;overflow-wrap:anywhere">رقم الشهادة: <b>'+safe(c.id)+'</b></p><div class="exam-tools"><button type="button" class="btn primary" data-reprint-cert="'+safe(c.id)+'">عرض / طباعة الشهادة</button>'+(c.verifyUrl?'<a class="btn" href="'+safe(c.verifyUrl)+'" target="_blank" rel="noopener">التحقق</a>':'')+'</div></div>').join(''):'<p class="muted">لم تصدر لك شهادة بعد. اجتز اختباراً بنسبة 80% أو أكثر لتصدر شهادتك تلقائياً.</p>';
@@ -2205,7 +2205,9 @@ async function renderProgress(){
    }else{
     await renderLegacyCertificate(c,temp);
    }
-   temp.scrollIntoView({behavior:'smooth',block:'center'});
+   // The certificate panel lives inside the hidden Exams page, so reveal that page before scrolling.
+   go('exams');
+   setTimeout(()=>{temp.scrollIntoView({behavior:'smooth',block:'center'});},180);
   }catch(err){
    console.error('Certificate reprint failed:',err);
    temp.innerHTML='<div class="result">تعذر عرض الشهادة حالياً: '+String(err?.message||'خطأ غير معروف').replace(/[&<>"]/g,'')+'. أعد المحاولة بعد تحديث الصفحة.</div>';
