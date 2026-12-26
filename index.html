@@ -2512,11 +2512,9 @@ async function printLearningCertificate(title,pct,id){
  if(!source){if(status)status.textContent='الشهادة غير ظاهرة. افتح عرض الشهادة أولاً.';return;}
  const say=(message)=>{if(status)status.textContent=message;};
  const safe=String(id||'BioLab-X-Certificate').replace(/[^a-z0-9_-]/gi,'_');
- let stage=null,printTab=null;
+ let stage=null;
  if(button){button.disabled=true;button.textContent='⏳ جارٍ تجهيز PDF...';}
  say('جارٍ تجهيز الشهادة بالحجم الأصلي، يرجى الانتظار...');
- // Open a print fallback synchronously while still inside the user's tap.
- try{printTab=window.open('','_blank');}catch(e){}
  const loadScript=(src,ready)=>new Promise((resolve,reject)=>{
   if(ready())return resolve();
   const script=document.createElement('script');
@@ -2560,26 +2558,12 @@ async function printLearningCertificate(title,pct,id){
   const {jsPDF}=window.jspdf;
   const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:[297,198],compress:true});
   pdf.addImage(canvas.toDataURL('image/jpeg',0.98),'JPEG',0,0,297,198,undefined,'FAST');
-  const blob=pdf.output('blob');
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement('a');link.href=url;link.download=safe+'.pdf';link.style.display='none';document.body.appendChild(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
-  if(printTab&&!printTab.closed)printTab.close();
-  say('تم تجهيز ملف PDF. إذا لم يبدأ التنزيل تلقائياً، استخدم زر «طباعة / حفظ PDF».');
+  pdf.save(safe+'.pdf');
+  say('تم إنشاء ملف PDF. تحقق من مجلد التنزيلات في هاتفك.');
  }catch(err){
   console.error('Certificate PDF generation failed',err);
   if(stage)stage.remove();stage=null;
-  if(printTab&&!printTab.closed){
-   const printStyle=[...root.querySelectorAll('style')].map(x=>x.textContent).join('\n')+
-    '\n@page{size:297mm 198mm;margin:0}html,body{margin:0!important;padding:0!important;width:297mm;height:198mm;background:#fff!important}'+
-    '.blx-cert{width:297mm!important;height:198mm!important;max-width:none!important;aspect-ratio:3/2!important;margin:0!important;box-shadow:none!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.blx-cert-name{font-size:76px!important;line-height:1!important;white-space:nowrap!important;letter-spacing:.2px!important}';
-   printTab.document.open();
-   printTab.document.write('<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe+'</title><style>'+printStyle+'</style></head><body>'+clone.outerHTML+'<script>window.onload=function(){setTimeout(function(){window.focus();window.print()},700)}<\/script></body></html>');
-   printTab.document.close();
-   say('تعذر التنزيل المباشر. فُتحت نافذة الطباعة؛ اختر «حفظ بتنسيق PDF».');
-  }else{
-   say('تعذر إنشاء PDF تلقائياً. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة، أو استخدم «طباعة / حفظ PDF».');
-  }
+  say('تعذر إنشاء ملف PDF مباشرة: '+String(err?.message||'خطأ غير معروف')+'. لم نفتح نافذة بيضاء. جرّب زر «طباعة / حفظ PDF» أو أعد المحاولة بعد التأكد من الاتصال بالإنترنت.');
  }finally{
   if(stage)stage.remove();
   if(button){button.disabled=false;button.textContent='⬇ تنزيل الشهادة PDF';}
