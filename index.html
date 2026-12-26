@@ -2434,8 +2434,13 @@ async function issueAutomaticCertificate(cert){
  <div class="blx-cert-actions"><button type="button" class="btn primary" data-certificate-title="${esc(cert.course_title)}" data-certificate-score="${Number(cert.score)}" data-certificate-id="${esc(cert.certificate_number)}">تنزيل الشهادة PDF</button><a class="btn" href="${verifyUrl}" target="_blank" rel="noopener">التحقق من الشهادة</a></div>`;
  const downloadButton=panel?.querySelector('[data-certificate-id]');
  if(downloadButton)downloadButton.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();window.printLearningCertificate?.(this.dataset.certificateTitle,this.dataset.certificateScore,this.dataset.certificateId);});
- const loadScript=src=>new Promise((resolve,reject)=>{const existing=[...document.scripts].find(x=>x.src===src);if(existing){if(window.QRCode?.toDataURL)return resolve();existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}const el=document.createElement('script');el.src=src;el.onload=resolve;el.onerror=reject;document.head.appendChild(el);});
- try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js');const qr=panel?.querySelector('#blx-cert-qr');if(qr){qr.src=await window.QRCode.toDataURL(verifyUrl,{width:220,margin:1,errorCorrectionLevel:'H',color:{dark:'#071a2b',light:'#ffffff'}});}}catch(err){console.error('Certificate QR generation failed',err);}
+ const loadScript=src=>new Promise((resolve,reject)=>{if(window.QRCode?.toDataURL)return resolve();const el=document.createElement('script');el.src=src;el.onload=()=>window.QRCode?.toDataURL?resolve():reject(new Error('QR library unavailable'));el.onerror=reject;document.head.appendChild(el);});
+ try{
+  try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js');}
+  catch(firstError){await loadScript('https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js');}
+  const qr=panel?.querySelector('#blx-cert-qr');
+  if(qr){qr.src=await window.QRCode.toDataURL(verifyUrl,{width:320,margin:2,errorCorrectionLevel:'H',color:{dark:'#071a2b',light:'#ffffff'}});qr.alt='امسح الرمز للتحقق من الشهادة';}
+ }catch(err){console.error('Certificate QR generation failed',err);const qr=panel?.querySelector('.blx-cert-qr-link');if(qr)qr.innerHTML='<span style="font-size:10px;color:#071a2b;text-align:center;padding:4px">تعذر إنشاء الرمز<br>استخدم رابط التحقق</span>';}
  if(typeof window.blxTrackLearningEvent==='function')window.blxTrackLearningEvent('certificate_viewed','certificate',cert.certificate_number,{score:Number(cert.score),automatic:true});
 }
 function makeCertificate(title,pct,target){let id='BLX-'+Date.now().toString(36).toUpperCase();let certs=JSON.parse(localStorage.getItem('blx_certificates')||'[]');certs.push({id,name:(localStorage.getItem('blx_student')||'المتدرب').trim(),course:title,score:Number(pct),date:new Date().toISOString(),dateLabel:new Date().toLocaleString('ar-IQ')});localStorage.setItem('blx_certificates',JSON.stringify(certs));document.getElementById(target).innerHTML=`<div class="card" id="certificate-print" style="text-align:center;border:3px double var(--gold);padding:26px"><div style="font-size:35px">🏅</div><div class="eyebrow">BIOLAB X ACADEMY</div><h2 style="color:var(--gold)">شهادة إتمام تعليمية</h2><p>تشهد الأكاديمية بأن المتدرب/ة</p><h2 style="color:var(--teal)">${(localStorage.getItem('blx_student')||'المتدرب').replace(/[<>]/g,'')}</h2><p>قد أتم بنجاح: <b>${title}</b></p><h2>${pct}%</h2><p>رقم الشهادة: ${id}</p><p><b>MUSTAFA M HADI</b> · @info_medic7</p><small>شهادة تعليمية صادرة عن نموذج BioLab X، وليست ترخيصاً أو اعتماداً مهنياً.</small><div class="exam-tools" style="justify-content:center"><button class="btn primary" onclick="printLearningCertificate('${title.replace(/'/g,'')}','${pct}','${id}')">تنزيل الشهادة PDF</button></div></div>`;}
@@ -2465,9 +2470,13 @@ async function printLearningCertificate(title,pct,id){
    '.blx-cert-qr-link{left:87%!important;top:75%!important;width:9.5%!important;height:13%!important;display:flex!important;background:#fff!important}'+
    '.blx-cert-qr-link img{width:100%!important;height:100%!important;object-fit:contain!important}';
   stage.append(style,clone);document.body.appendChild(stage);
-  const qrImg=clone.querySelector('.blx-cert-qr-link img');if(qrImg?.src?.startsWith('data:')){try{await qrImg.decode();}catch(e){}}
-  await new Promise(r=>setTimeout(r,150));
-  const canvas=await window.html2canvas(clone,{backgroundColor:'#f8fcfc',scale:3,useCORS:true,allowTaint:false,logging:false,width:1122,height:748,windowWidth:1122,windowHeight:748});
+  const qrImg=clone.querySelector('.blx-cert-qr-link img');
+  if(qrImg){if(qrImg.src?.startsWith('data:')){try{await qrImg.decode();}catch(e){}}else if(!qrImg.complete){await new Promise(resolve=>{qrImg.addEventListener('load',resolve,{once:true});qrImg.addEventListener('error',resolve,{once:true});setTimeout(resolve,2500);});}}
+  const bgUrl='/BioLab-X/assets/certificate-template.jpg';
+  await new Promise(resolve=>{const bg=new Image();bg.onload=resolve;bg.onerror=resolve;bg.src=bgUrl;setTimeout(resolve,2500);});
+  if(document.fonts?.ready)await document.fonts.ready;
+  await new Promise(r=>setTimeout(r,250));
+  const canvas=await window.html2canvas(clone,{backgroundColor:'#f8fcfc',scale:3,useCORS:true,allowTaint:false,logging:false,width:1122,height:748,windowWidth:1122,windowHeight:748,scrollX:0,scrollY:0});
   const {jsPDF}=window.jspdf;
   const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:[297,198],compress:true});
   pdf.addImage(canvas.toDataURL('image/jpeg',0.98),'JPEG',0,0,297,198,undefined,'FAST');
