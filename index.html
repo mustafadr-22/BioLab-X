@@ -2409,7 +2409,17 @@ function printLearningCertificate(title,pct,id){
  try{
   // Open synchronously during the user's click so mobile browsers do not block the print window.
   printWindow=window.open('','_blank');
-  if(!printWindow)throw new Error('popup_blocked');
+  if(!printWindow){
+   // Mobile/in-app browsers may block popups: print the certificate in the current tab instead.
+   const style=document.createElement('style');
+   style.id='blx-certificate-print-fallback';
+   style.textContent='@media print{body *{visibility:hidden!important}#certificate,#certificate *{visibility:visible!important}#certificate{position:absolute!important;inset:0!important;width:100%!important;margin:0!important;padding:12mm!important;background:#fff!important}#certificate .exam-tools,#certificate button,#certificate a{display:none!important}}';
+   document.head.appendChild(style);
+   const cleanup=()=>{document.getElementById('blx-certificate-print-fallback')?.remove();window.removeEventListener('afterprint',cleanup);if(btn){btn.disabled=false;btn.textContent=old||'تنزيل الشهادة PDF';}};
+   window.addEventListener('afterprint',cleanup,{once:true});
+   setTimeout(()=>{window.print();setTimeout(cleanup,1800);},150);
+   return;
+  }
   const clone=card.cloneNode(true);
   clone.querySelectorAll('button,a').forEach(x=>x.remove());
   clone.style.cssText='box-sizing:border-box;width:100%;max-width:1100px;margin:0 auto;padding:42px 36px;background:#fff;color:#102f46;border:5px double #bd913e;border-radius:18px;box-shadow:none;font-family:Arial,Tahoma,sans-serif;text-align:center;direction:rtl;line-height:1.9';
