@@ -2398,34 +2398,32 @@ async function issueAutomaticCertificate(cert){
  if(typeof window.blxTrackLearningEvent==='function')window.blxTrackLearningEvent('certificate_viewed','certificate',cert.certificate_number,{score:Number(cert.score),automatic:true});
 }
 function makeCertificate(title,pct,target){let id='BLX-'+Date.now().toString(36).toUpperCase();let certs=JSON.parse(localStorage.getItem('blx_certificates')||'[]');certs.push({id,name:(localStorage.getItem('blx_student')||'المتدرب').trim(),course:title,score:Number(pct),date:new Date().toISOString(),dateLabel:new Date().toLocaleString('ar-IQ')});localStorage.setItem('blx_certificates',JSON.stringify(certs));document.getElementById(target).innerHTML=`<div class="card" id="certificate-print" style="text-align:center;border:3px double var(--gold);padding:26px"><div style="font-size:35px">🏅</div><div class="eyebrow">BIOLAB X ACADEMY</div><h2 style="color:var(--gold)">شهادة إتمام تعليمية</h2><p>تشهد الأكاديمية بأن المتدرب/ة</p><h2 style="color:var(--teal)">${(localStorage.getItem('blx_student')||'المتدرب').replace(/[<>]/g,'')}</h2><p>قد أتم بنجاح: <b>${title}</b></p><h2>${pct}%</h2><p>رقم الشهادة: ${id}</p><p><b>MUSTAFA M HADI</b> · @info_medic7</p><small>شهادة تعليمية صادرة عن نموذج BioLab X، وليست ترخيصاً أو اعتماداً مهنياً.</small><div class="exam-tools" style="justify-content:center"><button class="btn primary" onclick="printLearningCertificate('${title.replace(/'/g,'')}','${pct}','${id}')">تنزيل الشهادة PDF</button></div></div>`;}
-async function printLearningCertificate(title,pct,id){
+function printLearningCertificate(title,pct,id){
  const root=document.getElementById('certificate');
  const card=root?.querySelector('.card')||root;
  if(!card){alert('لم يتم العثور على الشهادة');return;}
  const btn=[...card.querySelectorAll('button')].find(x=>/طباعة|PDF|تنزيل/.test(x.textContent));
  const old=btn?.textContent;
- if(btn){btn.disabled=true;btn.textContent='جارٍ تجهيز ملف PDF...';}
+ if(btn){btn.disabled=true;btn.textContent='جارٍ فتح نافذة حفظ الشهادة...';}
+ let printWindow=null;
  try{
-  if(!window.html2pdf){
-   await new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
-    script.onload=resolve;script.onerror=()=>reject(new Error('تعذر تحميل مكتبة إنشاء PDF'));
-    document.head.appendChild(script);
-   });
-  }
+  // Open synchronously during the user's click so mobile browsers do not block the print window.
+  printWindow=window.open('','_blank');
+  if(!printWindow)throw new Error('popup_blocked');
   const clone=card.cloneNode(true);
   clone.querySelectorAll('button,a').forEach(x=>x.remove());
-  clone.style.cssText='width:100%;max-width:100%;padding:36px 28px;background:#ffffff;color:#102f46;border:5px double #bd913e;border-radius:18px;box-shadow:none;font-family:Arial,Tahoma,sans-serif;text-align:center;direction:rtl;line-height:1.9';
-  clone.querySelectorAll('h2,p,b,div').forEach(x=>{x.style.color='#102f46';x.style.textAlign='center';});
-  const host=document.createElement('div');host.dir='rtl';host.style.cssText='position:fixed;left:-10000px;top:0;width:1000px;background:#fff;padding:20px;z-index:-1';host.appendChild(clone);document.body.appendChild(host);
-  const safeName=String(id||'BioLab-X-Certificate').replace(/[^a-zA-Z0-9_-]/g,'_');
-  await window.html2pdf().set({margin:8,filename:safeName+'.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'}}).from(clone).save();
-  host.remove();
+  clone.style.cssText='box-sizing:border-box;width:100%;max-width:1100px;margin:0 auto;padding:42px 36px;background:#fff;color:#102f46;border:5px double #bd913e;border-radius:18px;box-shadow:none;font-family:Arial,Tahoma,sans-serif;text-align:center;direction:rtl;line-height:1.9';
+  clone.querySelectorAll('h2,p,b,div,small').forEach(x=>{x.style.color='#102f46';x.style.textAlign='center';});
+  printWindow.document.open();
+  printWindow.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+String(id||'BioLab X Certificate').replace(/[<>&"]/g,'')+'</title><style>@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#102f46;font-family:Arial,Tahoma,sans-serif}body{padding:12px}.certificate-wrap{width:100%;display:flex;align-items:center;justify-content:center;min-height:180mm}.certificate-wrap>.card{width:100%}@media screen{body{padding:18px;background:#eef7f7}.certificate-wrap{min-height:calc(100vh - 36px)}}</style></head><body><main class="certificate-wrap">'+clone.outerHTML+'</main><script>window.onload=function(){setTimeout(function(){window.focus();window.print();},350)};<\/script></body></html>');
+  printWindow.document.close();
  }catch(err){
-  console.error('Certificate PDF export failed:',err);
-  alert('تعذر إنشاء ملف PDF. تأكد من اتصال الإنترنت ثم أعد المحاولة، أو افتح المنصة في Chrome.');
- }finally{if(btn){btn.disabled=false;btn.textContent=old||'تنزيل الشهادة PDF';}}
+  console.error('Certificate print view failed:',err);
+  if(printWindow&&!printWindow.closed)printWindow.close();
+  alert('تعذر فتح نافذة الطباعة. اسمح بالنوافذ المنبثقة لهذا الموقع ثم اضغط تنزيل الشهادة مرة أخرى.');
+ }finally{
+  if(btn){btn.disabled=false;btn.textContent=old||'تنزيل الشهادة PDF';}
+ }
 }
 
 
