@@ -2412,27 +2412,30 @@ async function issueAutomaticCertificate(cert){
  localStorage.setItem('blx_certificates',JSON.stringify(local));
  const panel=document.getElementById('certificate');
  if(panel)panel.innerHTML=`<style>
- .blx-cert{position:relative;width:100%;max-width:1122px;aspect-ratio:3/2;margin:0 auto;overflow:hidden;background:#f7fbfc url("https://biolab-guide.floot.app/_cdn/static/8dfbaca8-3ec9-41ba-b989-2bda4f1faff4-biolab-certificate-template.jpg") center/100% 100% no-repeat;box-shadow:0 12px 34px #092b3c22;color:#061c2d;font-family:Arial,Tahoma,sans-serif}
+ .blx-cert{position:relative;width:100%;max-width:1122px;aspect-ratio:3/2;margin:0 auto;overflow:hidden;background:#f7fbfc url("/BioLab-X/assets/certificate-template.jpg") center/100% 100% no-repeat;box-shadow:0 12px 34px #092b3c22;color:#061c2d;font-family:Arial,Tahoma,sans-serif}
  .blx-cert-field{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
  .blx-cert-name{left:18.2%;top:39.1%;width:63.6%;height:10.8%;font-size:clamp(17px,3.2vw,38px);color:#f8ffff;text-shadow:0 2px 3px #002c31}
  .blx-cert-score{left:35.8%;top:61.2%;width:18.2%;height:10.1%;font-size:clamp(18px,3vw,34px);color:#fff8d7}
  .blx-cert-id{left:10.1%;top:74.5%;width:23.5%;height:5.2%;font-size:clamp(9px,1.35vw,16px);color:#183448}
  .blx-cert-date{left:66.1%;top:74.5%;width:19%;height:5.2%;font-size:clamp(9px,1.35vw,16px);color:#183448}
- .blx-cert-qr-link{position:absolute;left:87%;top:75%;width:9.5%;height:13%;display:block}
+ .blx-cert-qr-link{position:absolute;left:87%;top:75%;width:9.5%;height:13%;display:flex;align-items:center;justify-content:center;background:#fff}
+ .blx-cert-qr-link img{display:block;width:100%;height:100%;object-fit:contain}
  .blx-cert-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto}
  @media(max-width:600px){.blx-cert{width:100%;aspect-ratio:3/2}.blx-cert-name{font-size:clamp(12px,3.2vw,20px)}.blx-cert-score{font-size:clamp(13px,3vw,20px)}.blx-cert-id,.blx-cert-date{font-size:clamp(7px,1.5vw,10px)}}
- @media print{.blx-cert{width:100%!important;aspect-ratio:3/2!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.blx-cert-actions{display:none!important}@page{size:landscape;margin:0}}
+ @media print{.blx-cert{width:100%!important;aspect-ratio:3/2!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.blx-cert-actions{display:none!important}@page{size:297mm 198mm;margin:0}}
  </style>
  <div class="blx-cert" role="img" aria-label="شهادة إتمام تدريب BioLab X">
   <div class="blx-cert-field blx-cert-name">${esc(cert.learner_name)}</div>
   <div class="blx-cert-field blx-cert-score">${Number(cert.score)}%</div>
   <div class="blx-cert-field blx-cert-id">${esc(cert.certificate_number)}</div>
   <div class="blx-cert-field blx-cert-date">${issued.toLocaleDateString('en-GB')}</div>
-  <a class="blx-cert-qr-link" href="${verifyUrl}" target="_blank" rel="noopener" aria-label="التحقق من الشهادة"></a>
+  <a class="blx-cert-qr-link" href="${verifyUrl}" target="_blank" rel="noopener" aria-label="التحقق من الشهادة"><img id="blx-cert-qr" alt="QR للتحقق من الشهادة"></a>
  </div>
  <div class="blx-cert-actions"><button type="button" class="btn primary" data-certificate-title="${esc(cert.course_title)}" data-certificate-score="${Number(cert.score)}" data-certificate-id="${esc(cert.certificate_number)}">تنزيل الشهادة PDF</button><a class="btn" href="${verifyUrl}" target="_blank" rel="noopener">التحقق من الشهادة</a></div>`;
  const downloadButton=panel?.querySelector('[data-certificate-id]');
  if(downloadButton)downloadButton.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();window.printLearningCertificate?.(this.dataset.certificateTitle,this.dataset.certificateScore,this.dataset.certificateId);});
+ const loadScript=src=>new Promise((resolve,reject)=>{const existing=[...document.scripts].find(x=>x.src===src);if(existing){if(window.QRCode?.toDataURL)return resolve();existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}const el=document.createElement('script');el.src=src;el.onload=resolve;el.onerror=reject;document.head.appendChild(el);});
+ try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js');const qr=panel?.querySelector('#blx-cert-qr');if(qr){qr.src=await window.QRCode.toDataURL(verifyUrl,{width:220,margin:1,errorCorrectionLevel:'H',color:{dark:'#071a2b',light:'#ffffff'}});}}catch(err){console.error('Certificate QR generation failed',err);}
  if(typeof window.blxTrackLearningEvent==='function')window.blxTrackLearningEvent('certificate_viewed','certificate',cert.certificate_number,{score:Number(cert.score),automatic:true});
 }
 function makeCertificate(title,pct,target){let id='BLX-'+Date.now().toString(36).toUpperCase();let certs=JSON.parse(localStorage.getItem('blx_certificates')||'[]');certs.push({id,name:(localStorage.getItem('blx_student')||'المتدرب').trim(),course:title,score:Number(pct),date:new Date().toISOString(),dateLabel:new Date().toLocaleString('ar-IQ')});localStorage.setItem('blx_certificates',JSON.stringify(certs));document.getElementById(target).innerHTML=`<div class="card" id="certificate-print" style="text-align:center;border:3px double var(--gold);padding:26px"><div style="font-size:35px">🏅</div><div class="eyebrow">BIOLAB X ACADEMY</div><h2 style="color:var(--gold)">شهادة إتمام تعليمية</h2><p>تشهد الأكاديمية بأن المتدرب/ة</p><h2 style="color:var(--teal)">${(localStorage.getItem('blx_student')||'المتدرب').replace(/[<>]/g,'')}</h2><p>قد أتم بنجاح: <b>${title}</b></p><h2>${pct}%</h2><p>رقم الشهادة: ${id}</p><p><b>MUSTAFA M HADI</b> · @info_medic7</p><small>شهادة تعليمية صادرة عن نموذج BioLab X، وليست ترخيصاً أو اعتماداً مهنياً.</small><div class="exam-tools" style="justify-content:center"><button class="btn primary" onclick="printLearningCertificate('${title.replace(/'/g,'')}','${pct}','${id}')">تنزيل الشهادة PDF</button></div></div>`;}
@@ -2440,26 +2443,34 @@ async function printLearningCertificate(title,pct,id){
  const root=document.getElementById('certificate');
  const source=root?.querySelector('.blx-cert');
  if(!source){alert('لم يتم العثور على الشهادة');return;}
- const loadScript=src=>new Promise((resolve,reject)=>{const existing=[...document.scripts].find(x=>x.src===src);if(existing){if(existing.dataset.loaded==='1')return resolve();existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}const el=document.createElement('script');el.src=src;el.onload=()=>{el.dataset.loaded='1';resolve();};el.onerror=reject;document.head.appendChild(el);});
+ const loadScript=src=>new Promise((resolve,reject)=>{const existing=[...document.scripts].find(x=>x.src===src);if(existing){if(existing.dataset.loaded==='1'||(src.includes('html2canvas')&&window.html2canvas)||(src.includes('jspdf')&&window.jspdf?.jsPDF))return resolve();existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}const el=document.createElement('script');el.src=src;el.onload=()=>{el.dataset.loaded='1';resolve();};el.onerror=reject;document.head.appendChild(el);});
  let stage;
  try{
   if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
   if(!(window.jspdf&&window.jspdf.jsPDF))await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
   const clone=source.cloneNode(true);
-  clone.querySelectorAll('.blx-cert-actions,button,a').forEach(el=>el.remove());
+  clone.querySelectorAll('.blx-cert-actions,button').forEach(el=>el.remove());
+  clone.querySelectorAll('a:not(.blx-cert-qr-link)').forEach(el=>el.remove());
   stage=document.createElement('div');
-  stage.style.cssText='position:fixed;left:-12000px;top:0;width:1122px;height:748px;z-index:-1;overflow:hidden;background:#f8fcfc;';
+  stage.style.cssText='position:fixed;left:-12000px;top:0;width:1122px;height:748px;z-index:2147483000;overflow:hidden;background:#f8fcfc;';
   const style=document.createElement('style');
-  style.textContent=[...root.querySelectorAll('style')].map(x=>x.textContent.replace(/@media\s+print\s*\{[\s\S]*?\}\s*/g,'')).join('\n')+
-   '\n*{box-sizing:border-box!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}'+
-   '.blx-cert{width:1122px!important;height:748px!important;min-height:748px!important;max-width:none!important;aspect-ratio:3/2!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background-size:100% 100%!important}'+
-   '.blx-cert-top{font-size:46px!important;line-height:1.05!important}.blx-cert-title{font-size:42px!important;margin:10px 0!important}.blx-cert-en{font-size:23px!important}.blx-cert-name{font-size:46px!important;padding:14px 28px!important;width:76%!important;color:#fff!important}.blx-cert-score{font-size:48px!important;padding:10px 30px!important;color:#f8df92!important}.blx-cert-score small{color:#fff!important}.blx-cert-details{font-size:16px!important;margin:10px 22px!important}.blx-cert-details b{font-size:17px!important}.blx-cert-bottom{font-size:15px!important;margin-top:5px!important}.blx-cert-seal{width:105px!important;height:105px!important}.blx-cert-sign .signature{font-size:31px!important}';
+  style.textContent=[...root.querySelectorAll('style')].map(x=>x.textContent).join('\\n')+
+   '\\n*{box-sizing:border-box!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}'+
+   '.blx-cert{display:block!important;position:relative!important;width:1122px!important;height:748px!important;min-height:748px!important;max-width:none!important;aspect-ratio:3/2!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background-size:100% 100%!important;background-position:center!important}'+
+   '.blx-cert-field{position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:900!important;line-height:1.15!important}'+
+   '.blx-cert-name{left:18.2%!important;top:39.1%!important;width:63.6%!important;height:10.8%!important;font-size:38px!important;color:#fff!important}'+
+   '.blx-cert-score{left:35.8%!important;top:61.2%!important;width:18.2%!important;height:10.1%!important;font-size:34px!important;color:#fff8d7!important}'+
+   '.blx-cert-id{left:10.1%!important;top:74.5%!important;width:23.5%!important;height:5.2%!important;font-size:16px!important}'+
+   '.blx-cert-date{left:66.1%!important;top:74.5%!important;width:19%!important;height:5.2%!important;font-size:16px!important}'+
+   '.blx-cert-qr-link{left:87%!important;top:75%!important;width:9.5%!important;height:13%!important;display:flex!important;background:#fff!important}'+
+   '.blx-cert-qr-link img{width:100%!important;height:100%!important;object-fit:contain!important}';
   stage.append(style,clone);document.body.appendChild(stage);
-  await new Promise(r=>setTimeout(r,350));
-  const canvas=await window.html2canvas(clone,{backgroundColor:'#f8fcfc',scale:3,useCORS:true,logging:false,width:1122,height:748,windowWidth:1122,windowHeight:748});
+  const qrImg=clone.querySelector('.blx-cert-qr-link img');if(qrImg?.src?.startsWith('data:')){try{await qrImg.decode();}catch(e){}}
+  await new Promise(r=>setTimeout(r,150));
+  const canvas=await window.html2canvas(clone,{backgroundColor:'#f8fcfc',scale:3,useCORS:true,allowTaint:false,logging:false,width:1122,height:748,windowWidth:1122,windowHeight:748});
   const {jsPDF}=window.jspdf;
   const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:[297,198],compress:true});
-  pdf.addImage(canvas.toDataURL('image/jpeg',0.98),'JPEG',0,0,297,210,undefined,'FAST');
+  pdf.addImage(canvas.toDataURL('image/jpeg',0.98),'JPEG',0,0,297,198,undefined,'FAST');
   const safe=String(id||'BioLab-X-Certificate').replace(/[^a-z0-9_-]/gi,'_');
   pdf.save(safe+'.pdf');
  }catch(err){
@@ -2467,6 +2478,7 @@ async function printLearningCertificate(title,pct,id){
   alert('تعذر إنشاء PDF. تأكد من اتصال الإنترنت ثم أعد المحاولة.');
  }finally{if(stage)stage.remove();}
 }
+
 
 // Clinical case assessment: randomized 10-question set, explanations, and certificate.
 const clinicalBank=[
