@@ -2359,18 +2359,20 @@ function answerExam(i){
  examAnswers.push({q:q[0],chosen:q[1][i],right:q[1][q[2]],ok,why:q[3]});examPos++;drawExamQuestion();
 }
 async function saveQuizAttemptToCloud(pct){
- try{
-  const learner=(localStorage.getItem('blx_learner_name')||localStorage.getItem('blx_student')||'').trim();
-  if(learner.length<2)return null;
-  let visitor=localStorage.getItem('blx_visitor_key');
-  if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():('blx-'+Date.now()+'-'+Math.random().toString(36).slice(2))).replace(/[^a-zA-Z0-9-]/g,'');localStorage.setItem('blx_visitor_key',visitor);}
-  const auth=window.blxGetAuthSession?.();const payload={visitor_key:visitor,user_id:auth?.user?.id||null,learner_name:learner,quiz_id:examTitle,score:examScore,total_questions:examSet.length,passed:pct>=80,answers:examAnswers.map(a=>({question:a.q,chosen:a.chosen,correct_answer:a.right,is_correct:a.ok,explanation:a.why}))};
-  const res=await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/quiz_attempts',{method:'POST',headers:{apikey:'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh',Authorization:'Bearer '+(window.blxGetAuthSession?.()?.access_token||'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh'),'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(payload)});
-  if(!res.ok)throw new Error('HTTP '+res.status);
-  const saved=await res.json();const attemptId=saved?.[0]?.id;if(!attemptId)throw new Error('لم يرجع رقم محاولة الاختبار');
-  const notice=document.getElementById('examNotice');if(notice)notice.textContent+=' · تم حفظ الدرجة في سجل الإدارة.';
-  return attemptId;
- }catch(err){const notice=document.getElementById('examNotice');if(notice)notice.textContent+=' · تعذر حفظ الدرجة سحابياً؛ احتفظ بنتيجتك على هذا الجهاز.';console.error('BioLab quiz save failed',err);}
+ const learner=(localStorage.getItem('blx_learner_name')||localStorage.getItem('blx_student')||'').trim();
+ if(learner.length<2)throw new Error('يرجى تسجيل اسم المتعلم أولاً');
+ let visitor=localStorage.getItem('blx_visitor_key');
+ if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():('blx-'+Date.now()+'-'+Math.random().toString(36).slice(2))).replace(/[^a-zA-Z0-9-]/g,'');localStorage.setItem('blx_visitor_key',visitor);}
+ const session=window.blxGetAuthSession?.();
+ const response=await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/rpc/record_quiz_attempt_and_issue_certificate',{
+  method:'POST',
+  headers:{apikey:'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh',Authorization:'Bearer '+(session?.access_token||'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh'),'Content-Type':'application/json'},
+  body:JSON.stringify({p_visitor_key:visitor,p_learner_name:learner,p_quiz_id:examTitle,p_score:examScore,p_total_questions:examSet.length,p_answers:examAnswers.map(a=>({question:a.q,chosen:a.chosen,correct_answer:a.right,is_correct:a.ok,explanation:a.why}))})
+ });
+ if(!response.ok)throw new Error('تعذر حفظ الاختبار ('+response.status+'): '+(await response.text()).slice(0,240));
+ const result=await response.json();
+ const notice=document.getElementById('examNotice');if(notice)notice.textContent+=' · تم حفظ النتيجة في سجل الإدارة.';
+ return result;
 }
 async function finishGeneralExam(){
  let total=examSet.length,pct=Math.round(examScore/total*100);examLastPct=pct;
@@ -2379,19 +2381,12 @@ async function finishGeneralExam(){
  document.getElementById('quizresult').innerHTML='<div class="exam-tools"><button class="btn primary" onclick="startQuiz()">أعد الاختبار – أسئلة مختلفة ↻</button></div>';
  if(pct>=80){
   const panel=document.getElementById('certificate');if(panel)panel.innerHTML='<div class="result">مبارك! اجتزت الاختبار. جارٍ إصدار شهادتك وحفظها في سجل الشهادات...</div>';
-  try{const attemptId=await saveQuizAttemptToCloud(pct);if(!attemptId)throw new Error('تعذر حفظ محاولة الاختبار');await issueAutomaticCertificate(attemptId,examTitle,pct);}
+  try{const attemptResult=await saveQuizAttemptToCloud(pct);if(!attemptResult?.certificate)throw new Error('لم تُرجع قاعدة البيانات شهادة لهذه المحاولة');await issueAutomaticCertificate(attemptResult.certificate);}
   catch(err){console.error('Automatic certificate issue failed:',err);const panel=document.getElementById('certificate');if(panel)panel.innerHTML='<div class="result">اجتزت الاختبار بنجاح، لكن تعذر إصدار الشهادة إلكترونياً الآن. نتيجتك محفوظة محلياً؛ يرجى إعادة المحاولة لاحقاً أو التواصل مع الإدارة.</div>';}
- }else{saveQuizAttemptToCloud(pct).catch(e=>console.warn('Quiz attempt save failed',e));}
+ }else{saveQuizAttemptToCloud(pct).catch(e=>{const n=document.getElementById('examNotice');if(n)n.textContent+=' · تعذر حفظ النتيجة سحابياً.';console.warn('Quiz attempt save failed',e);});}
 }
-async function issueAutomaticCertificate(attemptId,title,pct){
- const visitor=localStorage.getItem('blx_visitor_key')||'',session=window.blxGetAuthSession?.();
- const response=await fetch('https://mpskscimtfjvlvbfasab.supabase.co/rest/v1/rpc/issue_certificate_for_passed_attempt',{
-  method:'POST',
-  headers:{apikey:'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh',Authorization:'Bearer '+(session?.access_token||'sb_publishable_8JqInkZkHOj4eGv-TcAVmQ_69-Q-QTh'),'Content-Type':'application/json'},
-  body:JSON.stringify({p_attempt_id:attemptId,p_visitor_key:visitor||null})
- });
- if(!response.ok)throw new Error('تعذر إصدار الشهادة ('+response.status+'): '+(await response.text()).slice(0,240));
- const data=await response.json(),cert=Array.isArray(data)?data[0]:data;if(!cert?.certificate_number||!cert?.verification_code)throw new Error('استجابة الشهادة غير مكتملة');
+async function issueAutomaticCertificate(cert){
+ if(!cert?.certificate_number||!cert?.verification_code)throw new Error('بيانات الشهادة غير مكتملة');
  const verifyUrl=location.origin+location.pathname.replace(/\/$/,'')+'/verify.html?number='+encodeURIComponent(cert.certificate_number)+'&code='+encodeURIComponent(cert.verification_code);
  const local=JSON.parse(localStorage.getItem('blx_certificates')||'[]');
  if(!local.some(x=>x.id===cert.certificate_number))local.push({id:cert.certificate_number,name:cert.learner_name,course:cert.course_title,score:Number(cert.score),date:cert.issued_at,dateLabel:new Date(cert.issued_at).toLocaleString('ar-IQ'),verificationCode:cert.verification_code,verifyUrl});
