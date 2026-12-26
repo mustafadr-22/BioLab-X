@@ -2183,14 +2183,35 @@ async function renderProgress(){
  const safe=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const certs=JSON.parse(localStorage.getItem('blx_certificates')||'[]');
  const uniqueOpened=[...new Set(opened)];
- const totalMilestones=uniqueOpened.length+Number(completed)+Number(passed);
+ // A successfully issued certificate is authoritative evidence of a passed assessment.
+ const certifiedPasses=certs.filter(c=>Number(c.score||0)>=80).length;
+ const passedCount=Math.max(Number(passed)||0,certifiedPasses);
+ if(passedCount!==Number(passed)){passed=passedCount;localStorage.setItem('blx_passed',String(passedCount));}
+ const totalMilestones=uniqueOpened.length+Number(completed)+passedCount;
  document.getElementById('opened').textContent=uniqueOpened.length;
  document.getElementById('completed').textContent=completed;
- document.getElementById('passed').textContent=passed;
+ document.getElementById('passed').textContent=passedCount;
  document.getElementById('percent').textContent=Math.min(100,Math.round(totalMilestones/20*100))+'%';
  const certBox=document.getElementById('myCertificates');
  if(certBox)certBox.innerHTML=certs.length?certs.slice().reverse().map(c=>'<div class="result" style="margin:10px 0;border-inline-start:4px solid var(--gold)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>🏅 '+safe(c.course||c.name||'شهادة تعليمية')+'</b><b style="color:var(--teal)">'+Number(c.score||0)+'%</b></div><p style="margin:7px 0;font-size:11px">المتعلم: '+safe(c.name||'—')+' · التاريخ: '+safe(c.dateLabel||c.date||'—')+'</p><p style="font-size:11px;overflow-wrap:anywhere">رقم الشهادة: <b>'+safe(c.id)+'</b></p><div class="exam-tools"><button type="button" class="btn primary" data-reprint-cert="'+safe(c.id)+'">عرض / طباعة الشهادة</button>'+(c.verifyUrl?'<a class="btn" href="'+safe(c.verifyUrl)+'" target="_blank" rel="noopener">التحقق</a>':'')+'</div></div>').join(''):'<p class="muted">لم تصدر لك شهادة بعد. اجتز اختباراً بنسبة 80% أو أكثر لتصدر شهادتك تلقائياً.</p>';
- certBox?.querySelectorAll('[data-reprint-cert]').forEach(btn=>btn.addEventListener('click',()=>{const c=certs.find(x=>x.id===btn.dataset.reprintCert);if(!c)return;const temp=document.getElementById('certificate');if(temp){if(c.verificationCode){issueAutomaticCertificate({certificate_number:c.id,verification_code:c.verificationCode,learner_name:c.name,course_title:c.course,score:c.score,issued_at:c.date});}else{temp.innerHTML='<div class="result">هذه شهادة قديمة لا تحتوي على رمز تحقق إلكتروني، لذلك لا يمكن إعادة إصدار نسخة مطابقة منها.</div>';}temp.scrollIntoView({behavior:'smooth',block:'center'});}}));
+ certBox?.querySelectorAll('[data-reprint-cert]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const c=certs.find(x=>x.id===btn.dataset.reprintCert);if(!c)return;
+  const temp=document.getElementById('certificate');
+  if(!temp)return;
+  btn.disabled=true;const oldLabel=btn.textContent;btn.textContent='جارٍ تجهيز الشهادة...';
+  try{
+   if(c.verificationCode){
+    await issueAutomaticCertificate({certificate_number:c.id,verification_code:c.verificationCode,learner_name:c.name,course_title:c.course,score:c.score,issued_at:c.date});
+   }else{
+    await renderLegacyCertificate(c,temp);
+   }
+   temp.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(err){
+   console.error('Certificate reprint failed:',err);
+   temp.innerHTML='<div class="result">تعذر عرض الشهادة حالياً: '+String(err?.message||'خطأ غير معروف').replace(/[&<>"]/g,'')+'. أعد المحاولة بعد تحديث الصفحة.</div>';
+   temp.scrollIntoView({behavior:'smooth',block:'center'});
+  }finally{btn.disabled=false;btn.textContent=oldLabel;}
+ }));
  const details=document.getElementById('progressDetails');
  if(details)details.innerHTML='<div class="feature"><div class="featureicon">📘</div><div><b>التحاليل المفتوحة</b><p>'+uniqueOpened.length+' تحليل · '+(uniqueOpened.length?uniqueOpened.map(safe).join('، '):'لم تفتح تحاليل بعد')+'</p></div></div><div class="feature"><div class="featureicon">🧪</div><div><b>المحاكاة المكتملة</b><p>'+completed+' تجربة مكتملة</p></div></div><div class="feature"><div class="featureicon">📝</div><div><b>الاختبارات المجتازة</b><p>'+passed+' اختباراً اجتزته</p></div></div><div class="feature"><div class="featureicon">🏅</div><div><b>الشهادات الصادرة</b><p>'+certs.length+' شهادة محفوظة في هذا المتصفح</p></div></div>';
  const activity=document.getElementById('activity');
@@ -2401,6 +2422,25 @@ async function finishGeneralExam(){
   try{const attemptResult=await saveQuizAttemptToCloud(pct);if(!attemptResult?.certificate)throw new Error('لم تُرجع قاعدة البيانات شهادة لهذه المحاولة');await issueAutomaticCertificate(attemptResult.certificate);}
   catch(err){console.error('Automatic certificate issue failed:',err);const panel=document.getElementById('certificate');if(panel)panel.innerHTML='<div class="result">اجتزت الاختبار بنجاح، لكن تعذر إصدار الشهادة إلكترونياً الآن. نتيجتك محفوظة محلياً؛ يرجى إعادة المحاولة لاحقاً أو التواصل مع الإدارة.</div>';}
  }else{saveQuizAttemptToCloud(pct).catch(e=>{const n=document.getElementById('examNotice');if(n)n.textContent+=' · تعذر حفظ النتيجة سحابياً.';console.warn('Quiz attempt save failed',e);});}
+}
+async function renderLegacyCertificate(c,panel){
+ const esc=v=>String(v??'').replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+ const date=new Date(c.date||Date.now());
+ const verifyUrl=c.verifyUrl||location.origin+location.pathname.replace(/\/$/,'')+'/verify.html?number='+encodeURIComponent(c.id);
+ panel.innerHTML=`<style>
+ .blx-cert{position:relative;width:100%;max-width:1122px;aspect-ratio:3/2;margin:0 auto;overflow:hidden;background:#f7fbfc url("/BioLab-X/assets/certificate-template.jpg") center/100% 100% no-repeat}
+ .blx-cert-field{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+ .blx-cert-name{left:18.2%;top:39.1%;width:63.6%;height:10.8%;font-size:clamp(17px,3.2vw,38px);color:#fff;text-shadow:0 2px 3px #002c31}
+ .blx-cert-score{left:35.8%;top:61.2%;width:18.2%;height:10.1%;font-size:clamp(18px,3vw,34px);color:#fff8d7}
+ .blx-cert-id{left:10.1%;top:74.5%;width:23.5%;height:5.2%;font-size:clamp(9px,1.35vw,16px);color:#183448}
+ .blx-cert-date{left:66.1%;top:74.5%;width:19%;height:5.2%;font-size:clamp(9px,1.35vw,16px);color:#183448}
+ .blx-cert-qr-link{position:absolute;left:87%;top:75%;width:9.5%;height:13%;display:flex;background:#fff}
+ .blx-cert-qr-link img{width:100%;height:100%;object-fit:contain}
+ .blx-cert-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto}
+ </style><div class="blx-cert"><div class="blx-cert-field blx-cert-name">${esc(c.name)}</div><div class="blx-cert-field blx-cert-score">${Number(c.score||0)}%</div><div class="blx-cert-field blx-cert-id">${esc(c.id)}</div><div class="blx-cert-field blx-cert-date">${date.toLocaleDateString('en-GB')}</div><a class="blx-cert-qr-link" href="${esc(verifyUrl)}" target="_blank" rel="noopener"><img alt="QR للتحقق" src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=${encodeURIComponent(verifyUrl)}"></a></div>
+ <div class="blx-cert-actions"><button type="button" class="btn primary" id="blx-download-certificate" data-certificate-title="${esc(c.course)}" data-certificate-score="${Number(c.score||0)}" data-certificate-id="${esc(c.id)}">⬇ تنزيل الشهادة PDF</button><a class="btn" href="${esc(verifyUrl)}" target="_blank" rel="noopener">التحقق</a></div>`;
+ const button=panel.querySelector('#blx-download-certificate');
+ button?.addEventListener('click',()=>printLearningCertificate(c.course,c.score,c.id));
 }
 async function issueAutomaticCertificate(cert){
  if(!cert?.certificate_number||!cert?.verification_code)throw new Error('بيانات الشهادة غير مكتملة');
