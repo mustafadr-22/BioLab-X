@@ -3585,6 +3585,7 @@ window.startTestSim=function(i){
 (function(){
  if(window.__blxTouchNavFix)return;window.__blxTouchNavFix=true;
  document.addEventListener('click',function(ev){
+  if(ev.target.closest('button,a,input,select,textarea'))return;
   const testCard=ev.target.closest('[data-blx-test-index],.card.test');
   if(testCard){
    const index=testCard.dataset.blxTestIndex;
