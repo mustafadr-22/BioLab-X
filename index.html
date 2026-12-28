@@ -1727,6 +1727,24 @@ const tests=[
 ["Factor XI Activity","Coagulation Factor XI Activity","التخثر","Coagulation Factor XI Activity: فحص تخصصي ضمن التخثر، ويُختار عند وجود سؤال سريري محدد ويُفسر مع بقية المعطيات.","بلازما سترات","One-stage clot-based factor assay","المرجع أو cutoff وحدود القياس تعتمد على الطريقة والكاشف والعمر والجنس ونوع العينة؛ استخدم مرجع المختبر المعتمد.","الإطالة قد تنتج عن نقص عوامل أو مضادات تخثر أو مثبطات.","النتيجة القصيرة لا تفسر منفردة.","نقص ملء الأنبوب والخثرة والهيبارين وhematocrit.","تحقق من ملء الأنبوب وخلوه من الخثرة، افصل البلازما، شغّل QC ثم نفذ القياس.","ارفض العينة غير المطابقة."],
 ["POCT Electrolytes","Point-of-Care Electrolytes","الفحوصات السريعة","Point-of-Care Electrolytes: فحص تخصصي ضمن الفحوصات السريعة، ويُختار عند وجود سؤال سريري محدد ويُفسر مع بقية المعطيات.","دم كامل heparinized حسب الكارتردج","Direct ion-selective electrode","المرجع أو cutoff وحدود القياس تعتمد على الطريقة والكاشف والعمر والجنس ونوع العينة؛ استخدم مرجع المختبر المعتمد.","الإيجابية قد تحتاج تأكيداً.","السلبية لا تستبعد المرض إذا كان التوقيت أو الحمل غير مناسب.","الحرارة والصلاحية وتوقيت القراءة وحجم العينة.","تحقق من هوية المريض وLOT والصلاحية وQC، أضف الحجم الصحيح والتزم بزمن القراءة.","POCT يحتاج QC وتدريباً وتوثيقاً."]
 ];
+/* BIOLABX_EARLY_CATALOGUE_BRIDGE */
+window.blxTests=tests;
+window.blxOpenDepartment=function(label){
+ const name=String(label||'').trim();
+ const rows=tests.map((t,i)=>({t,i})).filter(x=>String(x.t[2]||'').trim()===name);
+ const title=document.getElementById('departmentResultsTitle');
+ const count=document.getElementById('departmentResultsCount');
+ const list=document.getElementById('departmentResultsList');
+ const input=document.getElementById('departmentSearch');
+ if(title)title.textContent='تحاليل '+name;
+ if(count)count.textContent='قسم '+name+' · '+rows.length+' تحليل';
+ if(input)input.value='';
+ if(list)list.innerHTML=rows.map(({t,i})=>'<button type="button" class="card test" onclick="window.showDetail('+i+')"><h3>'+t[0]+' · '+t[1]+'</h3><p>'+t[3]+'</p><span class="count">التفاصيل ←</span></button>').join('')||'<div class="card">لا توجد تحاليل مسجلة لهذا القسم حالياً.</div>';
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+ document.getElementById('departmentResults')?.classList.add('show');
+ window.scrollTo(0,0);
+};
+
 // Expanded educational catalogue. Entries are clearly marked as overview records until each SOP/reference interval is individually source-verified.
 const catalogue={
 'أمراض الدم':`RBC Count|Red Blood Cell Count;HGB|Hemoglobin;HCT|Hematocrit;MCV|Mean Corpuscular Volume;MCH|Mean Corpuscular Hemoglobin;MCHC|Mean Corpuscular Hemoglobin Concentration;RDW-CV|Red Cell Distribution Width;RDW-SD|Red Cell Distribution Width SD;WBC|White Blood Cell Count;Neutrophils|Absolute Neutrophil Count;Lymphocytes|Absolute Lymphocyte Count;Monocytes|Absolute Monocyte Count;Eosinophils|Absolute Eosinophil Count;Basophils|Absolute Basophil Count;Reticulocyte Count|Reticulocyte Count;Immature Reticulocyte Fraction|IRF;ESR|Erythrocyte Sedimentation Rate;Peripheral Smear|Peripheral Blood Film;Absolute Reticulocyte Count|ARC;Reticulocyte Hemoglobin|RET-He;NRBC|Nucleated Red Blood Cells;Platelet Count|PLT;MPV|Mean Platelet Volume;PDW|Platelet Distribution Width;PCT|Plateletcrit;Immature Platelet Fraction|IPF;Erythrocyte Osmotic Fragility|EOF;Sickling Test|Sickle Cell Screening;Hb Electrophoresis|Hemoglobin Electrophoresis;HbA2|Hemoglobin A2;HbF|Fetal Hemoglobin;G6PD|Glucose-6-Phosphate Dehydrogenase;Pyruvate Kinase|PK Enzyme;Direct Coombs|Direct Antiglobulin Test;Indirect Coombs|Indirect Antiglobulin Test;Haptoglobin|Serum Haptoglobin;LDH|Lactate Dehydrogenase;Plasma Free Hb|Plasma Free Hemoglobin;Hemosiderin|Urine Hemosiderin;Bone Marrow Aspirate|Bone Marrow Examination;Leukocyte Alkaline Phosphatase|LAP Score;Leukemia Immunophenotyping|Flow Cytometry;CD34 Count|CD34 Stem Cell Enumeration;Hemoglobin H Inclusion|HbH Inclusion Bodies;Thalassemia Screen|Thalassemia Profile;Eosin-5-Maleimide|EMA Binding Test;Cold Agglutinins|Cold Agglutinin Titer;Heinz Bodies|Heinz Body Prep;Ham Test|Acidified Serum Lysis;PNH Clone|Paroxysmal Nocturnal Hemoglobinuria;Malarial Parasite Film|MP Smear;Dengue Platelet Monitoring|CBC Monitoring`,
