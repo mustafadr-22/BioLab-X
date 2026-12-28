@@ -3667,13 +3667,15 @@ window.startTestSim=function(i){
   list.style.display='grid';
   const visible=list.querySelectorAll('.test').length;
   const count=document.getElementById('testcount');if(count)count.textContent=String(visible);
-  list.scrollIntoView({behavior:'smooth',block:'start'});
+  // Keep the current viewport stable; no forced scroll on department selection.
  };;
  document.querySelectorAll('#libraryDeptGrid .dept').forEach(card=>{
   card.addEventListener('click',function(ev){
    ev.preventDefault();
    ev.stopImmediatePropagation();
-   window.filterDept(this.querySelector('h3')?.textContent||'');
+   const name=this.querySelector('h3')?.textContent||'';
+   if(typeof window.openDeptTransition==='function')window.openDeptTransition(this,name);
+   else window.filterDept(name);
   },true);
  });
  console.info('BioLab final department navigation active');
