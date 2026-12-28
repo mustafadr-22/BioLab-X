@@ -3727,6 +3727,52 @@ window.startTestSim=function(i){
 </script>
 
 
+
+<script id="BLX_DEPARTMENT_SHOW_RESULTS_AT_TOP_V2">
+(function(){
+ window.filterDept=function(label){
+  const name=String(label||'').trim();
+  const section=document.getElementById('library');
+  const heading=section?.querySelector('.sectionhead');
+  const grid=document.getElementById('libraryDeptGrid');
+  const back=document.getElementById('deptBackRow');
+  const searchRow=section?.querySelector('.searchrow');
+  const list=document.getElementById('alltests');
+  const filter=document.getElementById('filter');
+  const search=document.getElementById('search');
+  const title=document.getElementById('activeDeptTitle');
+  if(!section||!heading||!grid||!back||!searchRow||!list||!filter)return;
+  if(![...filter.options].some(o=>o.value===name)){
+   const opt=document.createElement('option');opt.value=name;opt.textContent=name;filter.appendChild(opt);
+  }
+  if(search)search.value='';
+  filter.value=name;
+  if(title)title.textContent='القسم: '+name;
+  // Always place the result controls directly below the library heading.
+  heading.after(back);
+  back.after(searchRow);
+  searchRow.after(list);
+  grid.style.display='none';
+  back.classList.remove('hidden');
+  list.style.display='grid';
+  if(typeof renderTests==='function')renderTests();
+  // renderTests rebuilds filter options; re-apply the chosen category after it runs.
+  const rebuilt=document.getElementById('filter');
+  if(rebuilt)rebuilt.value=name;
+  if(typeof renderTests==='function')renderTests();
+  list.style.display='grid';
+  if(typeof go==='function')go('library');
+  window.scrollTo({top:0,behavior:'auto'});
+ };
+ document.querySelectorAll('#libraryDeptGrid .dept').forEach(card=>{
+  card.onclick=null;
+  card.addEventListener('click',function(e){
+   e.preventDefault();e.stopImmediatePropagation();
+   window.filterDept(this.querySelector('h3')?.textContent||'');
+  },true);
+ });
+})();
+</script>
 </body></html>
 
 
