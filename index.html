@@ -3656,6 +3656,41 @@ window.startTestSim=function(i){
  setTimeout(restoreDepartments,1200);
 })();
 </script>
+
+<script id="BLX_DEPARTMENT_CLICK_BIND_V4">
+(function(){
+ function bindDepartmentCards(){
+  const grids=[document.getElementById('libraryDeptGrid'),document.getElementById('deptgrid')].filter(Boolean);
+  grids.forEach(grid=>{
+   grid.querySelectorAll('.dept').forEach((card,index)=>{
+    if(card.dataset.blxDepartmentBound==='1')return;
+    card.dataset.blxDepartmentBound='1';
+    card.addEventListener('click',function(ev){
+     ev.preventDefault();ev.stopImmediatePropagation();
+     const label=this.querySelector('h3')?.textContent?.trim();
+     if(!label)return;
+     if(typeof filterDept==='function'){filterDept(label);return;}
+     const results=document.getElementById('departmentResults');
+     const title=document.getElementById('departmentResultsTitle');
+     const list=document.getElementById('departmentResultsList');
+     const input=document.getElementById('departmentSearch');
+     if(title)title.textContent='تحاليل '+label;
+     if(input)input.value='';
+     const found=(typeof tests!=='undefined'?tests:[]).map((t,i)=>({t,i})).filter(x=>String(x.t[2]||'').trim()===label);
+     if(list)list.innerHTML=found.map(x=>'<button class="card test" type="button" onclick="showDetail('+x.i+')"><h3>'+x.t[0]+' · '+x.t[1]+'</h3><p>'+x.t[3]+'</p></button>').join('')||'<div class="card">لا توجد تحاليل مدرجة حالياً لهذا القسم.</div>';
+     document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+     if(results)results.classList.add('show');
+     window.scrollTo(0,0);
+    },true);
+   });
+  });
+ }
+ bindDepartmentCards();
+ document.addEventListener('DOMContentLoaded',bindDepartmentCards);
+ window.addEventListener('load',bindDepartmentCards);
+ setTimeout(bindDepartmentCards,500);
+})();
+</script>
 </body></html>
 
 
