@@ -3646,27 +3646,29 @@ window.startTestSim=function(i){
 (function(){
  window.filterDept=function(d){
   const name=String(d||'').trim();
+  if(!name)return;
+  if(typeof go==='function')go('library');
   const filter=document.getElementById('filter');
   const search=document.getElementById('search');
   const grid=document.getElementById('libraryDeptGrid');
   const back=document.getElementById('deptBackRow');
   const title=document.getElementById('activeDeptTitle');
   const list=document.getElementById('alltests');
-  if(!filter||!list||typeof renderTests!=='function'){console.error('BioLab department navigation: catalogue elements missing');return;}
-  const exists=[...filter.options].some(o=>o.value===name);
-  if(!exists){const opt=document.createElement('option');opt.value=name;opt.textContent=name;filter.appendChild(opt);}
+  if(!filter||!list||typeof renderTests!=='function'){console.error('BioLab: library filter/list not found');return;}
+  if(![...filter.options].some(o=>o.value===name)){
+   const option=document.createElement('option');option.value=name;option.textContent=name;filter.appendChild(option);
+  }
   filter.value=name;
   if(search)search.value='';
   if(grid)grid.style.display='none';
   if(back)back.classList.remove('hidden');
   if(title)title.textContent='القسم: '+name;
   renderTests();
-  const count=list.querySelectorAll('.test').length;
-  const countLabel=document.getElementById('testcount');
-  if(countLabel)countLabel.textContent=String(count);
   list.style.display='grid';
+  const visible=list.querySelectorAll('.test').length;
+  const count=document.getElementById('testcount');if(count)count.textContent=String(visible);
   list.scrollIntoView({behavior:'smooth',block:'start'});
- };
+ };;
  document.querySelectorAll('#libraryDeptGrid .dept').forEach(card=>{
   card.addEventListener('click',function(ev){
    ev.preventDefault();
