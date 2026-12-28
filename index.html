@@ -3662,37 +3662,42 @@ window.startTestSim=function(i){
 })();
 </script>
 
-<script id="BLX_DEPARTMENT_CLICK_BIND_V4">
+<script id="BLX_DEPARTMENT_CLICK_BIND_V5">
 (function(){
- function bindDepartmentCards(){
-  document.querySelectorAll('#libraryDeptGrid .dept').forEach(card=>{
-   if(card.dataset.blxDepartmentBound==='1')return;
-   card.dataset.blxDepartmentBound='1';
-   card.addEventListener('click',function(ev){
-    ev.preventDefault();ev.stopPropagation();
-    const label=this.querySelector('h3')?.textContent?.trim();
-    if(label&&typeof window.filterDept==='function')window.filterDept(label);
-   });
-  });
- }
+ const norm=v=>String(v||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[\u0640]/g,'').replace(/\s+/g,' ').trim();
+ const groups={
+  'أمراض الدم':['CBC'],
+  'الكيمياء السريرية':['HbA1c','FBS','Ferritin','Creatinine','Lipid Profile'],
+  'الهرمونات':['TSH'],
+  'الإدرار والخروج':['Urinalysis','Stool Examination'],
+  'الأحياء المجهرية':['Blood Culture'],
+  'الفحوصات الجزيئية':['PCR'],
+  'المناعة والمصول':['CRP']
+ };
  window.blxOpenDepartment=function(label){
-  const name=String(label||'').trim(),data=window.blxTests||[];
-  const matches=data.map((t,i)=>({t,i})).filter(x=>String(x.t[2]||'').trim()===name);
-  const title=document.getElementById('departmentResultsTitle');
-  const count=document.getElementById('departmentResultsCount');
-  const list=document.getElementById('departmentResultsList');
-  const input=document.getElementById('departmentSearch');
+  const name=norm(label),data=Array.isArray(window.blxTests)?window.blxTests:[];
+  let matches=data.map((t,i)=>({t,i})).filter(x=>norm(x.t[2])===name);
+  if(!matches.length&&groups[name]){
+   const wanted=new Set(groups[name].map(norm));
+   matches=data.map((t,i)=>({t,i})).filter(x=>wanted.has(norm(x.t[0])));
+  }
+  const title=document.getElementById('departmentResultsTitle'),count=document.getElementById('departmentResultsCount'),list=document.getElementById('departmentResultsList'),input=document.getElementById('departmentSearch');
   if(title)title.textContent='تحاليل '+name;
   if(count)count.textContent='قسم '+name+' · '+matches.length+' تحليل';
   if(input)input.value='';
-  if(list)list.innerHTML=matches.map(({t,i})=>'<button type="button" class="card test" onclick="window.showDetail('+i+')"><h3>'+t[0]+' · '+t[1]+'</h3><p>'+t[3]+'</p><span class="count">التفاصيل ←</span></button>').join('')||'<div class="card">لا توجد تحاليل مسجلة لهذا القسم بعد.</div>';
+  if(list)list.innerHTML=matches.map(({t,i})=>'<button type="button" class="card test" onclick="window.showDetail('+i+')"><h3>'+t[0]+' · '+t[1]+'</h3><p>'+t[3]+'</p><span class="count">التفاصيل ←</span></button>').join('')||'<div class="card">لا توجد تحاليل مسجلة لهذا القسم حالياً.</div>';
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
   document.getElementById('departmentResults')?.classList.add('show');
   window.scrollTo({top:0,behavior:'smooth'});
  };
- bindDepartmentCards();
- document.addEventListener('DOMContentLoaded',bindDepartmentCards);
- window.addEventListener('load',bindDepartmentCards);
+ function bind(){
+  document.querySelectorAll('#libraryDeptGrid .dept').forEach(card=>{
+   if(card.dataset.blxDepartmentBoundV5==='1')return;
+   card.dataset.blxDepartmentBoundV5='1';
+   card.addEventListener('click',function(ev){ev.preventDefault();ev.stopImmediatePropagation();window.blxOpenDepartment(this.querySelector('h3')?.textContent||'');},true);
+  });
+ }
+ bind();document.addEventListener('DOMContentLoaded',bind);window.addEventListener('load',bind);
 })();
 </script>
 </body></html>
