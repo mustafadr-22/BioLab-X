@@ -2251,6 +2251,11 @@ let v=Number(localStorage.getItem('blx_visit')||0)+1;localStorage.setItem('blx_v
   setTimeout(clearObstructiveWidget,1000);
 })();
 
+
+// Explicit public bridge for department cards and analysis details
+window.blxTests=tests;
+window.filterDept=filterDept;
+window.showDetail=showDetail;
 </script>
 <script>
 // BioLab X usability and learning expansion – independent front-end build.
@@ -3660,35 +3665,34 @@ window.startTestSim=function(i){
 <script id="BLX_DEPARTMENT_CLICK_BIND_V4">
 (function(){
  function bindDepartmentCards(){
-  const grids=[document.getElementById('libraryDeptGrid'),document.getElementById('deptgrid')].filter(Boolean);
-  grids.forEach(grid=>{
-   grid.querySelectorAll('.dept').forEach((card,index)=>{
-    if(card.dataset.blxDepartmentBound==='1')return;
-    card.dataset.blxDepartmentBound='1';
-    card.addEventListener('click',function(ev){
-     ev.preventDefault();ev.stopImmediatePropagation();
-     const label=this.querySelector('h3')?.textContent?.trim();
-     if(!label)return;
-     if(typeof filterDept==='function'){filterDept(label);return;}
-     const results=document.getElementById('departmentResults');
-     const title=document.getElementById('departmentResultsTitle');
-     const list=document.getElementById('departmentResultsList');
-     const input=document.getElementById('departmentSearch');
-     if(title)title.textContent='تحاليل '+label;
-     if(input)input.value='';
-     const found=(typeof tests!=='undefined'?tests:[]).map((t,i)=>({t,i})).filter(x=>String(x.t[2]||'').trim()===label);
-     if(list)list.innerHTML=found.map(x=>'<button class="card test" type="button" onclick="showDetail('+x.i+')"><h3>'+x.t[0]+' · '+x.t[1]+'</h3><p>'+x.t[3]+'</p></button>').join('')||'<div class="card">لا توجد تحاليل مدرجة حالياً لهذا القسم.</div>';
-     document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-     if(results)results.classList.add('show');
-     window.scrollTo(0,0);
-    },true);
+  document.querySelectorAll('#libraryDeptGrid .dept').forEach(card=>{
+   if(card.dataset.blxDepartmentBound==='1')return;
+   card.dataset.blxDepartmentBound='1';
+   card.addEventListener('click',function(ev){
+    ev.preventDefault();ev.stopPropagation();
+    const label=this.querySelector('h3')?.textContent?.trim();
+    if(label&&typeof window.filterDept==='function')window.filterDept(label);
    });
   });
  }
+ window.blxOpenDepartment=function(label){
+  const name=String(label||'').trim(),data=window.blxTests||[];
+  const matches=data.map((t,i)=>({t,i})).filter(x=>String(x.t[2]||'').trim()===name);
+  const title=document.getElementById('departmentResultsTitle');
+  const count=document.getElementById('departmentResultsCount');
+  const list=document.getElementById('departmentResultsList');
+  const input=document.getElementById('departmentSearch');
+  if(title)title.textContent='تحاليل '+name;
+  if(count)count.textContent='قسم '+name+' · '+matches.length+' تحليل';
+  if(input)input.value='';
+  if(list)list.innerHTML=matches.map(({t,i})=>'<button type="button" class="card test" onclick="window.showDetail('+i+')"><h3>'+t[0]+' · '+t[1]+'</h3><p>'+t[3]+'</p><span class="count">التفاصيل ←</span></button>').join('')||'<div class="card">لا توجد تحاليل مسجلة لهذا القسم بعد.</div>';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.getElementById('departmentResults')?.classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+ };
  bindDepartmentCards();
  document.addEventListener('DOMContentLoaded',bindDepartmentCards);
  window.addEventListener('load',bindDepartmentCards);
- setTimeout(bindDepartmentCards,500);
 })();
 </script>
 </body></html>
