@@ -2060,10 +2060,54 @@ function renderDepts(){const grid=document.getElementById('libraryDeptGrid');if(
 function testCard(t,i){return `<div class="card test" data-blx-test-index="${i}" onclick="showDetail(${i})"><span class="tag">${t[2]}</span>${analysisVisual(t)}<h3>${t[0]} · ${t[1]}</h3><p>${t[3]}</p><div class="testfoot"><span>🖼️ رسم تعليمي مرتبط بالفحص · ملف علمي + SOP</span><b>التفاصيل ←</b></div><div class="analysis-lab-link"><button class="btn primary" onclick="event.stopPropagation();openAnalysisChooser(${i})">🧪 افتح المختبر</button><button class="btn" onclick="event.stopPropagation();go('cases')">🩺 حالات سريرية</button></div></div>`}
 let selectedAnalysisForChooser=null;function openAnalysisChooser(i){selectedAnalysisForChooser=i;const t=tests[i];if(!t)return;document.getElementById('analysisChooserName').textContent='التحليل: '+t[0]+' · '+t[1]+' — اختر طريقة التدريب.';document.getElementById('analysisChooser').classList.remove('hidden');document.getElementById('choose3d').onclick=(e)=>{if(e)e.preventDefault();closeAnalysisChooser();try{startTestSim(selectedAnalysisForChooser)}catch(err){console.error('BioLab 3D launch error:',err);toast('تعذر فتح المختبر: '+(err&&err.message?err.message:'خطأ غير معروف'));}};document.getElementById('chooseVirtual').onclick=()=>{closeAnalysisChooser();openAnalysisLab(selectedAnalysisForChooser)}}function closeAnalysisChooser(){document.getElementById('analysisChooser').classList.add('hidden')}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAnalysisChooser()});function openAnalysisLab(i){const t=tests[i];if(!t)return;const payload={test:t[0],name:t[1],dept:t[2],description:t[3],sample:t[4],principle:t[5],reference:t[6],high:t[7],low:t[8],interference:t[9],sop:t[10],method:t[11]};try{sessionStorage.setItem('blx_active_lab_sheet',JSON.stringify(payload));}catch(e){alert('تعذر تجهيز بيانات المختبر. افتح الصفحة في المتصفح الأساسي وليس نافذة داخل تطبيق.');return;}location.href='lab-sheet.html';}
 function renderTests(){const vc=document.getElementById('virtualcount');if(vc)vc.textContent=tests.length;const featured=document.getElementById('featured');if(featured)featured.innerHTML=tests.slice(0,6).map((t,i)=>testCard(t,i)).join('');const list=document.getElementById('alltests'),filter=document.getElementById('filter'),search=document.getElementById('search');if(!list||!filter||!search)return;const q=(search.value||'').trim().toLowerCase(),dept=filter.value||'all';const rows=tests.map((t,i)=>({t,i})).filter(({t})=>(!q||t.join(' ').toLowerCase().includes(q))&&(dept==='all'||t[2]===dept));list.innerHTML=rows.map(({t,i})=>testCard(t,i)).join('')||'<div class="card">لا توجد نتائج مطابقة.</div>';list.style.display='grid';const count=document.getElementById('testcount');if(count)count.textContent=tests.length;const old=dept;filter.innerHTML='<option value="all">كل التخصصات</option>'+[...new Set(tests.map(t=>t[2]))].map(x=>'<option value="'+x+'">'+x+'</option>').join('');filter.value=[...filter.options].some(o=>o.value===old)?old:'all';}
-function showAllDepartments(){const grid=document.getElementById('libraryDeptGrid');if(grid)grid.style.display='grid';const back=document.getElementById('deptBackRow');if(back)back.classList.add('hidden');const f=document.getElementById('filter');if(f)f.value='all';const q=document.getElementById('search');if(q)q.value='';renderTests();const head=document.querySelector('#library .sectionhead');if(head)head.scrollIntoView({behavior:'smooth',block:'start'});}
+function showAllDepartments(){
+ const section=document.getElementById('library'),grid=document.getElementById('libraryDeptGrid'),back=document.getElementById('deptBackRow'),searchRow=section?.querySelector('.searchrow'),list=document.getElementById('alltests');
+ if(!section||!grid||!back||!searchRow||!list)return;
+ grid.style.display='grid';
+ back.classList.add('hidden');
+ section.insertBefore(grid,back);
+ section.insertBefore(back,searchRow);
+ section.insertBefore(searchRow,list);
+ const f=document.getElementById('filter');if(f)f.value='all';
+ const q=document.getElementById('search');if(q)q.value='';
+ renderTests();
+ window.scrollTo({top:0,behavior:'auto'});
+}
 let activeDepartment='';
 function renderDepartmentResults(){const name=activeDepartment;const q=(document.getElementById('departmentSearch')?.value||'').trim().toLowerCase();const matches=[];tests.forEach((t,i)=>{if(String(t[2]||'').trim()===name&&(!q||t.join(' ').toLowerCase().includes(q)))matches.push({t,i});});const list=document.getElementById('departmentResultsList'),count=document.getElementById('departmentResultsCount');if(count)count.textContent='قسم '+name+' · '+matches.length+' نتيجة'+(q?' مطابقة للبحث':'');if(list)list.innerHTML=matches.map(({t,i})=>testCard(t,i)).join('')||'<div class="card">ما لقينا تحليلاً مطابقاً. جرّب اسماً أو اختصاراً آخر.</div>';}
-function filterDept(d){activeDepartment=String(d||'').trim();if(typeof go==='function')go('library');const filter=document.getElementById('filter'),search=document.getElementById('search'),grid=document.getElementById('libraryDeptGrid'),back=document.getElementById('deptBackRow'),title=document.getElementById('activeDeptTitle'),list=document.getElementById('alltests');if(!filter||!list){console.error('BioLab: library filter/list not found');return;}if(![...filter.options].some(o=>o.value===activeDepartment)){const opt=document.createElement('option');opt.value=activeDepartment;opt.textContent=activeDepartment;filter.appendChild(opt);}filter.value=activeDepartment;if(search)search.value='';if(grid)grid.style.display='none';if(back)back.classList.remove('hidden');if(title)title.textContent='القسم: '+activeDepartment;renderTests();list.style.display='grid';list.scrollIntoView({behavior:'smooth',block:'start'});}
+function filterDept(d){
+ activeDepartment=String(d||'').trim();
+ if(!activeDepartment)return;
+ if(typeof go==='function')go('library');
+ const section=document.getElementById('library');
+ const grid=document.getElementById('libraryDeptGrid');
+ const back=document.getElementById('deptBackRow');
+ const searchRow=section?.querySelector('.searchrow');
+ const list=document.getElementById('alltests');
+ const filter=document.getElementById('filter');
+ const search=document.getElementById('search');
+ const title=document.getElementById('activeDeptTitle');
+ if(!section||!grid||!back||!searchRow||!list||!filter)return;
+ if(![...filter.options].some(o=>o.value===activeDepartment)){
+  const option=document.createElement('option');option.value=activeDepartment;option.textContent=activeDepartment;filter.appendChild(option);
+ }
+ filter.value=activeDepartment;
+ if(search)search.value='';
+ if(title)title.textContent='القسم: '+activeDepartment;
+ renderTests();
+ // Move the actual results controls to the top of the library, directly under its heading.
+ grid.style.display='none';
+ section.insertBefore(back,grid);
+ section.insertBefore(searchRow,grid);
+ section.insertBefore(list,grid);
+ back.classList.remove('hidden');
+ list.style.display='grid';
+ const visible=list.querySelectorAll('.test').length;
+ const count=document.getElementById('testcount');if(count)count.textContent=String(visible);
+ const scroller=document.querySelector('.main')||document.scrollingElement;
+ if(scroller&&scroller!==document.scrollingElement)scroller.scrollTo({top:0,behavior:'auto'});
+ else window.scrollTo({top:0,behavior:'auto'});
+}
 const referenceProfiles={
 'CBC':{kind:'متعدد المؤشرات',rows:[['Hb – رجال بالغون','13.5–17.5 g/dL تقريباً'],['Hb – نساء بالغات غير حوامل','12.0–15.5 g/dL تقريباً'],['WBC – بالغون','4.0–11.0 ×10⁹/L تقريباً'],['Platelets – بالغون','150–450 ×10⁹/L تقريباً'],['MCV – بالغون','80–100 fL تقريباً']],note:'حديثو الولادة والأطفال والرضع لهم مجالات متدرجة حسب العمر؛ لا تستخدم مجال البالغين لهم. الحمل والارتفاع الجغرافي والطريقة تؤثر في بعض المؤشرات. هذه أمثلة تعليمية ويجب اعتماد مجال الجهاز والمختبر.'},
 'HbA1c':{kind:'نسبة مئوية',rows:[['بالغون غير مصابين بالسكري','غالباً أقل من 5.7%'],['منطقة زيادة الخطورة/ما قبل السكري','5.7–6.4%'],['حد تشخيص السكري','6.5% أو أكثر مع تأكيد/معايير التشخيص']],note:'هذه حدود تفسير/تشخيص شائعة للبالغين وليست مجالاً مرجعياً للأطفال أو للحمل. قد تتأثر النتيجة بتغير عمر الكريات ونقل الدم واعتلالات الهيموغلوبين والطريقة.'},
@@ -3682,49 +3726,7 @@ window.startTestSim=function(i){
 })();
 </script>
 
-<style id="blx-smooth-dept-css">
-#blx-dept-transition-backdrop{position:fixed;inset:0;background:rgba(5,25,37,.22);backdrop-filter:blur(3px);z-index:99998;opacity:0;transition:opacity .28s ease;pointer-events:none}
-#blx-dept-transition-card{position:fixed;z-index:99999;margin:0!important;pointer-events:none;transform-origin:center;box-shadow:0 24px 70px rgba(4,39,54,.24)!important;will-change:top,left,width,height,border-radius,opacity}
-#blx-dept-transition-card.blx-expanding{border-radius:26px!important}
-.blx-section-enter{animation:blxSectionEnter .34s cubic-bezier(.2,.8,.2,1) both}
-@keyframes blxSectionEnter{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){#blx-dept-transition-backdrop,#blx-dept-transition-card{transition:none!important}.blx-section-enter{animation:none!important}}
-</style>
-<script id="BLX_SMOOTH_DEPARTMENT_TRANSITION_V1">
-(function(){
- let busy=false;
- window.openDeptTransition=function(card,name){
-  if(busy){return;}
-  if(!card||typeof window.filterDept!=='function'){if(typeof window.filterDept==='function')window.filterDept(name);return;}
-  busy=true;
-  const r=card.getBoundingClientRect();
-  const backdrop=document.createElement('div');
-  backdrop.id='blx-dept-transition-backdrop';
-  document.body.appendChild(backdrop);
-  const clone=card.cloneNode(true);
-  clone.id='blx-dept-transition-card';
-  clone.removeAttribute('onclick');
-  clone.style.cssText+=';position:fixed;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;z-index:99999;margin:0;transition:left .34s cubic-bezier(.2,.8,.2,1),top .34s cubic-bezier(.2,.8,.2,1),width .34s cubic-bezier(.2,.8,.2,1),height .34s cubic-bezier(.2,.8,.2,1),border-radius .34s ease,box-shadow .34s ease;';
-  document.body.appendChild(clone);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   backdrop.style.opacity='1';
-   clone.classList.add('blx-expanding');
-   clone.style.left='12px';
-   clone.style.top='calc(env(safe-area-inset-top, 0px) + 14px)';
-   clone.style.width='calc(100vw - 24px)';
-   clone.style.height='min(230px, 34vh)';
-  }));
-  setTimeout(()=>{
-   clone.style.opacity='0';
-   backdrop.style.opacity='0';
-   window.filterDept(name);
-   const library=document.getElementById('library');
-   if(library){library.classList.remove('blx-section-enter');void library.offsetWidth;library.classList.add('blx-section-enter');}
-   setTimeout(()=>{clone.remove();backdrop.remove();busy=false;},180);
-  },360);
- };
-})();
-</script>
+
 </body></html>
 
 
