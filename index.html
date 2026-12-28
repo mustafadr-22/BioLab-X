@@ -2056,7 +2056,7 @@ function analysisVisual(t){
  }
  return wrap(art,'رسم تعليمي لفحص '+code+' '+name);
 }
-function renderDepts(){const grid=document.getElementById('libraryDeptGrid');if(!grid){console.error('BioLab: libraryDeptGrid not found');return;}grid.innerHTML=depts.map(d=>{const n=tests.filter(t=>String(t[2]).trim()===String(d[1]).trim()).length;return `<button type="button" class="card dept" style="width:100%;text-align:right;cursor:pointer" onclick="filterDept(${JSON.stringify(d[1])})"><div class="symbol">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p><span class="count">${n} تحليلاً متاحاً ←</span></button>`}).join('')}
+function renderDepts(){const grid=document.getElementById('libraryDeptGrid');if(!grid){console.error('BioLab: libraryDeptGrid not found');return;}grid.innerHTML=depts.map(d=>{const n=tests.filter(t=>String(t[2]).trim()===String(d[1]).trim()).length;return `<button type="button" class="card dept" style="width:100%;text-align:right;cursor:pointer" onclick="openDeptTransition(this,${JSON.stringify(d[1])})"><div class="symbol">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p><span class="count">${n} تحليلاً متاحاً ←</span></button>`}).join('')}
 function testCard(t,i){return `<div class="card test" data-blx-test-index="${i}" onclick="showDetail(${i})"><span class="tag">${t[2]}</span>${analysisVisual(t)}<h3>${t[0]} · ${t[1]}</h3><p>${t[3]}</p><div class="testfoot"><span>🖼️ رسم تعليمي مرتبط بالفحص · ملف علمي + SOP</span><b>التفاصيل ←</b></div><div class="analysis-lab-link"><button class="btn primary" onclick="event.stopPropagation();openAnalysisChooser(${i})">🧪 افتح المختبر</button><button class="btn" onclick="event.stopPropagation();go('cases')">🩺 حالات سريرية</button></div></div>`}
 let selectedAnalysisForChooser=null;function openAnalysisChooser(i){selectedAnalysisForChooser=i;const t=tests[i];if(!t)return;document.getElementById('analysisChooserName').textContent='التحليل: '+t[0]+' · '+t[1]+' — اختر طريقة التدريب.';document.getElementById('analysisChooser').classList.remove('hidden');document.getElementById('choose3d').onclick=(e)=>{if(e)e.preventDefault();closeAnalysisChooser();try{startTestSim(selectedAnalysisForChooser)}catch(err){console.error('BioLab 3D launch error:',err);toast('تعذر فتح المختبر: '+(err&&err.message?err.message:'خطأ غير معروف'));}};document.getElementById('chooseVirtual').onclick=()=>{closeAnalysisChooser();openAnalysisLab(selectedAnalysisForChooser)}}function closeAnalysisChooser(){document.getElementById('analysisChooser').classList.add('hidden')}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAnalysisChooser()});function openAnalysisLab(i){const t=tests[i];if(!t)return;const payload={test:t[0],name:t[1],dept:t[2],description:t[3],sample:t[4],principle:t[5],reference:t[6],high:t[7],low:t[8],interference:t[9],sop:t[10],method:t[11]};try{sessionStorage.setItem('blx_active_lab_sheet',JSON.stringify(payload));}catch(e){alert('تعذر تجهيز بيانات المختبر. افتح الصفحة في المتصفح الأساسي وليس نافذة داخل تطبيق.');return;}location.href='lab-sheet.html';}
 function renderTests(){const vc=document.getElementById('virtualcount');if(vc)vc.textContent=tests.length;const featured=document.getElementById('featured');if(featured)featured.innerHTML=tests.slice(0,6).map((t,i)=>testCard(t,i)).join('');const list=document.getElementById('alltests'),filter=document.getElementById('filter'),search=document.getElementById('search');if(!list||!filter||!search)return;const q=(search.value||'').trim().toLowerCase(),dept=filter.value||'all';const rows=tests.map((t,i)=>({t,i})).filter(({t})=>(!q||t.join(' ').toLowerCase().includes(q))&&(dept==='all'||t[2]===dept));list.innerHTML=rows.map(({t,i})=>testCard(t,i)).join('')||'<div class="card">لا توجد نتائج مطابقة.</div>';list.style.display='grid';const count=document.getElementById('testcount');if(count)count.textContent=tests.length;const old=dept;filter.innerHTML='<option value="all">كل التخصصات</option>'+[...new Set(tests.map(t=>t[2]))].map(x=>'<option value="'+x+'">'+x+'</option>').join('');filter.value=[...filter.options].some(o=>o.value===old)?old:'all';}
@@ -3677,6 +3677,50 @@ window.startTestSim=function(i){
   },true);
  });
  console.info('BioLab final department navigation active');
+})();
+</script>
+
+<style id="blx-smooth-dept-css">
+#blx-dept-transition-backdrop{position:fixed;inset:0;background:rgba(5,25,37,.22);backdrop-filter:blur(3px);z-index:99998;opacity:0;transition:opacity .28s ease;pointer-events:none}
+#blx-dept-transition-card{position:fixed;z-index:99999;margin:0!important;pointer-events:none;transform-origin:center;box-shadow:0 24px 70px rgba(4,39,54,.24)!important;will-change:top,left,width,height,border-radius,opacity}
+#blx-dept-transition-card.blx-expanding{border-radius:26px!important}
+.blx-section-enter{animation:blxSectionEnter .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes blxSectionEnter{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#blx-dept-transition-backdrop,#blx-dept-transition-card{transition:none!important}.blx-section-enter{animation:none!important}}
+</style>
+<script id="BLX_SMOOTH_DEPARTMENT_TRANSITION_V1">
+(function(){
+ let busy=false;
+ window.openDeptTransition=function(card,name){
+  if(busy){return;}
+  if(!card||typeof window.filterDept!=='function'){if(typeof window.filterDept==='function')window.filterDept(name);return;}
+  busy=true;
+  const r=card.getBoundingClientRect();
+  const backdrop=document.createElement('div');
+  backdrop.id='blx-dept-transition-backdrop';
+  document.body.appendChild(backdrop);
+  const clone=card.cloneNode(true);
+  clone.id='blx-dept-transition-card';
+  clone.removeAttribute('onclick');
+  clone.style.cssText+=';position:fixed;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;z-index:99999;margin:0;transition:left .34s cubic-bezier(.2,.8,.2,1),top .34s cubic-bezier(.2,.8,.2,1),width .34s cubic-bezier(.2,.8,.2,1),height .34s cubic-bezier(.2,.8,.2,1),border-radius .34s ease,box-shadow .34s ease;';
+  document.body.appendChild(clone);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   backdrop.style.opacity='1';
+   clone.classList.add('blx-expanding');
+   clone.style.left='12px';
+   clone.style.top='calc(env(safe-area-inset-top, 0px) + 14px)';
+   clone.style.width='calc(100vw - 24px)';
+   clone.style.height='min(230px, 34vh)';
+  }));
+  setTimeout(()=>{
+   clone.style.opacity='0';
+   backdrop.style.opacity='0';
+   window.filterDept(name);
+   const library=document.getElementById('library');
+   if(library){library.classList.remove('blx-section-enter');void library.offsetWidth;library.classList.add('blx-section-enter');}
+   setTimeout(()=>{clone.remove();backdrop.remove();busy=false;},180);
+  },360);
+ };
 })();
 </script>
 </body></html>
