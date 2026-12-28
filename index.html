@@ -2246,7 +2246,7 @@ function escapeAdminText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&a
 function exportCertificateLedger(){let certs=JSON.parse(localStorage.getItem('blx_certificates')||'[]');if(!certs.length){toast('لا توجد شهادات لتصديرها');return}let rows=[['Name','Assessment','Score','Certificate ID','Date'],...certs.map(c=>[c.name,c.course,c.score+'%',c.id,c.dateLabel||c.date])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='BioLabX-Certificates.csv';a.click();URL.revokeObjectURL(url)}
 function renderTests(){const list=document.getElementById('alltests'),featured=document.getElementById('featured'),filter=document.getElementById('filter'),search=document.getElementById('search');if(!list||!filter||!search)return;const q=(search.value||'').trim().toLowerCase(),dept=filter.value||'all';const rows=tests.map((t,i)=>({t,i})).filter(({t})=>(!q||t.join(' ').toLowerCase().includes(q))&&(dept==='all'||t[2]===dept));list.innerHTML=rows.map(({t,i})=>testCard(t,i)).join('')||'<div class="card">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div>';if(featured)featured.innerHTML=tests.slice(0,6).map((t,i)=>testCard(t,i)).join('');const old=dept;filter.innerHTML='<option value="all">كل التخصصات</option>'+[...new Set(tests.map(t=>t[2]))].map(x=>'<option value="'+x.replace(/"/g,'&quot;')+'">'+x+'</option>').join('');filter.value=[...filter.options].some(o=>o.value===old)?old:'all';const count=document.getElementById('testcount');if(count)count.textContent=tests.length;const vc=document.getElementById('virtualcount');if(vc)vc.textContent=tests.length}
 function renderDepts(){const markup=depts.map((d,i)=>{const n=tests.filter(t=>String(t[2]).trim()===String(d[1]).trim()).length;return '<button type="button" class="card dept" data-dept-index="'+i+'" style="width:100%;text-align:right;cursor:pointer"><span class="symbol">'+d[0]+'</span><h3>'+d[1]+'</h3><p>'+d[2]+'</p><span class="count">'+n+' تحليلاً متاحاً ←</span></button>'}).join('');['deptgrid','libraryDeptGrid'].forEach(id=>{const grid=document.getElementById(id);if(!grid)return;grid.innerHTML=markup;grid.querySelectorAll('[data-dept-index]').forEach(btn=>btn.addEventListener('click',()=>{const d=depts[Number(btn.dataset.deptIndex)];if(d&&typeof window.filterDept==='function')window.filterDept(d[1]);}));});}
-window.filterDept=function(d){activeDepartment=String(d||'').trim();const matches=tests.filter(t=>String(t[2]||'').trim()===activeDepartment);const title=document.getElementById('departmentResultsTitle'),count=document.getElementById('departmentResultsCount'),list=document.getElementById('departmentResultsList'),q=document.getElementById('departmentSearch');if(title)title.textContent='تحاليل '+activeDepartment;if(q)q.value='';if(count)count.textContent='عدد التحاليل: '+matches.length;if(list)list.innerHTML=matches.map(t=>testCard(t,tests.indexOf(t))).join('')||'<div class="card">لا توجد تحاليل مسجلة لهذا القسم حالياً.</div>';if(typeof go==='function')go('departmentResults');window.scrollTo({top:0,behavior:'instant'});};
+// Removed legacy window.filterDept override that routed to the empty departmentResults page.
 let v=Number(localStorage.getItem('blx_visit')||0)+1;localStorage.setItem('blx_visit',v);function renderBioLabCatalogue(){try{renderDepts();renderTests();renderCases();const vc=document.getElementById('virtualcount');if(vc)vc.textContent=String(tests.length);const cc=document.getElementById('casecount');if(cc)cc.textContent=String(cases.length);const tc=document.getElementById('testcount');if(tc)tc.textContent=String(tests.length);}catch(e){console.error('BioLab catalogue render:',e);}};renderBioLabCatalogue();resetSim();document.addEventListener('DOMContentLoaded',renderBioLabCatalogue);
 
 
@@ -3644,6 +3644,42 @@ window.startTestSim=function(i){
 
 
 
+
+<script id="BLX_FINAL_DEPARTMENT_NAV_FIX">
+(function(){
+ window.filterDept=function(d){
+  const name=String(d||'').trim();
+  const filter=document.getElementById('filter');
+  const search=document.getElementById('search');
+  const grid=document.getElementById('libraryDeptGrid');
+  const back=document.getElementById('deptBackRow');
+  const title=document.getElementById('activeDeptTitle');
+  const list=document.getElementById('alltests');
+  if(!filter||!list||typeof renderTests!=='function'){console.error('BioLab department navigation: catalogue elements missing');return;}
+  const exists=[...filter.options].some(o=>o.value===name);
+  if(!exists){const opt=document.createElement('option');opt.value=name;opt.textContent=name;filter.appendChild(opt);}
+  filter.value=name;
+  if(search)search.value='';
+  if(grid)grid.style.display='none';
+  if(back)back.classList.remove('hidden');
+  if(title)title.textContent='القسم: '+name;
+  renderTests();
+  const count=list.querySelectorAll('.test').length;
+  const countLabel=document.getElementById('testcount');
+  if(countLabel)countLabel.textContent=String(count);
+  list.style.display='grid';
+  list.scrollIntoView({behavior:'smooth',block:'start'});
+ };
+ document.querySelectorAll('#libraryDeptGrid .dept').forEach(card=>{
+  card.addEventListener('click',function(ev){
+   ev.preventDefault();
+   ev.stopImmediatePropagation();
+   window.filterDept(this.querySelector('h3')?.textContent||'');
+  },true);
+ });
+ console.info('BioLab final department navigation active');
+})();
+</script>
 </body></html>
 
 
