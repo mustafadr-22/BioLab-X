@@ -3611,6 +3611,51 @@ window.startTestSim=function(i){
  try{window.showDetail=showDetail;window.__blxDepartments=depts;}catch(e){console.warn('BioLab navigation bridge pending:',e);}
 })();
 </script>
+
+<style id="blx-department-grid-recovery-style">
+#library #libraryDeptGrid{display:grid!important;visibility:visible!important;opacity:1!important;min-height:80px!important;position:relative!important;z-index:2!important}
+#library #libraryDeptGrid:empty{min-height:0!important}
+#library #libraryDeptGrid .dept{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#library .searchrow{position:relative;z-index:3}
+</style>
+<script id="BLX_DEPARTMENT_GRID_RECOVERY_V2">
+(function(){
+ function restoreDepartments(){
+  try{
+   const grid=document.getElementById('libraryDeptGrid');
+   const select=document.getElementById('filter');
+   if(typeof depts==='undefined'||!grid)return;
+   const list=depts.map((d,i)=>{
+    const n=(typeof tests!=='undefined'?tests:[]).filter(t=>String(t[2]||'').trim()===String(d[1]).trim()).length;
+    return '<button type="button" class="card dept" data-blx-dept="'+i+'" style="width:100%;text-align:right;cursor:pointer"><span class="symbol">'+d[0]+'</span><h3>'+d[1]+'</h3><p>'+d[2]+'</p><span class="count">'+n+' تحليلاً متاحاً ←</span></button>';
+   }).join('');
+   if(grid.children.length!==depts.length||!grid.querySelector('[data-blx-dept]'))grid.innerHTML=list;
+   grid.style.setProperty('display','grid','important');
+   grid.style.setProperty('visibility','visible','important');
+   grid.querySelectorAll('[data-blx-dept]').forEach(btn=>{
+    if(btn.dataset.blxBound==='1')return;
+    btn.dataset.blxBound='1';
+    btn.addEventListener('click',function(){
+     const d=depts[Number(this.dataset.blxDept)];
+     if(d&&typeof window.filterDept==='function')window.filterDept(d[1]);
+     else if(d&&typeof filterDept==='function')filterDept(d[1]);
+    });
+   });
+   if(select){
+    const old=select.value||'all';
+    select.innerHTML='<option value="all">كل التخصصات</option>'+depts.map(d=>'<option value="'+String(d[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+d[1]+'</option>').join('');
+    select.value=[...select.options].some(o=>o.value===old)?old:'all';
+   }
+   console.info('BioLab departments restored:',grid.children.length);
+  }catch(e){console.error('BioLab department recovery:',e);}
+ }
+ restoreDepartments();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreDepartments);
+ window.addEventListener('load',restoreDepartments);
+ setTimeout(restoreDepartments,300);
+ setTimeout(restoreDepartments,1200);
+})();
+</script>
 </body></html>
 
 
