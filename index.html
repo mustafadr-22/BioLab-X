@@ -2242,6 +2242,40 @@ if ('serviceWorker' in navigator) {
   });
 }
 <\/script>
+
+<script id="BLX_MOBILE_ANALYSIS_OPEN_FIX">
+(function(){
+ if(window.__blxMobileAnalysisOpenFix)return;
+ window.__blxMobileAnalysisOpenFix=true;
+ function openCard(card){
+  const raw=card.getAttribute('data-blx-test-index');
+  const i=Number(raw);
+  if(raw===null||!Number.isInteger(i)||i<0)return false;
+  try{
+   if(typeof window.showDetail==='function')window.showDetail(i);
+   else if(typeof showDetail==='function')showDetail(i);
+   const detail=document.getElementById('detail');
+   if(detail){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+    detail.classList.add('show');
+    const crumb=document.getElementById('crumb');
+    if(crumb)crumb.textContent='تفاصيل التحليل';
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='library'));
+    requestAnimationFrame(()=>{detail.scrollIntoView({block:'start',behavior:'auto'});});
+   }
+   return true;
+  }catch(err){console.error('BioLab mobile analysis open failed',err);return false;}
+ }
+ document.addEventListener('click',function(e){
+  const card=e.target.closest('.test[data-blx-test-index]');
+  if(!card)return;
+  if(e.target.closest('button,a,input,select,textarea'))return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  openCard(card);
+ },true);
+})();
+</script>
 </body></html>');w.document.close();w.onload=()=>setTimeout(()=>w.print(),350)}
 
 /* Prevent browser autofill from exposing an account email in the public contact-name field. */
