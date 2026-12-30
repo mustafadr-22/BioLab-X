@@ -1,4 +1,4 @@
-const CACHE_NAME = "biolabx-pwa-v2";
+const CACHE_NAME = "biolabx-pwa-v3";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/biolabx-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
@@ -12,7 +12,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   event.respondWith((async () => {
-    const cached = await caches.match(request);
+    const cached = (request.destination === "document" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/")) ? null : await caches.match(request);
     if (cached) return cached;
     try {
       const response = await fetch(request);
