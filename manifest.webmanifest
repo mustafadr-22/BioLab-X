@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "BioLab X | أكاديمية المختبرات الطبية",
+  "short_name": "BioLab X",
+  "description": "منصة تعليم وتدريب المختبرات الطبية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071522",
+  "theme_color": "#071a2b",
+  "categories": ["education", "medical"],
+  "icons": [
+    { "src": "./assets/biolabx-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
