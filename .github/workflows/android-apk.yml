@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['android/**', '.github/workflows/android-apk.yml']
+    paths: ['android/**', 'index.html', '.github/workflows/android-apk.yml']
 permissions:
   contents: write
 jobs:
