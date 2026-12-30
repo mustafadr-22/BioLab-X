@@ -35,7 +35,7 @@ class MainActivity : Activity() {
     private lateinit var statusText: TextView
     private lateinit var retryButton: Button
     private val handler = Handler(Looper.getMainLooper())
-    private val homeUrl = "https://mustafadr-22.github.io/BioLab-X/"
+    private val homeUrl = "https://mustafadr-22.github.io/BioLab-X/?from=android&app_build=108"
     private val loadTimeout = Runnable { showLoadError("استغرق تحميل المنصة وقتاً أطول من المعتاد. تحقق من الإنترنت ثم أعد المحاولة.") }
 
     @Suppress("SetJavaScriptEnabled")
@@ -48,7 +48,8 @@ class MainActivity : Activity() {
         val root = FrameLayout(this).apply { setBackgroundColor(Color.rgb(7, 26, 43)) }
         webView = WebView(this).apply {
             visibility = View.INVISIBLE
-            setBackgroundColor(Color.WHITE)
+            setBackgroundColor(Color.rgb(7, 21, 34))
+            setLayerType(View.LAYER_TYPE_HARDWARE, null)
         }
         progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = 100
@@ -119,9 +120,15 @@ class MainActivity : Activity() {
             builtInZoomControls = false
             displayZoomControls = false
             allowFileAccess = false
-            cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
+            cacheMode = android.webkit.WebSettings.LOAD_NO_CACHE
         }
         webView.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
+                if (message.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR) {
+                    android.util.Log.e("BioLabWeb", message.message() + " @" + message.lineNumber())
+                }
+                return true
+            }
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progress.progress = newProgress
                 progress.visibility = if (newProgress >= 100) View.GONE else View.VISIBLE
@@ -140,11 +147,18 @@ class MainActivity : Activity() {
                 }
             }
 
-            override fun onPageCommitVisible(view: WebView, url: String) {
+            override fun onPageFinished(view: WebView, url: String) {
                 handler.removeCallbacks(loadTimeout)
-                webView.visibility = View.VISIBLE
-                loadingPanel.visibility = View.GONE
-                progress.visibility = View.GONE
+                view.evaluateJavascript("(function(){var b=document.body;var l=document.getElementById('blxLanding');return JSON.stringify({ready:document.readyState,body:!!b,text:b?(b.innerText||'').trim().length:0,landing:l?getComputedStyle(l).display:'missing',height:b?b.scrollHeight:0});})()") { result ->
+                    val diagnostic = result ?: ""
+                    if (diagnostic.contains("\\"body\\":true") && !diagnostic.contains("\\"text\\":0")) {
+                        webView.visibility = View.VISIBLE
+                        loadingPanel.visibility = View.GONE
+                        progress.visibility = View.GONE
+                    } else {
+                        showLoadError("وصلنا إلى الموقع لكن محتوى الصفحة لم يظهر. اضغط إعادة المحاولة.")
+                    }
+                }
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
