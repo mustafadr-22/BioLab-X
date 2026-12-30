@@ -1,0 +1,50 @@
+name: BioLab X browser regression check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - '.github/workflows/biolab-browser-check.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install --with-deps chromium
+      - name: Test live navigation and analysis details
+        run: |
+          cat > check.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true });
+            const errors = [];
+            page.on('pageerror', e => errors.push('PAGE: '+e.message));
+            page.on('console', m => { if(m.type()==='error') errors.push('CONSOLE: '+m.text()); });
+            await page.goto('https://mustafadr-22.github.io/BioLab-X/?e2e='+Date.now(), {waitUntil:'domcontentloaded', timeout:60000});
+            await page.waitForTimeout(5000);
+            await page.locator('#libraryDeptGrid .dept').first().click({timeout:15000});
+            await page.waitForTimeout(1000);
+            const dept = await page.locator('#alltests .test').count();
+            if (!dept) throw new Error('Department click produced no analysis cards. '+JSON.stringify(errors));
+            await page.locator('#alltests .test').first().click({timeout:15000});
+            await page.waitForTimeout(500);
+            const detail = await page.locator('#detailbody').innerText().catch(()=> '');
+            const shown = await page.locator('#detail').evaluate(el => el.classList.contains('show'));
+            if (!shown || !detail.trim()) throw new Error('Analysis detail did not open. '+JSON.stringify({shown,detail:detail.slice(0,200),errors}));
+            if (errors.length) throw new Error('Browser errors: '+JSON.stringify(errors));
+            console.log(JSON.stringify({departmentCards:dept,detailOpened:shown,detailText:detail.slice(0,160)}));
+            await browser.close();
+          })().catch(e => { console.error(e); process.exit(1); });
+          EOF
+          node check.cjs
