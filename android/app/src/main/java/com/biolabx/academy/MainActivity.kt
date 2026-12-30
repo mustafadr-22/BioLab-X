@@ -49,7 +49,7 @@ class MainActivity : Activity() {
         webView = WebView(this).apply {
             visibility = View.INVISIBLE
             setBackgroundColor(Color.rgb(7, 21, 34))
-            setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            setLayerType(View.LAYER_TYPE_SOFTWARE, null)
         }
         progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = 100
@@ -147,17 +147,20 @@ class MainActivity : Activity() {
                 }
             }
 
+            override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                statusText.text = "تم الاتصال، جارٍ عرض المنصة..."
+            }
+
             override fun onPageFinished(view: WebView, url: String) {
                 handler.removeCallbacks(loadTimeout)
-                view.evaluateJavascript("(function(){var b=document.body;return b && (b.innerText||'').trim().length>0 ? 'BIOLAB_OK' : 'BIOLAB_EMPTY';})()") { result ->
-                    if (result?.contains("BIOLAB_OK") == true) {
+                // Do not wait for page JavaScript: a long-running script must not leave the native splash over a loaded page.
+                handler.postDelayed({
+                    if (!isFinishing && !isDestroyed) {
                         webView.visibility = View.VISIBLE
                         loadingPanel.visibility = View.GONE
                         progress.visibility = View.GONE
-                    } else {
-                        showLoadError("وصلنا إلى الموقع لكن محتوى الصفحة لم يظهر. اضغط إعادة المحاولة.")
                     }
-                }
+                }, 350)
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
