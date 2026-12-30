@@ -149,9 +149,8 @@ class MainActivity : Activity() {
 
             override fun onPageFinished(view: WebView, url: String) {
                 handler.removeCallbacks(loadTimeout)
-                view.evaluateJavascript("(function(){var b=document.body;var l=document.getElementById('blxLanding');return JSON.stringify({ready:document.readyState,body:!!b,text:b?(b.innerText||'').trim().length:0,landing:l?getComputedStyle(l).display:'missing',height:b?b.scrollHeight:0});})()") { result ->
-                    val diagnostic = result ?: ""
-                    if (diagnostic.contains("\\"body\\":true") && !diagnostic.contains("\\"text\\":0")) {
+                view.evaluateJavascript("(function(){var b=document.body;return b && (b.innerText||'').trim().length>0 ? 'BIOLAB_OK' : 'BIOLAB_EMPTY';})()") { result ->
+                    if (result?.contains("BIOLAB_OK") == true) {
                         webView.visibility = View.VISIBLE
                         loadingPanel.visibility = View.GONE
                         progress.visibility = View.GONE
