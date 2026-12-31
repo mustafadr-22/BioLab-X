@@ -2362,6 +2362,34 @@ html body .main .badge,html body .main .pill{color:#075a62!important;background:
 html body .main .testfoot,html body .main .testfoot *{color:#244c6b!important;opacity:1!important}
 @media(max-width:850px){html body .main :is(h1,h2,h3,h4){line-height:1.45!important}html body .main :is(p,span,small,label){line-height:1.65!important}html body .main .dept :is(h3,p,small,span){font-size:14px!important}}
 </style>
+
+/* BLX HIGH CONTRAST TYPOGRAPHY FIX */
+:root{--text:#f7fbff;--muted:#c5d6e1}
+body{color:#f7fbff}
+h1,h2,h3,h4,h5,h6,strong,b,label,.sectionhead h2,.dept h3,.test h3{color:#f7fbff}
+p,.muted,.crumb,.profile small,.brand small,.navlabel,.stat small,.sectionhead p,.dept p,.test p,.testfoot,.sidefoot,.footer{color:#c5d6e1}
+.nav button{color:#e1edf4}
+.dept .count,.tag,.testfoot b{color:#65f0dc}
+input,select,textarea{color:#f8fcff!important}
+input::placeholder{color:#c0d0dc!important;opacity:1}
+button{color:inherit}
+body.blx-light{--text:#102d43;--muted:#405d70;color:#102d43;background:#edf7fc}
+body.blx-light h1,body.blx-light h2,body.blx-light h3,body.blx-light h4,body.blx-light h5,body.blx-light h6,
+body.blx-light strong,body.blx-light b,body.blx-light label,body.blx-light .sectionhead h2,body.blx-light .dept h3,body.blx-light .test h3{color:#102d43!important}
+body.blx-light p,body.blx-light .muted,body.blx-light .crumb,body.blx-light .profile small,body.blx-light .brand small,
+body.blx-light .navlabel,body.blx-light .stat small,body.blx-light .sectionhead p,body.blx-light .dept p,
+body.blx-light .test p,body.blx-light .testfoot,body.blx-light .sidefoot,body.blx-light .footer{color:#405d70!important}
+body.blx-light .card,body.blx-light .stat,body.blx-light .phleb-step{background:linear-gradient(145deg,#ffffff,#eaf5fa)!important;border-color:#b8d1df!important}
+body.blx-light .nav button{color:#183d57!important}
+body.blx-light .nav button.active{color:#062b43!important}
+body.blx-light .tag{background:#d8f3ee!important;color:#075d55!important}
+body.blx-light .dept .count,body.blx-light .testfoot b{color:#087b70!important}
+body.blx-light .hero p,body.blx-light .brand-intro p{color:#eaf7ff!important}
+body.blx-light .searchrow input{background:#fff!important;color:#102d43!important;border-color:#9bbdce!important}
+body.blx-light .searchrow input::placeholder{color:#526d7d!important}
+body.blx-light .btn{color:#fff!important}
+body.blx-light .btn.primary{color:#062b43!important}
+
 </body></html>');w.document.close();w.onload=()=>setTimeout(()=>w.print(),350)}
 
 /* Prevent browser autofill from exposing an account email in the public contact-name field. */
