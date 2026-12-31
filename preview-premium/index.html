@@ -2336,6 +2336,32 @@ body:not(.blx-light) #deptgrid .dept h3,body:not(.blx-light) #deptgrid .dept p,b
  .blx-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 </style>
+<style id="blx-legibility-fix">
+/* BLX LEGIBILITY FIX — high contrast typography in both themes */
+html body{color:#153b5b!important}
+html body .main :is(h1,h2,h3,h4,h5,h6){color:#092f52!important;opacity:1!important;font-weight:900!important}
+html body .main :is(p,span,small,label,li,.muted,.subtitle,.desc,.description){color:#31536d!important;opacity:1!important}
+html body .main a,html body .main button{color:#103e63!important;opacity:1!important}
+html body .main .hero :is(h1,h2,h3,strong,b){color:#fff!important;opacity:1!important}
+html body .main .hero :is(p,span,small){color:#eaf6ff!important;opacity:1!important}
+html body .main .stat :is(*),html body .main .dept :is(*),html body .main .test :is(*),html body .main .blx-quick-panel :is(*),html body .main .blx-quick-grid button :is(*){opacity:1!important}
+html body .main .stat :is(strong,b,.value,.number){color:#063c70!important}
+html body .main .stat :is(small,p,span){color:#244c6b!important}
+html body .main .dept :is(h3,strong,b){color:#0b3557!important}
+html body .main .dept :is(p,small,span,.count){color:#285571!important}
+html body .main .test :is(h3,h4,strong,b){color:#0b3557!important}
+html body .main .test :is(p,small,span,label){color:#31536d!important}
+html body .main .test a,html body .main .test button{color:#073f68!important}
+html body .main input,html body .main select,html body .main textarea{color:#123b5c!important;background:#fff!important}
+html body .side :is(h1,h2,h3,h4,p,span,a,button,small,label){color:#f3f9ff!important;opacity:1!important}
+html body .side .nav button{color:#f3f9ff!important}
+html body .side .nav button.active{color:#fff!important}
+html body .crumb,html body .main .crumb{color:#244c6b!important;opacity:1!important}
+html body .main .section-title,html body .main .section-title *{color:#0b3557!important;opacity:1!important}
+html body .main .badge,html body .main .pill{color:#075a62!important;background:#d6f5ef!important;opacity:1!important}
+html body .main .testfoot,html body .main .testfoot *{color:#244c6b!important;opacity:1!important}
+@media(max-width:850px){html body .main :is(h1,h2,h3,h4){line-height:1.45!important}html body .main :is(p,span,small,label){line-height:1.65!important}html body .main .dept :is(h3,p,small,span){font-size:14px!important}}
+</style>
 </body></html>');w.document.close();w.onload=()=>setTimeout(()=>w.print(),350)}
 
 /* Prevent browser autofill from exposing an account email in the public contact-name field. */
